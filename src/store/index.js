@@ -12,6 +12,7 @@ import orderProductionReducer from "@modules/orders/production/data/production.s
 import readyStockReducer from "@modules/orders/ready-stock/data/readyStock.slice";
 import dispatchReducer from "@modules/orders/dispatch/data/dispatch.slice";
 import proformaInvoiceReducer from "@modules/orders/proforma-invoice/data/proforma.slice";
+import taskReducer from "@modules/tasks/data/tasks.slice";
 
 import departmentsReducer from "@modules/departments/data/departments.slice";
 import machinesReducer from "@modules/machines/data/machines.slice";
@@ -57,6 +58,7 @@ export const store = configureStore({
     readyStock: readyStockReducer,
     dispatch: dispatchReducer,
     proformaInvoice: proformaInvoiceReducer,
+    tasks: taskReducer,
   },
 });
 
