@@ -1,0 +1,44 @@
+.parameter-editor { min-width: 0; container: parameter-editor / inline-size; }
+.parameter-grid-shell { border: 1px solid #e2e8f0; border-radius: 6px; }
+/* Reset the app's wide, block-layout list table rules for this embedded form only. */
+.parameter-editor .parameter-grid { width: 100%; min-width: 0; table-layout: fixed; border-collapse: separate; border-spacing: 0; background: #fff; }
+.parameter-grid thead { display: table-header-group; position: static; }
+.parameter-grid tbody { display: table-row-group; overflow: visible; }
+.parameter-grid thead tr, .parameter-grid tbody tr { display: table-row; width: auto; }
+.parameter-grid .parameter-grid-name { width: 44%; }
+.parameter-grid .parameter-grid-bound { width: 17%; }
+.parameter-grid .parameter-grid-required { width: 10%; }
+.parameter-grid .parameter-grid-actions { width: 12%; }
+.parameter-grid thead th { position: static; z-index: auto; height: 30px; padding: 4px 6px; border: 0; border-bottom: 1px solid #e2e8f0; background: #f1f5f9; color: #475569; font-size: 11px; font-weight: 600; letter-spacing: .4px; line-height: 1.4; text-transform: uppercase; white-space: normal; box-shadow: none; }
+.parameter-grid tbody td { height: 36px; padding: 3px 6px; border-bottom: 1px solid #edf2f7; background: #fff; color: #1f2328; font-size: 13px; font-weight: 400; vertical-align: middle; overflow: visible; white-space: normal; }
+.parameter-grid tbody tr:last-child td { border-bottom: 0; }
+.parameter-grid tbody tr:hover td { background: #f8fafc; }
+.parameter-grid .parameter-grid-center { text-align: center; }
+.parameter-grid-name-content { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.parameter-grid-name-content .parameter-grid-control { flex: 1; min-width: 0; }
+.parameter-grid-unit { flex-shrink: 0; max-width: 25%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #64748b; font-size: 11px; }
+.parameter-grid-control { min-width: 0; }
+.parameter-grid-control > div > label { display: none; }
+.parameter-editor .parameter-grid-control input:not([type='checkbox']), .parameter-editor .parameter-grid-control select { min-width: 0; height: 28px; min-height: 28px; padding: 3px 6px; font-size: 13px; line-height: 20px; }
+.parameter-editor .parameter-grid-control input[type='text'] { padding-right: 22px; text-overflow: ellipsis; }
+.parameter-editor .parameter-grid-control input[type='number'] { text-align: right; font-variant-numeric: tabular-nums; }
+.parameter-grid-control.is-invalid input, .parameter-grid-control.is-invalid select { border-color: #f87171; }
+.parameter-grid-error { margin-top: 3px; color: #ef4444; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+.parameter-grid-row-actions { text-align: right; white-space: nowrap !important; }
+.parameter-grid-action { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 3px; border: 0; border-radius: 4px; color: #64748b; background: transparent; vertical-align: middle; }
+.parameter-grid-action:hover { color: #1f2328; background: #e2e8f0; }
+.parameter-grid-delete:hover { color: #dc2626; background: #fef2f2; }
+.parameter-grid-action:focus-visible { outline: 2px solid #94a3b8; outline-offset: 1px; }
+.parameter-grid-action:disabled { opacity: .5; cursor: not-allowed; }
+.parameter-grid .parameter-grid-empty { height: auto; padding: 16px 12px; color: #64748b; font-size: 12px; text-align: center; }
+@container parameter-editor (max-width: 520px) {
+  .parameter-grid, .parameter-grid tbody { display: block; }
+  .parameter-grid colgroup, .parameter-grid thead { display: none; }
+  .parameter-grid tbody tr { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+  .parameter-grid tbody tr:last-child { border-bottom: 0; }
+  .parameter-grid tbody td { display: block; height: auto; padding: 0; border: 0; }
+  .parameter-grid tbody td[data-label]::before { display: block; margin-bottom: 4px; color: #64748b; font-size: 11px; content: attr(data-label); }
+  .parameter-grid .parameter-grid-parameter, .parameter-grid .parameter-grid-result, .parameter-grid .parameter-grid-empty { grid-column: 1 / -1; }
+  .parameter-grid .parameter-grid-center { text-align: left; }
+  .parameter-grid-row-actions { align-self: end; }
+}

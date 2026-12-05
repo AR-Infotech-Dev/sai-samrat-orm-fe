@@ -1,0 +1,92 @@
+.module-time-picker {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.module-time-picker .react-time-picker__wrapper {
+  min-width: 0;
+  flex-shrink: 1;
+  border: 0;
+}
+
+.module-time-picker .react-time-picker__inputGroup {
+  min-width: 0;
+  padding: 0;
+}
+
+.module-time-picker .react-time-picker__inputGroup__input {
+  outline: none;
+}
+
+.module-time-picker .react-time-picker__inputGroup__amPm {
+  margin-left: 4px;
+}
+
+.module-time-picker .react-time-picker__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  color: inherit;
+}
+
+.module-time-picker:focus-within {
+  /* border-color: #fb923c; */
+  /* background-color: #fff; */
+  box-shadow: 0 0 0 2px rgb(251 146 60 / 15%);
+}
+
+.module-time-picker--error:focus-within {
+  /* border-color: #f87171; */
+  box-shadow: 0 0 0 2px rgb(248 113 113 / 15%);
+}
+
+.module-time-picker--disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.module-time-picker--readonly {
+  cursor: default;
+  opacity: 1;
+}
+
+.module-time-picker .react-time-picker__clock {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+  z-index: 10;
+}
+
+.module-time-format {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 1px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  background: #f8fafc;
+}
+
+.module-time-format button {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: transparent;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.module-time-format button[aria-pressed='true'] {
+  background: #1f2328;
+  color: #fff;
+}
+
+.module-time-format button:focus-visible {
+  outline: 2px solid #94a3b8;
+  outline-offset: 2px;
+}
+
+.module-time-format button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
