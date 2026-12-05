@@ -1,0 +1,77 @@
+import { useEffect, useMemo, useState } from "react";
+import { defaultSortConfig } from "@utils/sorting";
+import {
+  buildFilterFieldsFromStructure,
+  buildTableColumnsFromStructure,
+  getDefinitions,
+} from "@utils/moduleStructure";
+import { tasksFallbackColumns, tasksModuleSchema } from "../data/module.schema";
+import { TASK_VISIBILITY_COLUMN } from "../utils/tasks.utils";
+
+export const useTasksTableConfig = ({ resolvedMenuID, filterState, role_slug }) => {
+  const [fields, setFields] = useState([]);
+
+  const sortConfig = {
+    key: filterState.order_by || "created_date",
+    direction: String(filterState.order || defaultSortConfig.direction).toLowerCase(),
+  };
+
+  const columnOptions = {
+    skipFields: tasksModuleSchema.skipFields,
+    columnMappings: tasksModuleSchema.columnMappings,
+    tableCellConfig: tasksModuleSchema.tableCellConfig,
+    filterFieldOptions: tasksModuleSchema.filterFieldOptions,
+  };
+
+  const resolvedColumns = useMemo(() => {
+    const columns = buildTableColumnsFromStructure(fields, tasksFallbackColumns, columnOptions);
+    const hasVisibilityColumn = columns.some((column) => column.key === TASK_VISIBILITY_COLUMN.key);
+
+    return hasVisibilityColumn ? columns : [...columns, TASK_VISIBILITY_COLUMN];
+  }, [fields]);
+
+  const defaultVisibleColumnKeys = useMemo(
+    () => [...tasksFallbackColumns.map((column) => column.key), TASK_VISIBILITY_COLUMN.key],
+    []
+  );
+
+  const resolvedFilterFields = useMemo(() => {
+    const filterFields = buildFilterFieldsFromStructure(
+      fields,
+      tasksModuleSchema.defaultColumns.map((key) => ({
+        label: tasksFallbackColumns.find((column) => column.key === key)?.label || key,
+        value: key,
+        type: "text",
+      })),
+      columnOptions
+    );
+    return role_slug === "super_admin"
+      ? filterFields
+      : filterFields.filter(
+        (field) => field.value !== "company_id"
+      );
+  }, [fields, role_slug]);
+
+  const getColumnList = async () => {
+    if (!resolvedMenuID) {
+      setFields([]);
+      return;
+    }
+
+    const res = await getDefinitions(resolvedMenuID);
+    if (res.success) {
+      setFields(res.data || []);
+    }
+  };
+
+  useEffect(() => {
+    getColumnList();
+  }, [resolvedMenuID]);
+
+  return {
+    sortConfig,
+    resolvedColumns,
+    defaultVisibleColumnKeys,
+    resolvedFilterFields,
+  };
+};

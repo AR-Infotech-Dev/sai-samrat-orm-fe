@@ -91,6 +91,7 @@ const CastingProductionModulePage = lazy(
 const InspectionModulePage = lazy(
   () => import("@modules/inspection/InspectionModulePage"),
 );
+const TasksModulePage = lazy(() => import("@modules/tasks/TasksModulePage"));
 
 const withPermission = (menuId, element) => (
   <PermissionRoute menuId={menuId}>{element}</PermissionRoute>
@@ -131,6 +132,7 @@ const menuRouteComponents = {
   "/proforma-invoice": ProformaInvoicePage,
   "/orders/proforma-invoice": ProformaInvoicePage,
   "/pi": ProformaInvoicePage,
+  "/tasks": TasksModulePage,
 };
 
 function DefaultMenuRedirect() {

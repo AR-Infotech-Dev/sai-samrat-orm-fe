@@ -1769,13 +1769,13 @@ select option:checked {
   background: transparent;
 }
 
-.ticket-view-all-button.active {
+.task-view-all-button.active {
   color: #ffffff;
   border-color: var(--primary);
   background: var(--primary);
 }
 
-.ticket-view-all-button.active:hover {
+.task-view-all-button.active:hover {
   color: #ffffff;
   border-color: var(--primary-700);
   background: var(--primary-700);
@@ -2806,7 +2806,7 @@ tbody tr.table-row-amc-active:hover td {
   text-align: center;
 }
 
-.ticket-tab-icon-button {
+.task-tab-icon-button {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -2824,19 +2824,19 @@ tbody tr.table-row-amc-active:hover td {
     background 0.16s ease;
 }
 
-.ticket-tab-icon-button:hover,
-.ticket-tab-icon-button:focus-visible {
-  color: #ff8d4b;
-  background: #fff7ed;
+.task-tab-icon-button:hover,
+.task-tab-icon-button:focus-visible {
+  color: #FF8D4B;
+  background: #FFF7ED;
   outline: none;
 }
 
-.ticket-tab-icon-button.active {
-  color: #ff8d4b;
-  border-bottom-color: #ff8d4b;
+.task-tab-icon-button.active {
+  color: #FF8D4B;
+  border-bottom-color: #FF8D4B;
 }
 
-.ticket-tab-icon-button::after {
+.task-tab-icon-button::after {
   position: absolute;
   left: 50%;
   bottom: calc(100% + -58px);
@@ -2862,7 +2862,7 @@ tbody tr.table-row-amc-active:hover td {
   white-space: nowrap;
 }
 
-.ticket-tab-icon-button::before {
+.task-tab-icon-button::before {
   position: absolute;
   left: 50%;
   bottom: calc(100% + -44px);
@@ -2879,16 +2879,16 @@ tbody tr.table-row-amc-active:hover td {
   transition: opacity 0.14s ease;
 }
 
-.ticket-tab-icon-button:hover::after,
-.ticket-tab-icon-button:focus-visible::after,
-.ticket-tab-icon-button:hover::before,
-.ticket-tab-icon-button:focus-visible::before {
+.task-tab-icon-button:hover::after,
+.task-tab-icon-button:focus-visible::after,
+.task-tab-icon-button:hover::before,
+.task-tab-icon-button:focus-visible::before {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
 
-.ticket-tab-icon-button:hover::before,
-.ticket-tab-icon-button:focus-visible::before {
+.task-tab-icon-button:hover::before,
+.task-tab-icon-button:focus-visible::before {
   transform: translateX(-50%) rotate(45deg);
 }
 
@@ -6584,11 +6584,11 @@ table input[type="checkbox"]:focus-visible {
     font-size: 11px;
   }
 
-  .tickets-module-controls {
+  .tasks-module-controls {
     gap: 5px;
   }
 
-  .tickets-module-controls .module-controls {
+  .tasks-module-controls .module-controls {
     gap: 5px;
   }
 
@@ -6603,11 +6603,11 @@ table input[type="checkbox"]:focus-visible {
     position: static;
   }
 
-  .tickets-module-controls .module-toolbar-right {
+  .tasks-module-controls .module-toolbar-right {
     overflow: hidden;
   }
 
-  .ticket-view-controls {
+  .task-view-controls {
     width: 100%;
     max-width: 100%;
     justify-content: flex-start;
@@ -6619,20 +6619,20 @@ table input[type="checkbox"]:focus-visible {
     -webkit-overflow-scrolling: touch;
   }
 
-  .ticket-view-controls::-webkit-scrollbar {
+  .task-view-controls::-webkit-scrollbar {
     display: none;
   }
 
-  .ticket-view-controls > * {
+  .task-view-controls>* {
     flex: 0 0 auto;
   }
 
-  .ticket-quick-filter {
+  .task-quick-filter {
     min-width: 112px;
     max-width: 112px;
   }
 
-  .ticket-view-controls .view-switch-button {
+  .task-view-controls .view-switch-button {
     min-width: 54px;
     padding-right: 6px;
     padding-left: 6px;
