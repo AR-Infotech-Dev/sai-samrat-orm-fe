@@ -1,16 +1,22 @@
-import { Building2, ChevronDown, LogOut, Menu, UserRound, } from "lucide-react";
-import { useState, useEffect, useMemo, useRef } from "react";
+import { Building2, ChevronDown, LogOut, Menu, UserRound } from "lucide-react";
+import { useState, useEffect, useMemo, useRef, Children } from "react";
 import { useNavigate } from "react-router-dom";
 import Spinner from "./ui/Spinner";
 import NotificationBell from "./ui/NotificationBell";
 import LoadingBar from "./LoadingBar";
 import { useAuth } from "@auth/components/AuthProvider";
-import Clock from "@components/ui/Clock"
+import Clock from "@components/ui/Clock";
 import { APP_NAME } from "@api/config";
 
 const getCompanyName = (user = {}) => user?.company_name || "";
 
-function TopBar({ onLogout, onMenuToggle, isMenuOpen = false, showMenuButton = false }) {
+function TopBar({
+  onLogout,
+  onMenuToggle,
+  isMenuOpen = false,
+  showMenuButton = false,
+  children,
+}) {
   const navigate = useNavigate();
   const { authSession } = useAuth() || {};
 
@@ -22,7 +28,7 @@ function TopBar({ onLogout, onMenuToggle, isMenuOpen = false, showMenuButton = f
 
   const user = useMemo(
     () => authSession?.user || storedUser || {},
-    [authSession?.user, storedUser]
+    [authSession?.user, storedUser],
   );
 
   const companyName = getCompanyName(user);
@@ -52,7 +58,12 @@ function TopBar({ onLogout, onMenuToggle, isMenuOpen = false, showMenuButton = f
     };
   }, []);
 
-  const getInitials = (name = "") => name.split(" ").map((n) => n[0]).join("").toUpperCase();
+  const getInitials = (name = "") =>
+    name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase();
   const handleLogout = async () => {
     if (isLoggingOut) return;
     setLoggingOut(true);
@@ -68,9 +79,13 @@ function TopBar({ onLogout, onMenuToggle, isMenuOpen = false, showMenuButton = f
         <div className="topbar-left">
           <button
             type="button"
-            className={`mobile-menu-button ${showMenuButton ? "is-visible" : ""}`}
+            className={`mobile-menu-button ${
+              showMenuButton ? "is-visible" : ""
+            }`}
             onClick={onMenuToggle}
-            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={isMenuOpen}
           >
             <Menu size={19} />
@@ -79,19 +94,20 @@ function TopBar({ onLogout, onMenuToggle, isMenuOpen = false, showMenuButton = f
             <img src="/logo.png" alt={APP_NAME} className="topbar-logo" />
             <span className="topbar-brand-fallback">{APP_NAME}</span>
           </div>
-          <div className="topbar-greeting p-2">
-            <h5 className="relative text-slate-600 font-bold text-sm">Welcome back, {user?.name || "User"}
-              <span className="ml-1 absolute animate-bounce">👋</span>
+          {/* <div className='topbar-greeting p-2'>
+            <h5 className='relative text-slate-600 font-bold text-sm'>
+              Welcome back, {user?.name || 'User'}
+              <span className='ml-1 absolute animate-bounce'>👋</span>
             </h5>
-            <h5 className="capitalize relative text-xs">
-               {user?.role_slug || "User"}
+            <h5 className='capitalize relative text-xs'>
+              {user?.role_slug || 'User'}
             </h5>
-          </div>
+          </div> */}
+          {children}
         </div>
         <div className="topbar-right">
           {companyName && (
             <span className="topbar-company" title={companyName}>
-              
               <Building2 size={14} />
               <span>{companyName}</span>
             </span>
@@ -128,9 +144,7 @@ function TopBar({ onLogout, onMenuToggle, isMenuOpen = false, showMenuButton = f
 
                   <div className="profile-dropdown-copy">
                     <span>{user?.name || "User"}</span>
-                    <small>
-                      {user?.role || user?.role_name || "Account"}
-                    </small>
+                    <small>{user?.role || user?.role_name || "Account"}</small>
                   </div>
                 </div>
 
@@ -162,11 +176,11 @@ function TopBar({ onLogout, onMenuToggle, isMenuOpen = false, showMenuButton = f
               </div>
             )}
           </div>
-          <div className="topbar-clock"><Clock /></div>
-
+          <div className="topbar-clock">
+            <Clock />
+          </div>
         </div>
       </header>
-
       <LoadingBar />
     </div>
   );

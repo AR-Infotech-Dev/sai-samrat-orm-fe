@@ -4,14 +4,23 @@ import "react-quill/dist/quill.snow.css";
 import DefaultLabel from "./DefaultLabel";
 import ValidationError from "./ValidationError";
 
-const RichTextEditor = ({ field, value, onChange, className = '', modules, error }) => {
+const RichTextEditor = ({
+  field,
+  value,
+  onChange,
+  className = "",
+  modules,
+  error,
+}) => {
   const quillRef = useRef(null);
   const isReadOnly = Boolean(field.disabled || field.readOnly);
   const handleEditorChange = (content, delta, source, editor) => {
     if (isReadOnly || source !== "user") return;
 
     // 👇 simulate normal input event
-    const nextValue = Boolean(field.plain_text) ? editor.getText().trim() : content;
+    const nextValue = Boolean(field.plain_text)
+      ? editor.getText().trim()
+      : content;
     if (String(nextValue || "") === String(value || "")) return;
 
     onChange({
@@ -23,8 +32,10 @@ const RichTextEditor = ({ field, value, onChange, className = '', modules, error
   };
 
   return (
-    <div className="bg-white relative mb-2.5" >
-      {field.label && <DefaultLabel label={field.label} required={field.required} />}
+    <div className="bg-white relative mb-2.5">
+      {field.label && (
+        <DefaultLabel label={field.label} required={field.required} />
+      )}
       <ReactQuill
         ref={quillRef}
         name={field.name}
@@ -35,9 +46,7 @@ const RichTextEditor = ({ field, value, onChange, className = '', modules, error
         modules={modules}
         readOnly={isReadOnly}
       />
-      {error && (
-        <ValidationError error={error} classes={'-bottom-4'} />
-      )}
+      {error && <ValidationError error={error} classes={"-bottom-4"} />}
     </div>
   );
 };

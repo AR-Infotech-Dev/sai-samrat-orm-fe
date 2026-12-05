@@ -1,4 +1,3 @@
 export const useRedirectFilter = () => {
-    
-    return {};
+  return {};
 };

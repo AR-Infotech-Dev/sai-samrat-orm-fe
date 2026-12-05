@@ -22,7 +22,8 @@ const mapApiOrderItems = (items = []) => {
     status: item.status ?? null,
     product_code: item.product_code ?? null,
     product_name: item.product_name ?? null,
-    product: item.product ?? item.product_name ?? item.product_name_snapshot ?? null,
+    product:
+      item.product ?? item.product_name ?? item.product_name_snapshot ?? null,
     brand: item.brand ?? null,
     weight: Number(item.weight ?? 0),
     gst_rate: Number(item.line_gst ?? 0),
@@ -32,9 +33,15 @@ const mapApiOrderItems = (items = []) => {
   }));
 };
 
-export const useConfirmationOrderForm = ({ isOpen, onClose, selectedOrder }) => {
+export const useConfirmationOrderForm = ({
+  isOpen,
+  onClose,
+  selectedOrder,
+}) => {
   const [fetchingOrder, setFetchingOrder] = useState(false);
-  const [formData, setFormData] = useState(ordersModuleSchema.form.initialValues);
+  const [formData, setFormData] = useState(
+    ordersModuleSchema.form.initialValues,
+  );
   const [initialOrderItems, setInitialOrderItems] = useState([]);
   const orderID = getOrderIdentifier(selectedOrder);
 
@@ -45,7 +52,9 @@ export const useConfirmationOrderForm = ({ isOpen, onClose, selectedOrder }) => 
         setFetchingOrder(true);
         const res = await getConfirmationOrderDetails(orderID);
         if (!res?.success) {
-          toast.error(res?.message || "Unable to fetch production note details");
+          toast.error(
+            res?.message || "Unable to fetch production note details",
+          );
           return;
         }
         const orderData = res?.data || {};

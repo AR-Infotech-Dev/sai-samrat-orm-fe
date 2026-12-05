@@ -1,9 +1,10 @@
-import axios from 'axios';
+import axios from "axios";
 import { API_BASE_URL, getDefaultHeaders } from "./config";
 import { clearAuthSession, getCurrentSession } from "@auth/utils/authStorage";
 import { hideGlobalLoader, showGlobalLoader } from "@context/loaderStore";
 
-const isSuperAdminSession = () => getCurrentSession()?.user?.role_slug === "super_admin";
+const isSuperAdminSession = () =>
+  getCurrentSession()?.user?.role_slug === "super_admin";
 
 const isCompanyIdKey = (key = "") => String(key).toLowerCase() === "company_id";
 
@@ -18,20 +19,43 @@ const shouldBypassCompanyIdFilter = (url = "", method = "GET") => {
 
   if (normalizedMethod === "GET") return true;
 
-  if (normalizedMethod === "POST" && ["/users", "/products", "/categories", "/companies", "/menus", "/comments",].includes(normalizedPath)) { return true; }
+  if (
+    normalizedMethod === "POST" &&
+    [
+      "/users",
+      "/products",
+      "/categories",
+      "/companies",
+      "/menus",
+      "/comments",
+    ].includes(normalizedPath)
+  ) {
+    return true;
+  }
   // "/customers",
   // "/tickets",
-  return ["/list", "searchlist", "searchsluglist", "getdefinations", "get-menus", "get-permissions", "permissions/", "/dashboard", "get-markers", "/notifications",].some((segment) => normalizedUrl.includes(segment));
+  return [
+    "/list",
+    "searchlist",
+    "searchsluglist",
+    "getdefinations",
+    "get-menus",
+    "get-permissions",
+    "permissions/",
+    "/dashboard",
+    "get-markers",
+    "/notifications",
+  ].some((segment) => normalizedUrl.includes(segment));
 };
 
 const stripCompanyIdFilterRows = (value) => {
   if (Array.isArray(value)) {
-    return value
-      .map(stripCompanyIdFilterRows)
-      .filter((item) => {
-        if (!item || typeof item !== "object" || Array.isArray(item)) return true;
-        return !isCompanyIdKey(item.field || item.key || item.name || item.column_name);
-      });
+    return value.map(stripCompanyIdFilterRows).filter((item) => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return true;
+      return !isCompanyIdKey(
+        item.field || item.key || item.name || item.column_name,
+      );
+    });
   }
 
   if (!value || typeof value !== "object") return value;
@@ -43,7 +67,12 @@ const stripCompanyIdFilterRows = (value) => {
 };
 
 const stripCompanyIdForSuperAdmin = (payload, url, method) => {
-  if (!isSuperAdminSession() || !shouldBypassCompanyIdFilter(url, method) || !payload) return payload;
+  if (
+    !isSuperAdminSession() ||
+    !shouldBypassCompanyIdFilter(url, method) ||
+    !payload
+  )
+    return payload;
 
   if (typeof payload === "string") {
     try {
@@ -68,7 +97,8 @@ export const makeRequest = async (url, options = {}) => {
       timeout = 10000,
       responseType = "json",
     } = options;
-    const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
+    const isFormData =
+      typeof FormData !== "undefined" && body instanceof FormData;
     const requestHeaders = {
       ...getDefaultHeaders(),
       ...headers,
@@ -86,7 +116,7 @@ export const makeRequest = async (url, options = {}) => {
       timeout,
       withCredentials: true,
       headers: requestHeaders,
-      data: isFormData ? body : stripCompanyIdForSuperAdmin(body, url, method),     // for POST, PUT
+      data: isFormData ? body : stripCompanyIdForSuperAdmin(body, url, method), // for POST, PUT
       params: stripCompanyIdForSuperAdmin(params, url, method), // for GET query params
       onUploadProgress,
       responseType,
@@ -103,16 +133,19 @@ export const makeRequest = async (url, options = {}) => {
 
     return {
       status: res.status,
-      ...res.data
+      ...res.data,
     };
   } catch (error) {
     console.error("Axios Error:", error.response);
     if (error.response) {
-      if (error.response.status === 401 && [2006, 2007, 2009].includes(error?.response?.data?.code)) {
+      if (
+        error.response.status === 401 &&
+        [2006, 2007, 2009].includes(error?.response?.data?.code)
+      ) {
         clearAuthSession();
         setTimeout(() => {
           window.location.href = "/login";
-        }, 2000)
+        }, 2000);
       }
       return {
         ...error.response.data,

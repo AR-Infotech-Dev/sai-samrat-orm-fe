@@ -2,7 +2,14 @@
 import { buildFallbackColumnsFromKeys } from "../../../utils/moduleStructure";
 
 const FIXED_TABLE_COLUMNS = [
-  { key: "select", className: "check-col", checkbox: true, width: 42, minWidth: 42, resizable: false },
+  {
+    key: "select",
+    className: "check-col",
+    checkbox: true,
+    width: 42,
+    minWidth: 42,
+    resizable: false,
+  },
 ];
 
 const CATEGORY_COLORS = [
@@ -62,7 +69,8 @@ const CATEGORY_COLORS = [
 
 export const categoryModuleSchema = {
   title: "Category",
-  description: "Manage parent and child categories, tag colors, and list visibility from one place.",
+  description:
+    "Manage parent and child categories, tag colors, and list visibility from one place.",
   menu_id: null,
   primaryKey: "category_id",
   api: {
@@ -215,23 +223,28 @@ export const categoryModuleSchema = {
       },
     ],
   },
-  validationSchema: z.object({
-    categoryName: z.preprocess((value) => value ?? "", z.string().trim().min(1, "Category name is required")),
-    slug: z.string().trim().min(1, "Slug is required"),
-    is_parent: z.enum(["yes", "no"]),
-    parent_id: z.any().optional(),
-    cat_color: z.string().nullable().optional(),
-    description: z.string().nullish(),
-    status: z.enum(["active", "inactive"]),
-  }).superRefine((data, ctx) => {
-    if (data.is_parent === "no" && !data.parent_id) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["parent_id"],
-        message: "Parent category is required",
-      });
-    }
-  }),
+  validationSchema: z
+    .object({
+      categoryName: z.preprocess(
+        (value) => value ?? "",
+        z.string().trim().min(1, "Category name is required"),
+      ),
+      slug: z.string().trim().min(1, "Slug is required"),
+      is_parent: z.enum(["yes", "no"]),
+      parent_id: z.any().optional(),
+      cat_color: z.string().nullable().optional(),
+      description: z.string().nullish(),
+      status: z.enum(["active", "inactive"]),
+    })
+    .superRefine((data, ctx) => {
+      if (data.is_parent === "no" && !data.parent_id) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["parent_id"],
+          message: "Parent category is required",
+        });
+      }
+    }),
 };
 
 export const categoryFallbackColumns = [

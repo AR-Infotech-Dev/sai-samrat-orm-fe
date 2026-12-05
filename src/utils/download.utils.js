@@ -1,5 +1,10 @@
-const getFileNameFromDisposition = (contentDisposition = "", fallback = "download") => {
-  const match = String(contentDisposition || "").match(/filename\*?=(?:UTF-8'')?["']?([^"';]+)["']?/i);
+const getFileNameFromDisposition = (
+  contentDisposition = "",
+  fallback = "download",
+) => {
+  const match = String(contentDisposition || "").match(
+    /filename\*?=(?:UTF-8'')?["']?([^"';]+)["']?/i,
+  );
   if (!match?.[1]) return fallback;
 
   try {
@@ -9,11 +14,17 @@ const getFileNameFromDisposition = (contentDisposition = "", fallback = "downloa
   }
 };
 
-export const downloadBlobResponse = (response, fallbackFileName = "download.xls") => {
+export const downloadBlobResponse = (
+  response,
+  fallbackFileName = "download.xls",
+) => {
   const blob = response?.data;
   if (!blob) return false;
 
-  const fileName = getFileNameFromDisposition(response?.headers?.["content-disposition"], fallbackFileName);
+  const fileName = getFileNameFromDisposition(
+    response?.headers?.["content-disposition"],
+    fallbackFileName,
+  );
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
 

@@ -1,10 +1,18 @@
-import React from 'react';
-import DefaultLabel from './DefaultLabel';
-import ValidationError from './ValidationError';
-import { getFormInputClass } from './formInput.styles';
+import React from "react";
+import DefaultLabel from "./DefaultLabel";
+import ValidationError from "./ValidationError";
+import { getFormInputClass } from "./formInput.styles";
 
-
-const Input = ({ field, value, onChange, placeholder, className = '', disabled, error, ...rest }) => {
+const Input = ({
+  field,
+  value,
+  onChange,
+  placeholder,
+  className = "",
+  disabled,
+  error,
+  ...rest
+}) => {
   const isDisabled = Boolean(disabled || field.disabled);
   const isReadOnly = Boolean(field.readOnly);
 
@@ -13,7 +21,7 @@ const Input = ({ field, value, onChange, placeholder, className = '', disabled, 
       <DefaultLabel label={field.label} required={field.required} />
       <input
         type={field.type}
-        name={field.name || ''}
+        name={field.name || ""}
         value={value ?? ""}
         onChange={onChange}
         placeholder={field.placeholder}
@@ -23,9 +31,7 @@ const Input = ({ field, value, onChange, placeholder, className = '', disabled, 
         readOnly={isReadOnly}
         {...rest}
       />
-      {error && (
-        <ValidationError error={error} />
-      )}
+      {error && <ValidationError error={error} />}
     </div>
   );
 };

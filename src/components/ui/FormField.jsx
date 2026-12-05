@@ -2,8 +2,8 @@ import Input from "../form-inputs/Input";
 
 function FormField({ field, value, onChange, onClear }) {
   switch (field.type) {
-    case 'text':
-      return (<Input />)
+    case "text":
+      return <Input />;
       break;
     default:
       break;
@@ -12,7 +12,7 @@ function FormField({ field, value, onChange, onClear }) {
     return (
       <div className="form-group form-float">
         <div className="form-line">
-          {field.label || ''}
+          {field.label || ""}
           <div className="form-shell form-shell-with-action">
             <input
               id={field.name}
@@ -44,7 +44,7 @@ function FormField({ field, value, onChange, onClear }) {
     return (
       <div className="form-group form-float">
         <div className="form-line">
-          {field.label || ''}
+          {field.label || ""}
           <div className="form-shell">
             <div className="ws-input-group">
               <span className="phone-prefix">
@@ -70,7 +70,7 @@ function FormField({ field, value, onChange, onClear }) {
   return (
     <div className="form-group form-float">
       <div className="form-line">
-        {field.label || ''}
+        {field.label || ""}
         <input
           id={field.name}
           type="text"

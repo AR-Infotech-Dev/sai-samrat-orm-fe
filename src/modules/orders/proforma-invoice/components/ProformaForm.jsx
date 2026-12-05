@@ -34,18 +34,45 @@ function ProformaForm({ isOpen, onClose, selectedPi, onAfterSave }) {
       title={selectedPi ? "Edit Proforma Invoice" : "Create Proforma Invoice"}
       subtitle={formData.pi_no || "Draft PI"}
       panelClassName="!w-[1080px] max-w-full"
-      closeButton={<button className="flyout-close" onClick={onClose} aria-label="Close panel"><X size={18} /></button>}
+      closeButton={
+        <button
+          className="flyout-close"
+          onClick={onClose}
+          aria-label="Close panel"
+        >
+          <X size={18} />
+        </button>
+      }
       footer={
         <div className="flex w-full items-center justify-between gap-3  bg-white px-4 py-2">
           <div className="text-[11px] font-semibold text-slate-500">
-            {currencyRateLoading ? "Updating live exchange rate..." : `Grand Total: ${formatCurrency(summary.total_value, formData.currency)}`}
+            {currencyRateLoading
+              ? "Updating live exchange rate..."
+              : `Grand Total: ${formatCurrency(summary.total_value, formData.currency)}`}
           </div>
           <div className="flex items-center gap-2">
-            <ActionButton type="button" variant="flyoutSecondary" disabled={loading} onClick={onClose}>Cancel</ActionButton>
-            <ActionButton type="button" variant="flyoutSecondary" disabled={loading || fetching} onClick={() => handleSave("draft")}>
+            <ActionButton
+              type="button"
+              variant="flyoutSecondary"
+              disabled={loading}
+              onClick={onClose}
+            >
+              Cancel
+            </ActionButton>
+            <ActionButton
+              type="button"
+              variant="flyoutSecondary"
+              disabled={loading || fetching}
+              onClick={() => handleSave("draft")}
+            >
               Save Draft
             </ActionButton>
-            <ActionButton type="button" variant="flyoutPrimary" disabled={loading || fetching} onClick={() => handleSave("waiting")}>
+            <ActionButton
+              type="button"
+              variant="flyoutPrimary"
+              disabled={loading || fetching}
+              onClick={() => handleSave("waiting")}
+            >
               {loading ? <Spinner size="sm" /> : "Create PI"}
             </ActionButton>
           </div>
@@ -54,11 +81,15 @@ function ProformaForm({ isOpen, onClose, selectedPi, onAfterSave }) {
     >
       <div className="flyout-form-shell h-full min-h-0 overflow-hidden bg-slate-50/70">
         {fetching ? (
-          <div className="flex h-full items-center justify-center"><Spinner /></div>
+          <div className="flex h-full items-center justify-center">
+            <Spinner />
+          </div>
         ) : (
           <div className="grid h-full min-h-0 grid-cols-1 gap-1 overflow-hidden p-0 lg:grid-cols-[300px_minmax(0,1fr)]">
             <section className="min-h-0 overflow-y-auto bg-white p-3 shadow-xs [scrollbar-width:none]">
-              <h2 className="mb-2 text-sm font-bold text-slate-800">PI Details</h2>
+              <h2 className="mb-2 text-sm font-bold text-slate-800">
+                PI Details
+              </h2>
               <OrderHeaderForm
                 sections={proformaModuleSchema.form.sections}
                 values={formData}

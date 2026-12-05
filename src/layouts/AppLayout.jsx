@@ -4,7 +4,7 @@ import Sidebar from "@components/Sidebar";
 import TopBar from "@components/TopBar";
 import AppShell from "@components/layout/AppShell";
 import { useAuth } from "@auth/components/AuthProvider";
-
+import TopNav from "@/components/TopNav";
 
 function AppLayout() {
   const { logout } = useAuth();
@@ -29,29 +29,20 @@ function AppLayout() {
 
   return (
     <AppShell
+      showSidebar={false}
       isSidebarCollapsed={isSidebarCollapsed}
-      topbar={(
-        <TopBar
-          onLogout={logout}
-          showMenuButton={false}
-          onMenuToggle={() => setIsMobileMenuOpen((current) => !current)}
-          isMenuOpen={isMobileMenuOpen}
-        />
-      )}
-      sidebar={(
+      topbar={
         <>
-          <Sidebar
-            isMobileOpen={isMobileMenuOpen}
-            isSidebarCollapsed={isSidebarCollapsed}
-            onClose={() => {
-              setIsMobileMenuOpen(false);
-            }}
-            onSelectModule={() => {
-              setIsMobileMenuOpen(false);
-            }}
-          />
+          <TopBar
+            onLogout={logout}
+            showMenuButton={false}
+            onMenuToggle={() => setIsMobileMenuOpen((current) => !current)}
+            isMenuOpen={isMobileMenuOpen}
+          >
+            <TopNav onSelectModule={() => setIsMobileMenuOpen(false)} />
+          </TopBar>
         </>
-      )}
+      }
     >
       <Outlet />
     </AppShell>

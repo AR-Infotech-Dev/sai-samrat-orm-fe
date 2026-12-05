@@ -5,10 +5,17 @@
     width: 52px;
     padding: 8px 6px;
     gap: 4px;
-    transition: width 200ms ease, box-shadow 200ms ease;
+    transition:
+      width 200ms ease,
+      box-shadow 200ms ease;
   }
-  .app-frame.sidebar-collapsed .sidebar .sidebar-brand { display: none; }
-  .app-frame.sidebar-collapsed .sidebar .sidebar-sections { scrollbar-gutter: auto; gap: 4px; }
+  .app-frame.sidebar-collapsed .sidebar .sidebar-brand {
+    display: none;
+  }
+  .app-frame.sidebar-collapsed .sidebar .sidebar-sections {
+    scrollbar-gutter: auto;
+    gap: 4px;
+  }
   .app-frame.sidebar-collapsed .sidebar .sidebar-item {
     display: flex;
     flex-direction: row;
@@ -24,9 +31,18 @@
     font-weight: 400;
     white-space: nowrap;
   }
-  .app-frame.sidebar-collapsed .sidebar .sidebar-icon { width: 20px; height: 20px; flex: 0 0 20px; }
-  .app-frame.sidebar-collapsed .sidebar .sidebar-icon svg { width: 18px; height: 18px; }
-  .app-frame.sidebar-collapsed .sidebar .sidebar-group-title:not(.sidebar-group-toggle) {
+  .app-frame.sidebar-collapsed .sidebar .sidebar-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+  }
+  .app-frame.sidebar-collapsed .sidebar .sidebar-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .app-frame.sidebar-collapsed
+    .sidebar
+    .sidebar-group-title:not(.sidebar-group-toggle) {
     display: block;
     height: 22px;
     min-height: 22px;
@@ -35,13 +51,19 @@
     visibility: hidden;
     white-space: nowrap;
   }
-  .app-frame.sidebar-collapsed .sidebar:is(:hover, :focus-within) .sidebar-group-title:not(.sidebar-group-toggle) { visibility: visible; }
+  .app-frame.sidebar-collapsed
+    .sidebar:is(:hover, :focus-within)
+    .sidebar-group-title:not(.sidebar-group-toggle) {
+    visibility: visible;
+  }
   .app-frame.sidebar-collapsed .sidebar:is(:hover, :focus-within) {
     width: 220px;
     background: #fff;
-    box-shadow: 8px 0 24px rgba(15, 23, 42, .09);
+    box-shadow: 8px 0 24px rgba(15, 23, 42, 0.09);
   }
-  .app-frame.sidebar-collapsed .sidebar:is(:hover, :focus-within) .sidebar-item {
+  .app-frame.sidebar-collapsed
+    .sidebar:is(:hover, :focus-within)
+    .sidebar-item {
     flex-direction: row;
     justify-content: flex-start;
     min-height: 38px;
@@ -52,19 +74,40 @@
     border-radius: 4px;
     text-align: left;
   }
-  .app-frame.sidebar-collapsed .sidebar:is(:hover, :focus-within) .sidebar-item span:not(.sidebar-icon),
-  .app-frame.sidebar-collapsed .sidebar:is(:hover, :focus-within) .sidebar-label,
-  .app-frame.sidebar-collapsed .sidebar:is(:hover, :focus-within) .sidebar-group-toggle > svg,
-  .app-frame.sidebar-collapsed .sidebar:is(:hover, :focus-within) .sidebar-group-title:not(.sidebar-group-toggle) {
+  .app-frame.sidebar-collapsed
+    .sidebar:is(:hover, :focus-within)
+    .sidebar-item
+    span:not(.sidebar-icon),
+  .app-frame.sidebar-collapsed
+    .sidebar:is(:hover, :focus-within)
+    .sidebar-label,
+  .app-frame.sidebar-collapsed
+    .sidebar:is(:hover, :focus-within)
+    .sidebar-group-toggle
+    > svg,
+  .app-frame.sidebar-collapsed
+    .sidebar:is(:hover, :focus-within)
+    .sidebar-group-title:not(.sidebar-group-toggle) {
     display: block;
   }
-  .app-frame.sidebar-collapsed .sidebar:is(:hover, :focus-within) .sidebar-group-toggle,
-  .app-frame.sidebar-collapsed .sidebar:is(:hover, :focus-within) .sidebar-group-toggle > span {
+  .app-frame.sidebar-collapsed
+    .sidebar:is(:hover, :focus-within)
+    .sidebar-group-toggle,
+  .app-frame.sidebar-collapsed
+    .sidebar:is(:hover, :focus-within)
+    .sidebar-group-toggle
+    > span {
     justify-content: flex-start;
     padding-inline: 8px;
   }
-  .app-frame.sidebar-collapsed .sidebar .sidebar-group-items { gap: 3px; }
-  .app-frame.sidebar-collapsed .sidebar .sidebar-group-toggle { min-height: 38px; height: 38px; padding: 6px 10px; }
+  .app-frame.sidebar-collapsed .sidebar .sidebar-group-items {
+    gap: 3px;
+  }
+  .app-frame.sidebar-collapsed .sidebar .sidebar-group-toggle {
+    min-height: 38px;
+    height: 38px;
+    padding: 6px 10px;
+  }
   .app-frame.sidebar-collapsed .sidebar .sidebar-item.active {
     background: var(--primary-50, #fff7ed);
     color: #c2410c;
@@ -78,9 +121,17 @@
     justify-content: center;
     padding-inline: 4px;
   }
-  .app-frame:not(.sidebar-collapsed) .sidebar-group-items { gap: 3px; }
-  .app-frame:not(.sidebar-collapsed) .sidebar { gap: 4px; padding-inline: 6px; }
-  .app-frame:not(.sidebar-collapsed) .sidebar-sections { gap: 3px; scrollbar-gutter: auto; }
+  .app-frame:not(.sidebar-collapsed) .sidebar-group-items {
+    gap: 3px;
+  }
+  .app-frame:not(.sidebar-collapsed) .sidebar {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .app-frame:not(.sidebar-collapsed) .sidebar-sections {
+    gap: 3px;
+    scrollbar-gutter: auto;
+  }
   .app-frame:not(.sidebar-collapsed) .sidebar-item {
     flex-direction: column;
     justify-content: center;
@@ -103,13 +154,50 @@
     white-space: normal;
     overflow-wrap: normal;
   }
-  .app-frame:not(.sidebar-collapsed) .sidebar-icon { display: flex; justify-content: center; }
-  .app-frame:not(.sidebar-collapsed) .sidebar-icon svg { width: 18px; height: 18px; stroke-width: 1.7; }
-  .app-frame:not(.sidebar-collapsed) .sidebar-group-title { min-height: 18px; font-size: 9px; font-weight: 500; letter-spacing: .04em; text-align: center; justify-content: center; padding-inline: 2px; color: #94a3b8; }
-  .app-frame:not(.sidebar-collapsed) .sidebar-item:hover { background: #f8fafc; color: #334155; }
-  .app-frame:not(.sidebar-collapsed) .sidebar-item.active { background: var(--primary-50, #fff7ed); color: #c2410c; font-weight: 500; box-shadow: inset 2px 0 0 var(--primary, #ff8d4b); }
-  .app-frame:not(.sidebar-collapsed) .sidebar-item:focus-visible { outline: 2px solid var(--primary, #ff8d4b) !important; outline-offset: -2px; }
-  .app-frame:not(.sidebar-collapsed) .sidebar-group-toggle { justify-content: center; position: relative; }
-  .app-frame:not(.sidebar-collapsed) .sidebar-group-toggle > span { flex-direction: column; gap: 4px; }
-  .app-frame:not(.sidebar-collapsed) .sidebar-group-toggle > svg { position: absolute; right: 1px; width: 10px; }
+  .app-frame:not(.sidebar-collapsed) .sidebar-icon {
+    display: flex;
+    justify-content: center;
+  }
+  .app-frame:not(.sidebar-collapsed) .sidebar-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.7;
+  }
+  .app-frame:not(.sidebar-collapsed) .sidebar-group-title {
+    min-height: 18px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-align: center;
+    justify-content: center;
+    padding-inline: 2px;
+    color: #94a3b8;
+  }
+  .app-frame:not(.sidebar-collapsed) .sidebar-item:hover {
+    background: #f8fafc;
+    color: #334155;
+  }
+  .app-frame:not(.sidebar-collapsed) .sidebar-item.active {
+    background: var(--primary-50, #fff7ed);
+    color: #c2410c;
+    font-weight: 500;
+    box-shadow: inset 2px 0 0 var(--primary, #ff8d4b);
+  }
+  .app-frame:not(.sidebar-collapsed) .sidebar-item:focus-visible {
+    outline: 2px solid var(--primary, #ff8d4b) !important;
+    outline-offset: -2px;
+  }
+  .app-frame:not(.sidebar-collapsed) .sidebar-group-toggle {
+    justify-content: center;
+    position: relative;
+  }
+  .app-frame:not(.sidebar-collapsed) .sidebar-group-toggle > span {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .app-frame:not(.sidebar-collapsed) .sidebar-group-toggle > svg {
+    position: absolute;
+    right: 1px;
+    width: 10px;
+  }
 }

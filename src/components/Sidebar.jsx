@@ -1,72 +1,129 @@
+import MenuCollapse from "./ui/MenuCollapse";
+import "./sidebar-menus.css";
+import DynamicIcon from "./ui/DynamicIcon";
+import { isParentMenu } from "../utils/menuTree";
 import { useEffect, useMemo, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { Accessibility, BriefcaseBusiness, Building2, ChevronDown, ContactRound, FileText, Folder, Gauge, LayoutGrid, Mail, Map, Menu, MenuSquare, NotepadText, Package, ShieldCheck, Sparkles, Ticket, Users, Workflow, X, } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { useAuth } from "@auth/components/AuthProvider";
 import { APP_NAME } from "@api/config";
-import { getStoredMenuList, getStoredPermissions } from "@auth/utils/authStorage";
-import { buildAllowedMenuTree, getMenuId, getMenuLabel, getMenuLink, normalizePath, } from "@auth/utils/permissions";
+import {
+  getStoredMenuList,
+  getStoredPermissions,
+  hasStoredMenuList,
+} from "@auth/utils/authStorage";
+import {
+  buildAllowedMenuTree,
+  getMenuId,
+  getMenuLabel,
+  getMenuLink,
+  normalizePath,
+} from "@auth/utils/permissions";
 
-const iconMap = {
-  Accessibility,
-  BriefcaseBusiness,
-  Building2,
-  ContactRound,
-  FileText,
-  Gauge,
-  LayoutGrid,
-  Mail,
-  Map,
-  MenuSquare,
-  NotepadText,
-  Package,
-  ShieldCheck,
-  Sparkles,
-  Ticket,
-  Users,
-  Workflow,
+const buildSidebar = (menus = [], permissions = {}, user = {}) => {
+  const convert = (rows) =>
+    rows
+      .map((menu) => ({
+        id: getMenuId(menu),
+        title: getMenuLabel(menu),
+        path: isParentMenu(menu) ? "" : normalizePath(getMenuLink(menu)),
+        iconName: menu.icon_name || menu.iconName,
+        isParent: isParentMenu(menu),
+        items: convert(menu.subMenu || []),
+      }))
+      .filter((menu) => menu.isParent || menu.path || menu.items.length);
+  return convert(buildAllowedMenuTree(menus, permissions, user));
 };
 
-const getIcon = (iconName) => iconMap[iconName] || Folder;
+function NavigationMenu({
+  group,
+  collapsedGroups,
+  setCollapsedGroups,
+  onSelectModule,
+}) {
+  const collapsed = Boolean(collapsedGroups[group.id]);
 
-const getNavigationLabel = (menu) => {
-  const label = getMenuLabel(menu);
-  return ({ "Orders Booking": "Production Note", "Order Booking": "Production Note", "Order Confirmation": "Production Note Confirmation", "Order Planning": "Production Note Planning" })[label] || label;
-};
+  if (group.isParent || group.items.length)
+    return (
+      <div className="sidebar-group">
+        <button
+          type="button"
+          className="sidebar-group-title sidebar-group-toggle"
+          aria-label={group.title}
+          title={group.title}
+          aria-expanded={!collapsed}
+          onClick={() =>
+            setCollapsedGroups((current) => ({
+              ...current,
+              [group.id]: !current[group.id],
+            }))
+          }
+        >
+          <span className="flex items-center gap-2">
+            <DynamicIcon name={group.iconName} size={16} />
+            <span className="sidebar-label">{group.title}</span>
+          </span>
+          <ChevronDown
+            size={14}
+            className={
+              "menu-expand-chevron" + (collapsed ? " is-collapsed" : "")
+            }
+          />
+        </button>
+        <MenuCollapse open={!collapsed}>
+          <div className="sidebar-group-items pl-3">
+            {group.items.map((child) => (
+              <NavigationMenu
+                key={child.id}
+                group={child}
+                collapsedGroups={collapsedGroups}
+                setCollapsedGroups={setCollapsedGroups}
+                onSelectModule={onSelectModule}
+              />
+            ))}
+            {!group.items.length && (
+              <span className="sidebar-empty-menu px-3 py-2 text-xs text-slate-400">
+                No menus
+              </span>
+            )}
+          </div>
+        </MenuCollapse>
+      </div>
+    );
+  return (
+    <NavLink
+      to={group.path}
+      aria-label={group.title}
+      title={group.title}
+      className="no-underline"
+      onClick={() => onSelectModule?.(group.path)}
+    >
+      {({ isActive }) => (
+        <span className={"sidebar-item w-full " + (isActive ? "active" : "")}>
+          <span className="sidebar-icon">
+            <DynamicIcon name={group.iconName} size={16} />
+          </span>
+          <span>{group.title}</span>
+        </span>
+      )}
+    </NavLink>
+  );
+}
 
-const buildSidebar = (menus = [], permissions = {}, user = {}) =>
-  buildAllowedMenuTree(menus, permissions, user).map((parent) => {
-    const children = parent?.subMenu || parent?.submenu || parent?.children || [];
-    const visibleChildren = children.map((child) => ({
-      id: getMenuId(child),
-      label: getMenuLabel(child),
-      path: normalizePath(getMenuLink(child)),
-      icon: getIcon(child.iconName),
-    }))
-      .filter((item) => item.path);
-
-    const parentPath = normalizePath(getMenuLink(parent));
-
-    if (!parentPath && visibleChildren.length === 0) return null;
-
-    return {
-      id: getMenuId(parent),
-      title: getMenuLabel(parent),
-      path: parentPath,
-      icon: getIcon(parent.icon_name),
-      items: visibleChildren,
-    };
-  })
-    .filter(Boolean);
-
-function Sidebar({ onSelectModule, isMobileOpen = false, onClose, isSidebarCollapsed = false }) {
+function Sidebar({
+  onSelectModule,
+  isMobileOpen = false,
+  onClose,
+  isSidebarCollapsed = false,
+}) {
   const { authSession } = useAuth();
   const [menus, setMenus] = useState(() => getStoredMenuList());
-  const [loading, setLoading] = useState(() => !getStoredMenuList().length);
+  const [loading, setLoading] = useState(() => !hasStoredMenuList());
   const [collapsedGroups, setCollapsedGroups] = useState({});
   const permissions = useMemo(() => getStoredPermissions(), [authSession]);
   const sidebarGroups = useMemo(
     () => buildSidebar(menus, permissions, authSession?.user),
-    [menus, permissions, authSession?.user]
+    [menus, permissions, authSession?.user],
   );
 
   useEffect(() => {
@@ -77,7 +134,7 @@ function Sidebar({ onSelectModule, isMobileOpen = false, onClose, isSidebarColla
     };
 
     const storedMenus = getStoredMenuList();
-    if (storedMenus.length) {
+    if (hasStoredMenuList()) {
       setMenus(storedMenus);
       setLoading(false);
     }
@@ -120,84 +177,30 @@ function Sidebar({ onSelectModule, isMobileOpen = false, onClose, isSidebarColla
             <div className="sidebar-group-title px-2">Main Menu</div>
 
             <div className="sidebar-group-items">
-              {loading && <div className="p-3 text-xs text-slate-500">Loading menu...</div>}
+              {loading && (
+                <div className="p-3 text-xs text-slate-500">
+                  Loading menu...
+                </div>
+              )}
               {!loading && sidebarGroups.length === 0 && (
                 <div className="p-3 text-xs text-slate-500">No menu access</div>
               )}
               {!loading &&
-                sidebarGroups.map((group) => {
-                  const Icon = group.icon;
-                  const isCollapsed = collapsedGroups[group.id];
-
-                  if (group.items.length) {
-                    return (
-                      <div key={group.id} className="sidebar-group">
-                        <button
-                          type="button"
-                          className="sidebar-group-title sidebar-group-toggle"
-                          title={group.title}
-                          onClick={() =>
-                            setCollapsedGroups((current) => ({
-                              ...current,
-                              [group.id]: !current[group.id],
-                            }))
-                          }
-                        >
-                          <span className="flex items-center gap-2">
-                            <Icon size={16} /> <span className="sidebar-label">{group.title}</span>
-                          </span>
-                          <ChevronDown size={14} className={isCollapsed ? "is-collapsed" : ""} />
-                        </button>
-
-                        {!isCollapsed && (
-                          <div className="sidebar-group-items">
-                            {group.items.map((item) => {
-                              const ItemIcon = item.icon;
-                              return (
-                                <NavLink
-                                  key={item.id}
-                                  to={item.path}
-                                  className="no-underline"
-                                  onClick={() => onSelectModule?.(item.path)}
-                                >
-                                  {({ isActive }) => (
-                                    <button className={`sidebar-item w-full ${isActive ? "active" : ""}`} title={item.label}>
-                                      <span className="sidebar-icon">
-                                        <ItemIcon size={16} />
-                                      </span>
-                                      <span>{item.label}</span>
-                                    </button>
-                                  )}
-                                </NavLink>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  }
-
-                  return (
-                    <NavLink
-                      key={group.id}
-                      to={group.path}
-                      className="no-underline"
-                      onClick={() => onSelectModule?.(group.path)}
-                    >
-                      {({ isActive }) => (
-                        <button className={`sidebar-item w-full ${isActive ? "active" : ""}`} title={group.title}>
-                          <span className="sidebar-icon">
-                            <Icon size={16} />
-                          </span>
-                          <span>{group.title}</span>
-                        </button>
-                      )}
-                    </NavLink>
-                  );
-                })}
+                sidebarGroups.map((group) => (
+                  <NavigationMenu
+                    key={group.id}
+                    group={group}
+                    collapsedGroups={collapsedGroups}
+                    setCollapsedGroups={setCollapsedGroups}
+                    onSelectModule={(path) => {
+                      onSelectModule?.(path);
+                      onClose?.();
+                    }}
+                  />
+                ))}
             </div>
           </section>
-        </div >
+        </div>
 
         {/* <div className="sync-card">
         <div className="sync-ring" />
@@ -206,7 +209,7 @@ function Sidebar({ onSelectModule, isMobileOpen = false, onClose, isSidebarColla
           <div className="sync-subtitle">Permission menu loaded</div>
         </div>
       </div> */}
-      </aside >
+      </aside>
     </>
   );
 }

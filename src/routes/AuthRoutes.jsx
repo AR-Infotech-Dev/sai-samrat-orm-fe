@@ -6,15 +6,38 @@ import Verification from "@auth/components/Verification";
 
 function PublicAuthRoute({ children }) {
   const { authSession } = useAuth();
-  if (authSession) { return <Navigate to="/dashboard" replace />; }
+  if (authSession) {
+    return <Navigate to="/dashboard" replace />;
+  }
   return children;
 }
 export function getAuthRoutes() {
   return (
     <>
-      <Route path="/login" element={<PublicAuthRoute><Login /></PublicAuthRoute>} />
-      <Route path="/forgot-password" element={<PublicAuthRoute><ForgotPassword /></PublicAuthRoute>} />
-      <Route path="/verify-reset" element={<PublicAuthRoute><Verification /></PublicAuthRoute>} />
+      <Route
+        path="/login"
+        element={
+          <PublicAuthRoute>
+            <Login />
+          </PublicAuthRoute>
+        }
+      />
+      <Route
+        path="/forgot-password"
+        element={
+          <PublicAuthRoute>
+            <ForgotPassword />
+          </PublicAuthRoute>
+        }
+      />
+      <Route
+        path="/verify-reset"
+        element={
+          <PublicAuthRoute>
+            <Verification />
+          </PublicAuthRoute>
+        }
+      />
     </>
   );
 }

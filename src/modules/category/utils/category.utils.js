@@ -21,7 +21,8 @@ export function normalizeCategoryData(category = {}) {
     slug: category?.slug || "",
     is_parent: category?.is_parent || category?.isParent || "yes",
     parent_id: category?.parent_id || null,
-    cat_color: category?.cat_color || categoryModuleSchema.form.initialValues.cat_color,
+    cat_color:
+      category?.cat_color || categoryModuleSchema.form.initialValues.cat_color,
     description: category?.description || "",
     status: category?.status || "active",
     is_sys_category: category?.is_sys_category || "no",

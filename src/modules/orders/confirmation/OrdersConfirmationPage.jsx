@@ -1,4 +1,5 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import BreadCrumb from "@/components/ui/BreadCrumb";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
 
@@ -23,12 +24,28 @@ import { KpiCard } from "./components/ConfirmationUI";
 import { formatCurrency } from "@/utils/common";
 
 const normalizeCurrencyCode = (currency = "INR") => {
-  const normalized = String(currency || "INR").trim().toUpperCase();
-  const currencyMap = { "₹": "INR", INR: "INR", "$": "USD", USD: "USD", "€": "EUR", EUR: "EUR", "£": "GBP", GBP: "GBP", "¥": "JPY", JPY: "JPY" };
-  return currencyMap[normalized] || currencyMap[currency] || normalized || "INR";
+  const normalized = String(currency || "INR")
+    .trim()
+    .toUpperCase();
+  const currencyMap = {
+    "₹": "INR",
+    INR: "INR",
+    $: "USD",
+    USD: "USD",
+    "€": "EUR",
+    EUR: "EUR",
+    "£": "GBP",
+    GBP: "GBP",
+    "¥": "JPY",
+    JPY: "JPY",
+  };
+  return (
+    currencyMap[normalized] || currencyMap[currency] || normalized || "INR"
+  );
 };
 
-const getOrderDisplayValue = (row = {}) => Number(row.total_value_in_inr ?? row.total_production_note_value ?? 0) || 0;
+const getOrderDisplayValue = (row = {}) =>
+  Number(row.total_value_in_inr ?? row.total_production_note_value ?? 0) || 0;
 const getOrderBaseInrValue = (row = {}) => {
   const currency = normalizeCurrencyCode(row.currency || "INR");
   const value = getOrderDisplayValue(row);
@@ -38,20 +55,44 @@ const getOrderBaseInrValue = (row = {}) => {
 
 function OrdersConfirmationPage({ menu_id }) {
   const location = useLocation();
+  const menuName = location.pathname;
   const resolvedMenuID = menu_id || ordersModuleSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [isFlyoutOpen, setIsFlyoutOpen] = useState(false);
   const [quickActionLoadingId, setQuickActionLoadingId] = useState(null);
   const orderList = useAppSelector(selectOrderConfirmationRows);
-  const { filterState, setSearchText, applyFilterPayload, setSort, clearFilters } = useModuleFilters("order-confirmation", orderList);
-  const { pagination, page, loading, selectedRowIds, getOrderList, handlePageChange, handleToggleRow, handleToggleAllRows } = useOrderConfirmationModule({ filterState });
-  const { sortConfig, resolvedColumns, defaultVisibleColumnKeys, resolvedFilterFields } = useOrderConfirmationTableConfig({ resolvedMenuID, filterState });
+  const {
+    filterState,
+    setSearchText,
+    applyFilterPayload,
+    setSort,
+    clearFilters,
+  } = useModuleFilters("order-confirmation", orderList);
+  const {
+    pagination,
+    page,
+    loading,
+    selectedRowIds,
+    getOrderList,
+    handlePageChange,
+    handleToggleRow,
+    handleToggleAllRows,
+  } = useOrderConfirmationModule({ filterState });
+  const {
+    sortConfig,
+    resolvedColumns,
+    defaultVisibleColumnKeys,
+    resolvedFilterFields,
+  } = useOrderConfirmationTableConfig({ resolvedMenuID, filterState });
 
   const handleSortChange = (columnKey) => {
     const nextSort = getNextSortConfig(sortConfig, columnKey);
     if (page !== 1) handlePageChange(1);
-    setSort({ order_by: nextSort.key, order: nextSort.direction.toUpperCase() });
+    setSort({
+      order_by: nextSort.key,
+      order: nextSort.direction.toUpperCase(),
+    });
   };
 
   const openReview = (order) => {
@@ -66,12 +107,17 @@ function OrdersConfirmationPage({ menu_id }) {
     }
 
     if (action === "confirm") {
-      const allowed = await confirmAction(`Confirm Production note ${order.production_note_no || ""}?`);
+      const allowed = await confirmAction(
+        `Confirm Production note ${order.production_note_no || ""}?`,
+      );
       if (!allowed) return;
 
       try {
         setQuickActionLoadingId(order.production_note_id);
-        const res = await confirmOrder({ orderId: order.production_note_id, remarks: "" });
+        const res = await confirmOrder({
+          orderId: order.production_note_id,
+          remarks: "",
+        });
         if (!res?.success) {
           toast.error(res?.message || "Unable to confirm order");
           return;
@@ -92,8 +138,14 @@ function OrdersConfirmationPage({ menu_id }) {
   const totals = useMemo(() => {
     return orderList.reduce(
       (acc, row) => {
-        acc.waiting += ["waiting", "Waiting"].includes(row.production_note_status) ? 1 : 0;
-        acc.hold += ["hold", "Hold"].includes(row.production_note_status) ? 1 : 0;
+        acc.waiting += ["waiting", "Waiting"].includes(
+          row.production_note_status,
+        )
+          ? 1
+          : 0;
+        acc.hold += ["hold", "Hold"].includes(row.production_note_status)
+          ? 1
+          : 0;
         acc.high += ["high", "High", "urgent"].includes(row.priority) ? 1 : 0;
         acc.qty += Number(row.total_production_note_qty || 0);
         acc.value += getOrderDisplayValue(row);
@@ -101,34 +153,59 @@ function OrdersConfirmationPage({ menu_id }) {
         acc.currencies.add(normalizeCurrencyCode(row.currency || "INR"));
         return acc;
       },
-      { waiting: 0, hold: 0, high: 0, qty: 0, value: 0, baseInrValue: 0, currencies: new Set() }
+      {
+        waiting: 0,
+        hold: 0,
+        high: 0,
+        qty: 0,
+        value: 0,
+        baseInrValue: 0,
+        currencies: new Set(),
+      },
     );
   }, [orderList]);
 
-  const pendingValueLabel = totals.currencies.size === 1
-    ? formatCurrency(totals.value, [...totals.currencies][0] || "INR")
-    : formatCurrency(totals.baseInrValue, "INR");
-  const pendingValueHint = totals.currencies.size > 1 ? "mixed currency base INR" : "visible queue";
+  const pendingValueLabel =
+    totals.currencies.size === 1
+      ? formatCurrency(totals.value, [...totals.currencies][0] || "INR")
+      : formatCurrency(totals.baseInrValue, "INR");
+  const pendingValueHint =
+    totals.currencies.size > 1 ? "mixed currency base INR" : "visible queue";
 
   useEffect(() => {
     getOrderList();
-  }, [page, filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    page,
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   useEffect(() => {
     if (page !== 1) handlePageChange(1);
-  }, [filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   useEffect(() => {
     const dashboardFilters = location.state?.dashboardFilters;
     if (!Array.isArray(dashboardFilters) || !dashboardFilters.length) return;
-    applyFilterPayload({ filters: dashboardFilters, selectedFilterId: "", searchText: "" });
+    applyFilterPayload({
+      filters: dashboardFilters,
+      selectedFilterId: "",
+      searchText: "",
+    });
     if (page !== 1) handlePageChange(1);
   }, [location.key]);
-
 
   return (
     <>
       <ModulePageLayout
+        breadCrumb={<BreadCrumb menuName={menuName} />}
         title={ordersModuleSchema.title}
         description={ordersModuleSchema.description}
         controls={
@@ -137,8 +214,8 @@ function OrdersConfirmationPage({ menu_id }) {
             canDelete={false}
             loading={loading}
             onRefresh={getOrderList}
-            onCreate={() => { }}
-            onDeleteSelected={() => { }}
+            onCreate={() => {}}
+            onDeleteSelected={() => {}}
             showDelete={false}
             filter={
               <DynamicFilter
@@ -147,9 +224,9 @@ function OrdersConfirmationPage({ menu_id }) {
                 savedFilters={ordersModuleSchema.savedFilters}
                 onSearch={setSearchText}
                 onApplyFilters={applyFilterPayload}
-                onSaveFilter={() => { }}
-                onDeleteFilter={() => { }}
-                onSelectSavedFilter={() => { }}
+                onSaveFilter={() => {}}
+                onDeleteFilter={() => {}}
+                onSelectSavedFilter={() => {}}
                 onClearFilters={clearFilters}
               />
             }
@@ -184,14 +261,48 @@ function OrdersConfirmationPage({ menu_id }) {
             )}
           />
         }
-        footer={<ModulePagination pagination={pagination} onPageChange={handlePageChange} />}
+        footer={
+          <ModulePagination
+            pagination={pagination}
+            onPageChange={handlePageChange}
+          />
+        }
       >
         <div className="my-1.5 mt-2 grid w-full gap-2 md:grid-cols-2 xl:grid-cols-5">
-          <KpiCard icon={Clock3} label="Waiting Notes" value={totals.waiting} hint="confirmation pending" />
-          <KpiCard icon={PauseCircle} label="Hold Notes" value={totals.hold} hint="needs reason" tone="amber" />
-          <KpiCard icon={RotateCcw} label="High Priority" value={totals.high} hint="quick review" tone="red" />
-          <KpiCard icon={CheckCircle2} label="Total Qty" value={totals.qty.toLocaleString("en-IN")} hint="visible queue" tone="green" />
-          <KpiCard icon={CheckCircle2} label="Pending Value" value={pendingValueLabel} hint={pendingValueHint} tone="blue" />
+          <KpiCard
+            icon={Clock3}
+            label="Waiting Notes"
+            value={totals.waiting}
+            hint="confirmation pending"
+          />
+          <KpiCard
+            icon={PauseCircle}
+            label="Hold Notes"
+            value={totals.hold}
+            hint="needs reason"
+            tone="amber"
+          />
+          <KpiCard
+            icon={RotateCcw}
+            label="High Priority"
+            value={totals.high}
+            hint="quick review"
+            tone="red"
+          />
+          <KpiCard
+            icon={CheckCircle2}
+            label="Total Qty"
+            value={totals.qty.toLocaleString("en-IN")}
+            hint="visible queue"
+            tone="green"
+          />
+          <KpiCard
+            icon={CheckCircle2}
+            label="Pending Value"
+            value={pendingValueLabel}
+            hint={pendingValueHint}
+            tone="blue"
+          />
         </div>
       </ModulePageLayout>
 

@@ -7,7 +7,7 @@ export function getProductIdentifier(product = {}) {
 export function normalizeProductData(product = {}) {
   return {
     ...productsModuleSchema.form.initialValues,
-    ...product
+    ...product,
   };
 }
 

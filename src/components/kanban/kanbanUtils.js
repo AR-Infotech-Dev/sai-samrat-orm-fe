@@ -31,12 +31,14 @@ export function normalizeKanbanColumns(rawColumns = [], config = {}) {
   const labelKey = config.categoryLabelKey || "categoryName";
   const colorKey = config.categoryColorKey || "cat_color";
 
-  return rawColumns.map((item) => ({
-    id: String(item?.[valueKey] ?? ""),
-    title: item?.[labelKey] || "Untitled",
-    color: item?.[colorKey] || "",
-    raw: item,
-  })).filter((item) => item.id);
+  return rawColumns
+    .map((item) => ({
+      id: String(item?.[valueKey] ?? ""),
+      title: item?.[labelKey] || "Untitled",
+      color: item?.[colorKey] || "",
+      raw: item,
+    }))
+    .filter((item) => item.id);
 }
 
 // Groups incoming rows by Kanban column and attaches UI-only metadata.
@@ -63,7 +65,9 @@ export function buildKanbanState(columns = [], rows = [], config = {}) {
 // Finds the current column for a card id inside the board state.
 export function findColumnIdForCard(boardState = {}, cardId) {
   return Object.keys(boardState).find((columnId) =>
-    (boardState[columnId] || []).some((item) => String(item._kanbanId) === String(cardId))
+    (boardState[columnId] || []).some(
+      (item) => String(item._kanbanId) === String(cardId),
+    ),
   );
 }
 
@@ -75,14 +79,19 @@ export function reorderKanbanState(
   toColumnId,
   targetIndex = -1,
   config = {},
-  targetColumn = null
+  targetColumn = null,
 ) {
   const nextState = Object.fromEntries(
-    Object.entries(boardState).map(([columnId, items]) => [columnId, [...items]])
+    Object.entries(boardState).map(([columnId, items]) => [
+      columnId,
+      [...items],
+    ]),
   );
 
   const sourceItems = nextState[fromColumnId] || [];
-  const movingIndex = sourceItems.findIndex((item) => String(item._kanbanId) === String(activeCardId));
+  const movingIndex = sourceItems.findIndex(
+    (item) => String(item._kanbanId) === String(activeCardId),
+  );
 
   if (movingIndex === -1) {
     return boardState;

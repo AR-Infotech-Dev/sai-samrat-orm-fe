@@ -42,9 +42,14 @@ export const bottleneckActionByStage = {
 };
 
 export const getDashboardAction = (key) => dashboardActions[key] || null;
-export const getBottleneckAction = (stage) => bottleneckActionByStage[stage] || null;
+export const getBottleneckAction = (stage) =>
+  bottleneckActionByStage[stage] || null;
 
-export const buildDashboardNavigationState = ({ source, title, filters = [] } = {}) => ({
+export const buildDashboardNavigationState = ({
+  source,
+  title,
+  filters = [],
+} = {}) => ({
   dashboardFilters: filters,
   dashboardSource: source || "dashboard",
   dashboardTitle: title || "Dashboard Filter",

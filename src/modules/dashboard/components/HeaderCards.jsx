@@ -8,7 +8,15 @@ const toneClasses = {
   red: "border-red-100 bg-red-50 text-red-500",
 };
 
-function HeaderCards({ title = "-", icon: Icon = ShoppingCart, value = "-", tone = "orange", delta, trend, loading = false }) {
+function HeaderCards({
+  title = "-",
+  icon: Icon = ShoppingCart,
+  value = "-",
+  tone = "orange",
+  delta,
+  trend,
+  loading = false,
+}) {
   if (loading) {
     return (
       <div className="h-[66px] animate-pulse rounded-sm border border-orange-100 bg-white p-2 shadow-xs">
@@ -28,14 +36,22 @@ function HeaderCards({ title = "-", icon: Icon = ShoppingCart, value = "-", tone
   return (
     <div className="h-[66px] rounded-sm border border-orange-100 bg-white p-2 shadow-xs transition hover:border-orange-200 hover:shadow-sm">
       <div className="flex h-full items-center gap-2">
-        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border ${toneClasses[tone] || toneClasses.orange}`}>
+        <span
+          className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border ${toneClasses[tone] || toneClasses.orange}`}
+        >
           <Icon size={17} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[11px] font-semibold text-slate-400">{title}</p>
-          <p className="text-lg font-black leading-tight text-slate-800">{value}</p>
+          <p className="truncate text-[11px] font-semibold text-slate-400">
+            {title}
+          </p>
+          <p className="text-lg font-black leading-tight text-slate-800">
+            {value}
+          </p>
           {delta != null ? (
-            <p className={`truncate text-[9px] font-bold ${down ? "text-red-500" : "text-emerald-600"}`}>
+            <p
+              className={`truncate text-[9px] font-bold ${down ? "text-red-500" : "text-emerald-600"}`}
+            >
               {down ? "▼" : "▲"} {delta}
             </p>
           ) : null}

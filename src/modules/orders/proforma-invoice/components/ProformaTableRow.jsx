@@ -7,7 +7,9 @@ function ProformaTableRow({ row, index, columns, table, onEdit }) {
           key={column.key}
           className={`${column.className || ""} ${column.isActionsColumn ? "table-actions-cell" : ""}`.trim()}
           style={table.getCellStyle(column)}
-          onClick={!column.isActionsColumn && !column.checkbox ? onEdit : undefined}
+          onClick={
+            !column.isActionsColumn && !column.checkbox ? onEdit : undefined
+          }
         >
           {column.isActionsColumn
             ? table.renderActionCell(row, index)

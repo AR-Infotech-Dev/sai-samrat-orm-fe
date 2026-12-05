@@ -41,12 +41,20 @@ function OrderPlanningSplit() {
           const Icon = item.icon;
           return (
             <div key={item.label} className="flex items-center gap-3">
-              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${item.tone}`}>
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${item.tone}`}
+              >
                 <Icon size={18} />
               </span>
               <div className="min-w-0">
-                <p className="truncate text-xs font-medium text-slate-400">{item.label}</p>
-                <p className={`text-lg font-bold text-slate-700 ${item.valueClassName || ""}`}>{item.value}</p>
+                <p className="truncate text-xs font-medium text-slate-400">
+                  {item.label}
+                </p>
+                <p
+                  className={`text-lg font-bold text-slate-700 ${item.valueClassName || ""}`}
+                >
+                  {item.value}
+                </p>
               </div>
             </div>
           );

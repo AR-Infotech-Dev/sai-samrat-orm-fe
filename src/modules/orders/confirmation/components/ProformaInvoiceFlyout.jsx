@@ -53,10 +53,18 @@ function ProformaInvoiceFlyout({ isOpen, onClose, order }) {
       isOpen={isOpen}
       onClose={onClose}
       title="Proforma Invoice Preview"
-      subtitle={invoice?.pi_no || order?.production_code || "Preview generated from backend template"}
+      subtitle={
+        invoice?.pi_no ||
+        order?.production_code ||
+        "Preview generated from backend template"
+      }
       panelClassName="pi-preview-flyout"
       closeButton={
-        <button className="flyout-close" onClick={onClose} aria-label="Close proforma invoice preview">
+        <button
+          className="flyout-close"
+          onClick={onClose}
+          aria-label="Close proforma invoice preview"
+        >
           <X size={18} />
         </button>
       }
@@ -67,11 +75,21 @@ function ProformaInvoiceFlyout({ isOpen, onClose, order }) {
             Backend rendered preview
           </span>
           <div className="flex items-center gap-2">
-            <ActionButton type="button" variant="flyoutSecondary" disabled={loading} onClick={loadPreview}>
+            <ActionButton
+              type="button"
+              variant="flyoutSecondary"
+              disabled={loading}
+              onClick={loadPreview}
+            >
               {loading ? <Spinner /> : <RefreshCcw size={15} />}
               Refresh
             </ActionButton>
-            <ActionButton type="button" variant="flyoutPrimary" disabled={loading || !previewHtml} onClick={handlePrint}>
+            <ActionButton
+              type="button"
+              variant="flyoutPrimary"
+              disabled={loading || !previewHtml}
+              onClick={handlePrint}
+            >
               <Printer size={15} />
               Print / Save PDF
             </ActionButton>

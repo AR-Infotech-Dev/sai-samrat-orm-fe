@@ -2,7 +2,7 @@ import { Database, SearchX } from "lucide-react";
 
 function NoTableData({ colSpan = 1 }) {
   return (
-    <tr className="w-full" style={{ width: '100%' }} >
+    <tr className="w-full" style={{ width: "100%" }}>
       <td colSpan={colSpan} className="table-empty-cell">
         <div className="table-empty-state">
           <div className="table-empty-visual">
@@ -17,7 +17,10 @@ function NoTableData({ colSpan = 1 }) {
           </div>
           <div className="table-empty-copy">
             <h3>No Data Found</h3>
-            <p>No records match the current view. Try adjusting filters, search, or visible columns.</p>
+            <p>
+              No records match the current view. Try adjusting filters, search,
+              or visible columns.
+            </p>
           </div>
         </div>
       </td>

@@ -6,7 +6,12 @@ export function buildJoinedOptions(joinConfig, selectedValue, selectedLabel) {
     label: option.label ?? option[joinConfig.labelKey],
   }));
 
-  if (selectedValue && !configuredOptions.some((option) => String(option.value) === String(selectedValue))) {
+  if (
+    selectedValue &&
+    !configuredOptions.some(
+      (option) => String(option.value) === String(selectedValue),
+    )
+  ) {
     return [
       ...configuredOptions,
       {
@@ -24,7 +29,12 @@ export function getSelectedLabel(field, value, selectedUser) {
   }
 
   if (field.name === "roleID") {
-    return selectedUser?.roleName || selectedUser?.role_name || selectedUser?.roleID || value;
+    return (
+      selectedUser?.roleName ||
+      selectedUser?.role_name ||
+      selectedUser?.roleID ||
+      value
+    );
   }
 
   return value;
@@ -40,7 +50,11 @@ export function normalizeUserData(selectedUser = {}) {
     contactNo: selectedUser?.contactNo || selectedUser?.contactno || "",
     whatsappNo: selectedUser?.whatsappNo || selectedUser?.whatsappno || "",
     // dateOfBirth: selectedUser?.dateOfBirth || selectedUser?.dateofbirth || "",
-    roleID: selectedUser?.roleID || selectedUser?.roleid || selectedUser?.roleId || "",
+    roleID:
+      selectedUser?.roleID ||
+      selectedUser?.roleid ||
+      selectedUser?.roleId ||
+      "",
     is_approver: selectedUser?.is_approver || "no",
     time_zone: selectedUser?.time_zone || "Asia/Kolkata",
     google_location: selectedUser?.google_location || "",
@@ -59,7 +73,12 @@ export const generateCredentials = (name, birthDate) => {
   const month = String(dob.getMonth() + 1).padStart(2, "0");
   const year = dob.getFullYear();
   const username = cleanName.split("_")[0] + "@" + year;
-  const password = cleanName.charAt(0).toUpperCase() + day + month + "@" + String(year).slice(-2);
+  const password =
+    cleanName.charAt(0).toUpperCase() +
+    day +
+    month +
+    "@" +
+    String(year).slice(-2);
 
   return {
     userName: username,

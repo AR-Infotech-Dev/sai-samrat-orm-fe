@@ -1,18 +1,48 @@
 export function getLifecycleTone(status = "") {
-  const key = String(status).trim().toLowerCase().replace(/[\s-]+/g, "_");
-  if (["hold", "on_hold", "cancelled", "critical", "rework", "overdue"].includes(key)) return "hold";
-  if (["partial_dispatch", "partially_dispatch", "partially_dispatched"].includes(key)) return "partial-dispatch";
+  const key = String(status)
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_");
+  if (
+    ["hold", "on_hold", "cancelled", "critical", "rework", "overdue"].includes(
+      key,
+    )
+  )
+    return "hold";
+  if (
+    ["partial_dispatch", "partially_dispatch", "partially_dispatched"].includes(
+      key,
+    )
+  )
+    return "partial-dispatch";
   if (["dispatch", "dispatched", "completed"].includes(key)) return "completed";
   if (["ready", "ready_stock"].includes(key)) return "ready";
-  if (["production", "in_progress", "partially_ready", "not_started"].includes(key)) return "production";
-  if (["planning", "planned", "partial_planned", "not_planned", "confirmed"].includes(key)) return "planning";
-  if (["draft", "waiting", "confirmation", "pending"].includes(key)) return "confirmation";
+  if (
+    ["production", "in_progress", "partially_ready", "not_started"].includes(
+      key,
+    )
+  )
+    return "production";
+  if (
+    [
+      "planning",
+      "planned",
+      "partial_planned",
+      "not_planned",
+      "confirmed",
+    ].includes(key)
+  )
+    return "planning";
+  if (["draft", "waiting", "confirmation", "pending"].includes(key))
+    return "confirmation";
   return "neutral";
 }
 
 export function getParentLifecycleStatus(row = {}) {
   const status = row.production_note_status || row.current_stage || "";
-  const key = String(status).toLowerCase().replace(/[\s-]+/g, "_");
+  const key = String(status)
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_");
   if (["hold", "on_hold", "cancelled"].includes(key)) return status;
   const ordered = Number(row.production_note_qty || 0);
   const dispatched = Number(row.dispatched_qty || 0);
@@ -50,9 +80,19 @@ export const parseCustomerProducts = (value) => {
   }
 };
 export const productMatchesAlert = (product = {}, alert = {}) => {
-  const sameSerial = product.serial_number && alert.serial_number && String(product.serial_number) === String(alert.serial_number);
-  const sameProductName = product.product_name && alert.product_name && String(product.product_name) === String(alert.product_name);
-  const sameExpiry = product.expiry_date && alert.expiry_date && String(product.expiry_date).slice(0, 10) === String(alert.expiry_date).slice(0, 10);
+  const sameSerial =
+    product.serial_number &&
+    alert.serial_number &&
+    String(product.serial_number) === String(alert.serial_number);
+  const sameProductName =
+    product.product_name &&
+    alert.product_name &&
+    String(product.product_name) === String(alert.product_name);
+  const sameExpiry =
+    product.expiry_date &&
+    alert.expiry_date &&
+    String(product.expiry_date).slice(0, 10) ===
+      String(alert.expiry_date).slice(0, 10);
 
   return sameSerial || (sameProductName && sameExpiry);
 };
@@ -70,15 +110,16 @@ export const getDateInputMinValue = (currentExpiry = "") => {
   const currentExpiryDate = new Date(`${currentExpiryValue}T00:00:00`);
   const todayDate = new Date(`${todayValue}T00:00:00`);
 
-  if (Number.isNaN(currentExpiryDate.getTime()) || currentExpiryDate < todayDate) {
+  if (
+    Number.isNaN(currentExpiryDate.getTime()) ||
+    currentExpiryDate < todayDate
+  ) {
     return todayValue;
   }
 
   return currentExpiryValue;
 };
-export const getRedirectFilters = ({ label = '', redirectTo = '' }) => {
-
-}
+export const getRedirectFilters = ({ label = "", redirectTo = "" }) => {};
 export const customerSmartSelectConfig = {
   type: "customer",
   source: "customer",
@@ -92,7 +133,7 @@ export const customerSmartSelectConfig = {
   multi: false,
   statusCheck: true,
   allowAddNew: false,
-  customParameters: { status: "active", },
+  customParameters: { status: "active" },
   getValue: (customer) => customer.customer_id,
   getLabel: (customer) => {
     return customer.name || customer.customer_name || "Unnamed Customer";

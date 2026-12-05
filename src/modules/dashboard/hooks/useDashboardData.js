@@ -1,5 +1,14 @@
 ﻿import { useCallback, useEffect, useMemo, useState } from "react";
-import { Activity, AlertTriangle, Building2, CalendarDays, CheckCircle2, Ticket, UserCheck, Users } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  Building2,
+  CalendarDays,
+  CheckCircle2,
+  Ticket,
+  UserCheck,
+  Users,
+} from "lucide-react";
 import { emptyDashboardData } from "../data/module.schema";
 import { getDashboard } from "../data/dashboard.service";
 import { getRoleLabel, isAdminRole } from "../utils/dashboard.utils";
@@ -58,7 +67,9 @@ export const useDashboardData = ({ roleSlug = "user" } = {}) => {
   };
 
   const resolvedRoleSlug = dashboardData?.role || roleSlug;
-  const adminView = dashboardData?.scope ? dashboardData.scope === "admin" : isAdminRole(roleSlug);
+  const adminView = dashboardData?.scope
+    ? dashboardData.scope === "admin"
+    : isAdminRole(roleSlug);
 
   const dashboard = useMemo(
     () => ({
@@ -78,9 +89,11 @@ export const useDashboardData = ({ roleSlug = "user" } = {}) => {
       amcAlerts: dashboardData.amcAlerts || [],
       productExpiryAlerts: dashboardData.productExpiryAlerts || [],
       title: adminView ? "Operations Dashboard" : "My Dashboard",
-      subtitle: adminView ? "Live CRM workload, team performance, and SLA health." : "Your assigned work, follow-ups, and ticket progress.",
+      subtitle: adminView
+        ? "Live CRM workload, team performance, and SLA health."
+        : "Your assigned work, follow-ups, and ticket progress.",
     }),
-    [adminView, dashboardData, resolvedRoleSlug]
+    [adminView, dashboardData, resolvedRoleSlug],
   );
 
   return {

@@ -21,14 +21,22 @@ export const useOrderConfirmationModule = ({ filterState }) => {
   const orderList = useAppSelector(selectOrderConfirmationRows);
 
   const getOrderList = async () => {
-    const action = await dispatch(fetchOrderConfirmations({ filterState, page }));
-    if (fetchOrderConfirmations.rejected.match(action)) toast.error(action.payload || "Error while fetching production note confirmations");
+    const action = await dispatch(
+      fetchOrderConfirmations({ filterState, page }),
+    );
+    if (fetchOrderConfirmations.rejected.match(action))
+      toast.error(
+        action.payload || "Error while fetching production note confirmations",
+      );
   };
 
-  const handlePageChange = (pageNumber) => dispatch(setOrderConfirmationPage(pageNumber));
+  const handlePageChange = (pageNumber) =>
+    dispatch(setOrderConfirmationPage(pageNumber));
 
   const handleToggleRow = (rowId, checked) => {
-    const currentSelectedRowIds = Array.isArray(selectedRowIds) ? selectedRowIds : [];
+    const currentSelectedRowIds = Array.isArray(selectedRowIds)
+      ? selectedRowIds
+      : [];
     const nextSelectedRowIds = checked
       ? [...new Set([...currentSelectedRowIds, rowId])]
       : currentSelectedRowIds.filter((item) => item !== rowId);
@@ -36,8 +44,15 @@ export const useOrderConfirmationModule = ({ filterState }) => {
   };
 
   const handleToggleAllRows = (checked) => {
-    if (!checked) { dispatch(clearOrderConfirmationSelection()); return; }
-    dispatch(setOrderConfirmationSelection(orderList.map((row) => row?.production_note_id).filter(Boolean)));
+    if (!checked) {
+      dispatch(clearOrderConfirmationSelection());
+      return;
+    }
+    dispatch(
+      setOrderConfirmationSelection(
+        orderList.map((row) => row?.production_note_id).filter(Boolean),
+      ),
+    );
   };
 
   return {
@@ -50,7 +65,9 @@ export const useOrderConfirmationModule = ({ filterState }) => {
     getOrderList,
     handleToggleRow,
     handleToggleAllRows,
-    handleDeleteSelected: () => toast.info("Confirmation screen वर delete action नाही."),
-    handleDeleteRow: () => toast.info("Confirmation screen वर delete action नाही."),
+    handleDeleteSelected: () =>
+      toast.info("Confirmation screen वर delete action नाही."),
+    handleDeleteRow: () =>
+      toast.info("Confirmation screen वर delete action नाही."),
   };
 };

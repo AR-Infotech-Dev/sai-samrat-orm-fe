@@ -21,7 +21,6 @@ function UserForm({ isOpen, onClose, selectedUser, onAfterSave, menu_id }) {
     handleSave,
   } = useUserForm({ isOpen, onClose, selectedUser, onAfterSave });
 
-
   return (
     <FlyoutPanel
       isOpen={isOpen}
@@ -29,7 +28,11 @@ function UserForm({ isOpen, onClose, selectedUser, onAfterSave, menu_id }) {
       title={selectedUser ? "Edit User" : "Create User"}
       panelClassName="!w-[640px] max-w-full"
       closeButton={
-        <button className="flyout-close" onClick={handleClose} aria-label="Close panel">
+        <button
+          className="flyout-close"
+          onClick={handleClose}
+          aria-label="Close panel"
+        >
           <X size={18} />
         </button>
       }

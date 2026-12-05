@@ -2,16 +2,24 @@ import { buildFallbackColumnsFromKeys } from "../../../utils/moduleStructure";
 import { z } from "zod";
 
 const FIXED_TABLE_COLUMNS = [
-  { key: "select", className: "check-col", checkbox: true, width: 42, minWidth: 42, resizable: false },
+  {
+    key: "select",
+    className: "check-col",
+    checkbox: true,
+    width: 42,
+    minWidth: 42,
+    resizable: false,
+  },
   // { key: "favorite", className: "icon-col", width: 42, minWidth: 42, resizable: false },
 ];
 export const usersModuleSchema = {
   // Copy this object for the next module and update API paths, joined tables,
   // default columns, skip fields, label mappings, and form sections only.
   title: "Users",
-  description: "Manage users, roles, company assignment, and approval access from one place.",
+  description:
+    "Manage users, roles, company assignment, and approval access from one place.",
   menu_id: 20,
-  primaryKey: 'adminID',
+  primaryKey: "adminID",
   api: {
     list: "/users",
     delete: "/users/delete",
@@ -39,8 +47,33 @@ export const usersModuleSchema = {
       options: [],
     },
   ],
-  defaultColumns: ["name", "userName", "email", "contactNo", "roleID", "status"],
-  skipFields: ["user_setting", "gfcmToken", "otp", "country_code", "otp_exp_time", "g_cal_token", "one_drive_access_token", "is_google_sync", "is_one_drive_sync", "ftoken", "isVerified", "photo", "adminID", "latitude", "longitude", "roleOfUser", "password"],
+  defaultColumns: [
+    "name",
+    "userName",
+    "email",
+    "contactNo",
+    "roleID",
+    "status",
+  ],
+  skipFields: [
+    "user_setting",
+    "gfcmToken",
+    "otp",
+    "country_code",
+    "otp_exp_time",
+    "g_cal_token",
+    "one_drive_access_token",
+    "is_google_sync",
+    "is_one_drive_sync",
+    "ftoken",
+    "isVerified",
+    "photo",
+    "adminID",
+    "latitude",
+    "longitude",
+    "roleOfUser",
+    "password",
+  ],
   tableCellConfig: [
     { column_name: "name", type: "person" },
     { column_name: "userName", type: "person" },
@@ -86,24 +119,63 @@ export const usersModuleSchema = {
       {
         columns: 3,
         fields: [
-          { name: "name", label: "Name", type: "text", required: true, placeholder: "Enter name" },
-          { name: "email", label: "Email", type: "email", required: true, placeholder: "Enter email" },
-          { name: "dateOfBirth", label: "Date of birth", type: "date", required: true, placeholder: "Birth date" },
-        ]
+          {
+            name: "name",
+            label: "Name",
+            type: "text",
+            required: true,
+            placeholder: "Enter name",
+          },
+          {
+            name: "email",
+            label: "Email",
+            type: "email",
+            required: true,
+            placeholder: "Enter email",
+          },
+          {
+            name: "dateOfBirth",
+            label: "Date of birth",
+            type: "date",
+            required: true,
+            placeholder: "Birth date",
+          },
+        ],
       },
       {
         columns: 3,
         fields: [
-          { name: "userName", label: "User Name", type: "text", required: true, disabled: true, placeholder: "Enter user name" },
-          { name: "whatsappNo", label: "Whatsapp Number", type: "text", placeholder: "Enter whatsapp number" },
+          {
+            name: "userName",
+            label: "User Name",
+            type: "text",
+            required: true,
+            disabled: true,
+            placeholder: "Enter user name",
+          },
+          {
+            name: "whatsappNo",
+            label: "Whatsapp Number",
+            type: "text",
+            placeholder: "Enter whatsapp number",
+          },
           {
             name: "time_zone",
             label: "Time Zone",
             type: "select",
             options: [
-              { value: "Asia/Kolkata", label: "(UTC+05:30) India Standard Time (IST)" },
-              { value: "UTC+04:00", label: "(UTC+04:00) Gulf Standard Time (GST)" },
-              { value: "UTC+00:00", label: "(UTC+00:00) Greenwich Mean Time (GMT)" },
+              {
+                value: "Asia/Kolkata",
+                label: "(UTC+05:30) India Standard Time (IST)",
+              },
+              {
+                value: "UTC+04:00",
+                label: "(UTC+04:00) Gulf Standard Time (GST)",
+              },
+              {
+                value: "UTC+00:00",
+                label: "(UTC+00:00) Greenwich Mean Time (GMT)",
+              },
             ],
           },
         ],
@@ -125,8 +197,8 @@ export const usersModuleSchema = {
               labelKey: "roleName",
               valueKey: "roleID",
               placeholder: "Select Role",
-              multi: false
-            }
+              multi: false,
+            },
           },
           {
             name: "is_approver",
@@ -137,12 +209,17 @@ export const usersModuleSchema = {
               { value: "no", label: "No" },
             ],
           },
-        ]
+        ],
       },
       {
         columns: 3,
         fields: [
-          { name: "google_location", label: "Google Location", type: "text", placeholder: "Enter google location" },
+          {
+            name: "google_location",
+            label: "Google Location",
+            type: "text",
+            placeholder: "Enter google location",
+          },
           {
             name: "status",
             label: "Status",
@@ -186,14 +263,19 @@ export const usersModuleSchema = {
           //   // }}
           //   //   />
           // },
-
         ],
       },
 
       {
         columns: 1,
         fields: [
-          { name: "address", label: "Address", type: "editor", placeholder: "Enter address", rows: 4 },
+          {
+            name: "address",
+            label: "Address",
+            type: "editor",
+            placeholder: "Enter address",
+            rows: 4,
+          },
         ],
       },
     ],
@@ -211,18 +293,30 @@ export const usersModuleSchema = {
   //   status: z.string()
   // })
   validationSchema: z.object({
-    name: z.string().nullable().refine((val) => val !== null && val.trim() !== "", {
-      message: "Name is required",
-    }),
-    userName: z.string().nullable().refine((val) => val !== null && val.trim() !== "", {
-      message: "User Name is required",
-    }),
-    email: z.string().nullable().refine((val) => val !== null && val.trim() !== "", {
-      message: "Email is required",
-    }).refine((val) => /\S+@\S+\.\S+/.test(val), {
-      message: "Invalid email address",
-    }),
-    dateOfBirth: z.coerce.date().nullable()
+    name: z
+      .string()
+      .nullable()
+      .refine((val) => val !== null && val.trim() !== "", {
+        message: "Name is required",
+      }),
+    userName: z
+      .string()
+      .nullable()
+      .refine((val) => val !== null && val.trim() !== "", {
+        message: "User Name is required",
+      }),
+    email: z
+      .string()
+      .nullable()
+      .refine((val) => val !== null && val.trim() !== "", {
+        message: "Email is required",
+      })
+      .refine((val) => /\S+@\S+\.\S+/.test(val), {
+        message: "Invalid email address",
+      }),
+    dateOfBirth: z.coerce
+      .date()
+      .nullable()
       .refine((val) => val !== null, {
         message: "Date of Birth is required",
       })
@@ -232,11 +326,16 @@ export const usersModuleSchema = {
       .refine((val) => val && val <= new Date(), {
         message: "Birth date cannot be in the future",
       }),
-    roleID: z.any().refine((value) => value !== "" && value !== null && value !== undefined, {
-      message: "Role is required",
-    }),
-    status: z.string()
-  })
+    roleID: z
+      .any()
+      .refine(
+        (value) => value !== "" && value !== null && value !== undefined,
+        {
+          message: "Role is required",
+        },
+      ),
+    status: z.string(),
+  }),
 };
 
 export const usersFallbackColumns = [

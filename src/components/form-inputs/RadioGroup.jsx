@@ -14,7 +14,10 @@ const RadioGroup = ({
 
       <div className={`flex gap-4 ${className}`}>
         {options.map((opt) => (
-          <label key={opt.value} className="flex items-center gap-2 text-sm cursor-pointer">
+          <label
+            key={opt.value}
+            className="flex items-center gap-2 text-sm cursor-pointer"
+          >
             <input
               type="radio"
               name={name}

@@ -1,11 +1,21 @@
 import { Eye, EyeOff } from "lucide-react";
 import { editableProfileFields } from "../utils/profile.utils";
 
-export function ProfileField({ label, name, value, type = "text", required = false, icon: Icon, onChange }) {
+export function ProfileField({
+  label,
+  name,
+  value,
+  type = "text",
+  required = false,
+  icon: Icon,
+  onChange,
+}) {
   const editable = editableProfileFields.has(name);
 
   return (
-    <label className={`profile-form-field ${editable ? "is-editable" : "is-readonly"}`}>
+    <label
+      className={`profile-form-field ${editable ? "is-editable" : "is-readonly"}`}
+    >
       <span className="profile-form-label">
         {Icon ? <Icon size={13} /> : null}
         {label}
@@ -39,7 +49,12 @@ export function ReadonlySegment({ label, value, options }) {
       <span className="profile-form-label">{label}</span>
       <div className="profile-segment">
         {options.map((option) => (
-          <span key={option.value} className={String(value).toLowerCase() === option.value ? "active" : ""}>
+          <span
+            key={option.value}
+            className={
+              String(value).toLowerCase() === option.value ? "active" : ""
+            }
+          >
             {option.label}
           </span>
         ))}
@@ -48,10 +63,20 @@ export function ReadonlySegment({ label, value, options }) {
   );
 }
 
-export function PasswordField({ label, value, placeholder, visible, disabled = false, onToggle, onChange }) {
+export function PasswordField({
+  label,
+  value,
+  placeholder,
+  visible,
+  disabled = false,
+  onToggle,
+  onChange,
+}) {
   return (
     <label className="profile-form-field is-editable profile-password-field">
-      <span className="profile-form-label">{label} <b>*</b></span>
+      <span className="profile-form-label">
+        {label} <b>*</b>
+      </span>
       <span className="profile-password-input-wrap">
         <input
           type={visible ? "text" : "password"}

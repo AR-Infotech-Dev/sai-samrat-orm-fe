@@ -37,7 +37,9 @@ export const useCategoriesModule = ({ filterState }) => {
   };
 
   const handleToggleRow = (rowId, checked) => {
-    const currentSelectedRowIds = Array.isArray(selectedRowIds) ? selectedRowIds : [];
+    const currentSelectedRowIds = Array.isArray(selectedRowIds)
+      ? selectedRowIds
+      : [];
     const nextSelectedRowIds = checked
       ? [...new Set([...currentSelectedRowIds, rowId])]
       : currentSelectedRowIds.filter((item) => item !== rowId);
@@ -50,9 +52,11 @@ export const useCategoriesModule = ({ filterState }) => {
       return;
     }
 
-    dispatch(setCategoriesSelection(
-      categoryList.map((row) => row?.category_id).filter(Boolean)
-    ));
+    dispatch(
+      setCategoriesSelection(
+        categoryList.map((row) => row?.category_id).filter(Boolean),
+      ),
+    );
   };
 
   const handleDeleteSelected = async () => {
@@ -64,7 +68,9 @@ export const useCategoriesModule = ({ filterState }) => {
     const action = await dispatch(deleteCategoryItems(selectedRowIds));
 
     if (deleteCategoryItems.fulfilled.match(action)) {
-      toast.success(action.payload?.message || "Categories deleted successfully.");
+      toast.success(
+        action.payload?.message || "Categories deleted successfully.",
+      );
       await getCategoryList();
       return;
     }
@@ -79,12 +85,14 @@ export const useCategoriesModule = ({ filterState }) => {
       return;
     }
 
-    if (!await confirmAction("Delete this category?")) return;
+    if (!(await confirmAction("Delete this category?"))) return;
 
     const action = await dispatch(deleteCategoryItems([rowId]));
 
     if (deleteCategoryItems.fulfilled.match(action)) {
-      toast.success(action.payload?.message || "Category deleted successfully.");
+      toast.success(
+        action.payload?.message || "Category deleted successfully.",
+      );
       await getCategoryList();
       return;
     }

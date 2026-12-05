@@ -8,10 +8,17 @@ import {
   normalizeProductSavePayload,
 } from "../utils/products.utils";
 
-export function useProductForm({ isOpen, onClose, selectedProduct, onAfterSave }) {
+export function useProductForm({
+  isOpen,
+  onClose,
+  selectedProduct,
+  onAfterSave,
+}) {
   const [loading, setLoading] = useState(false);
   const [fetchingProduct, setFetchingProduct] = useState(false);
-  const [formData, setFormData] = useState(productsModuleSchema.form.initialValues);
+  const [formData, setFormData] = useState(
+    productsModuleSchema.form.initialValues,
+  );
   const [errors, setErrors] = useState({});
 
   const mode = selectedProduct ? "edit" : "create";
@@ -75,7 +82,10 @@ export function useProductForm({ isOpen, onClose, selectedProduct, onAfterSave }
       const res = await saveProduct({ mode, productId, payload });
 
       if (res.success) {
-        toast.success(res?.message || `Product ${mode === "create" ? "created" : "updated"} successfully`);
+        toast.success(
+          res?.message ||
+            `Product ${mode === "create" ? "created" : "updated"} successfully`,
+        );
         setFormData(productsModuleSchema.form.initialValues);
         onClose();
         onAfterSave?.();

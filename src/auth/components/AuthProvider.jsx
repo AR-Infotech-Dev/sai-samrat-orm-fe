@@ -1,5 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { getCurrentSession, logoutFromLocalAuth } from "@auth/utils/authStorage";
+import {
+  getCurrentSession,
+  logoutFromLocalAuth,
+} from "@auth/utils/authStorage";
 import { useNavigate } from "react-router-dom";
 const AuthContext = createContext(null);
 
@@ -14,25 +17,24 @@ function AuthProvider({ children }) {
     }
   }, []);
 
-  const value = useMemo(() => ({
-    authSession,
-    login(session) {
-      setAuthSession(session);
-    },
-    logout() {
-      logoutFromLocalAuth();
-      setAuthSession(null);
-      setTimeout(()=>{
-        navigate('/login');
-      },2000);
-    }
-  }), [authSession]);
-
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
+  const value = useMemo(
+    () => ({
+      authSession,
+      login(session) {
+        setAuthSession(session);
+      },
+      logout() {
+        logoutFromLocalAuth();
+        setAuthSession(null);
+        setTimeout(() => {
+          navigate("/login");
+        }, 2000);
+      },
+    }),
+    [authSession],
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);

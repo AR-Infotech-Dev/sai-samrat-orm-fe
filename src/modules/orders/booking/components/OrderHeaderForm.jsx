@@ -8,8 +8,6 @@ import SmartSelect from "@formInputs/smartSelect";
 import SmartSelectInput from "@formInputs/smartSelectInput";
 import ColorSwatches from "@formInputs/ColorSwatches";
 import IconPicker from "@formInputs/IconPicker";
-import { useAuth } from "@auth/components/AuthProvider";
-import { hasFieldEditablePermission, hasFieldVisiblePermission } from "@auth/utils/permissions";
 
 const SECTION_COLUMN_CLASS = {
   1: "grid grid-cols-12 gap-x-4 gap-y-5",
@@ -33,10 +31,17 @@ const FIELD_SPAN_CLASS = {
   12: "col-span-12",
 };
 
-function OrderHeaderForm({ sections = [], values = {}, onChange, onObjectSelect, addNewHandlers = {}, errors = {}, oldValues = {}, mode = '', menuId }) {
-  const { authSession } = useAuth();
-  const user = authSession?.user;
-
+function OrderHeaderForm({
+  sections = [],
+  values = {},
+  onChange,
+  onObjectSelect,
+  addNewHandlers = {},
+  errors = {},
+  oldValues = {},
+  mode = "",
+  menuId,
+}) {
   const getConditionalFlag = (field, key) => {
     const flag = field[key];
     return typeof flag === "function" ? Boolean(flag(values)) : Boolean(flag);
@@ -55,48 +60,101 @@ function OrderHeaderForm({ sections = [], values = {}, onChange, onObjectSelect,
 
     switch (field.type) {
       case "radio":
-        return <Radio field={field} value={value} onChange={onChange} error={errors[field.name]} />
+        return (
+          <Radio
+            field={field}
+            value={value}
+            onChange={onChange}
+            error={errors[field.name]}
+          />
+        );
         break;
       case "select":
-        return <Select field={field} onChange={onChange} value={value} error={errors[field.name]} />
+        return (
+          <Select
+            field={field}
+            onChange={onChange}
+            value={value}
+            error={errors[field.name]}
+          />
+        );
         break;
       case "textarea":
-        return <TextArea field={field} onChange={onChange} value={value} error={errors[field.name]} />;
+        return (
+          <TextArea
+            field={field}
+            onChange={onChange}
+            value={value}
+            error={errors[field.name]}
+          />
+        );
         break;
       case "editor":
-        return <RichTextEditor field={field} onChange={onChange} value={value} error={errors[field.name]} />;
+        return (
+          <RichTextEditor
+            field={field}
+            onChange={onChange}
+            value={value}
+            error={errors[field.name]}
+          />
+        );
         break;
       case "smartSelect":
-        return <SmartSelect
-          field={field}
-          value={value}
-          onSelect={onChange}
-          onObjectSelect={(item) => onObjectSelect?.(field, item)}
-          config={field.config}
-          error={errors[field.name]}
-        />
+        return (
+          <SmartSelect
+            field={field}
+            value={value}
+            onSelect={onChange}
+            onObjectSelect={(item) => onObjectSelect?.(field, item)}
+            config={field.config}
+            error={errors[field.name]}
+          />
+        );
         break;
       case "smartSelectInput":
-        return <SmartSelectInput
-          id={field.id || field.name}
-          field={field}
-          value={value}
-          onSelect={emitValueChange}
-          onObjectSelect={(item) => onObjectSelect?.(field, item)}
-          addNewFunction={addNewHandlers[field.name]}
-          config={field.config}
-          formValues={values}
-          error={errors[field.name]}
-        />;
+        return (
+          <SmartSelectInput
+            id={field.id || field.name}
+            field={field}
+            value={value}
+            onSelect={emitValueChange}
+            onObjectSelect={(item) => onObjectSelect?.(field, item)}
+            addNewFunction={addNewHandlers[field.name]}
+            config={field.config}
+            formValues={values}
+            error={errors[field.name]}
+          />
+        );
         break;
       case "colorSwatches":
-        return <ColorSwatches field={field} onChange={onChange} value={value} error={errors[field.name]} />;
+        return (
+          <ColorSwatches
+            field={field}
+            onChange={onChange}
+            value={value}
+            error={errors[field.name]}
+          />
+        );
         break;
       case "iconPicker":
-        return <IconPicker field={field} onChange={onChange} value={value} error={errors[field.name]} />;
+        return (
+          <IconPicker
+            field={field}
+            onChange={onChange}
+            value={value}
+            error={errors[field.name]}
+          />
+        );
         break;
       default:
-        return <Input field={field} onChange={onChange} value={value} error={errors[field.name]} />
+        return (
+          <Input
+            field={field}
+            onChange={onChange}
+            value={value}
+            error={errors[field.name]}
+          />
+        );
         break;
     }
   };
@@ -104,38 +162,43 @@ function OrderHeaderForm({ sections = [], values = {}, onChange, onObjectSelect,
   return (
     <div className="space-y-5">
       {sections.map((section, sectionIndex) => {
-        const Icon = section.icon; 
+        const Icon = section.icon;
         const visibleFields = section.fields.filter((field) => {
           const isVisible = field.visibleWhen
             ? field.visibleWhen(values, oldValues, mode)
             : true;
 
           if (!isVisible) return false;
-          return field.alwaysVisible || hasFieldVisiblePermission({ menuId, field, user });
+          return true;
         });
 
         if (!visibleFields.length) return null;
 
         return (
-          <Fragment key={section.key || section.title || `section-${sectionIndex}`}>
-            {section.title &&
-              <div className={`flex text-md font-semibold items-center mb-1 ${sectionIndex != 0 && "mt-4"}`}  >
+          <Fragment
+            key={section.key || section.title || `section-${sectionIndex}`}
+          >
+            {section.title && (
+              <div
+                className={`flex text-md font-semibold items-center mb-1 ${sectionIndex != 0 && "mt-4"}`}
+              >
                 {Icon && <Icon className="m1 mr-2" size={15} />}
-                <h4 className="text-sm">{section.title || ''}</h4>
+                <h4 className="text-sm">{section.title || ""}</h4>
               </div>
-            }
-            <div key={`section-${sectionIndex}`} className={`mb-1.5 ${SECTION_COLUMN_CLASS[section.columns] || SECTION_COLUMN_CLASS[2]}`}>
+            )}
+            <div
+              key={`section-${sectionIndex}`}
+              className={`mb-1.5 ${SECTION_COLUMN_CLASS[section.columns] || SECTION_COLUMN_CLASS[2]}`}
+            >
               {visibleFields.map((field) => {
                 const isVisible = field.visibleWhen
                   ? field.visibleWhen(values, oldValues, mode)
                   : true;
 
                 if (!isVisible) return null;
-                const canViewField = field.alwaysVisible || hasFieldVisiblePermission({ menuId, field, user });
-                if (!canViewField) return null;
-
-                const canEditField = field.alwaysEditable || hasFieldEditablePermission({ menuId, field, user });
-                const isDisabled = getConditionalFlag(field, "disabled") || getConditionalFlag(field, "disabledWhen");
+                const isDisabled =
+                  getConditionalFlag(field, "disabled") ||
+                  getConditionalFlag(field, "disabledWhen");
                 const isReadOnly =
                   getConditionalFlag(field, "readOnly") ||
                   getConditionalFlag(field, "readonly") ||
@@ -143,32 +206,47 @@ function OrderHeaderForm({ sections = [], values = {}, onChange, onObjectSelect,
                   getConditionalFlag(field, "readonlyWhen");
                 const resolvedConfig = field.config
                   ? {
-                    ...field.config,
-                    selectedOption: typeof field.config.selectedOption === "function"
-                      ? field.config.selectedOption(values[field.name], values)
-                      : field.config.selectedOption,
-                  }
+                      ...field.config,
+                      selectedOption:
+                        typeof field.config.selectedOption === "function"
+                          ? field.config.selectedOption(
+                              values[field.name],
+                              values,
+                            )
+                          : field.config.selectedOption,
+                    }
                   : field.config;
                 const resolvedField = {
                   ...field,
-                  options: typeof field.options === "function" ? field.options(values) : field.options,
+                  options:
+                    typeof field.options === "function"
+                      ? field.options(values)
+                      : field.options,
                   config: resolvedConfig,
                   disabled: isDisabled,
-                  readOnly: isReadOnly || !canEditField,
+                  readOnly: isReadOnly,
                 };
                 const sectionColumns = Number(section.columns) || 2;
-                const defaultSpan = Math.max(1, Math.floor(12 / sectionColumns));
-                const fieldSpan = Number(field.gridSpan || field.columns || defaultSpan);
+                const defaultSpan = Math.max(
+                  1,
+                  Math.floor(12 / sectionColumns),
+                );
+                const fieldSpan = Number(
+                  field.gridSpan || field.columns || defaultSpan,
+                );
 
                 return (
-                  <div key={field.name} className={`w-full ${FIELD_SPAN_CLASS[fieldSpan] || FIELD_SPAN_CLASS[defaultSpan]}`}>
+                  <div
+                    key={field.name}
+                    className={`w-full ${FIELD_SPAN_CLASS[fieldSpan] || FIELD_SPAN_CLASS[defaultSpan]}`}
+                  >
                     {renderField(resolvedField)}
                   </div>
-                )
+                );
               })}
             </div>
           </Fragment>
-        )
+        );
       })}
     </div>
   );

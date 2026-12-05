@@ -1,22 +1,22 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
-import { toast } from "react-toastify";
-import { fetchKanbanColumns, updateKanbanCardStatus } from "./kanban.service";
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { toast } from 'react-toastify';
+import { fetchKanbanColumns, updateKanbanCardStatus } from './kanban.service';
 import {
   buildKanbanState,
   findColumnIdForCard,
   normalizeKanbanColumns,
-  reorderKanbanState,
-} from "./kanbanUtils";
+  reorderKanbanState
+} from './kanbanUtils';
 
 export const useKanbanBoard = ({
   rows = [],
   config,
   lazyLoad = false,
-  reloadKey = "",
+  reloadKey = '',
   onLoadColumnPage,
   allowUpdate = true,
-  onAfterUpdate,
+  onAfterUpdate
 }) => {
   const [columns, setColumns] = useState([]);
   const [boardState, setBoardState] = useState({});
@@ -25,11 +25,24 @@ export const useKanbanBoard = ({
   const [activeCardId, setActiveCardId] = useState(null);
   const [columnPaging, setColumnPaging] = useState({});
 
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } })
+  );
 
   useEffect(() => {
     const loadColumns = async () => {
       if (!config?.categoryParentSlug) {
+        if (Array.isArray(config?.staticColumns)) {
+          setColumns(
+            config.staticColumns.map(column => ({
+              ...column,
+              id: String(column.id),
+              title: column.title || String(column.id),
+              color: column.color || ''
+            }))
+          );
+          return;
+        }
         setColumns([]);
         return;
       }
@@ -40,7 +53,7 @@ export const useKanbanBoard = ({
         const rawColumns = res?.data?.[0]?.sublist || [];
         setColumns(normalizeKanbanColumns(rawColumns, config));
       } catch (error) {
-        toast.error("Unable to load kanban columns");
+        toast.error('Unable to load kanban columns');
         setColumns([]);
       } finally {
         setLoadingColumns(false);
@@ -59,13 +72,15 @@ export const useKanbanBoard = ({
     setBoardState(normalizedBoardState);
   }, [normalizedBoardState]);
 
-  const columnIds = useMemo(() => columns.map((column) => column.id), [columns]);
+  const columnIds = useMemo(() => columns.map(column => column.id), [columns]);
   const activeCard = useMemo(() => {
     if (!activeCardId) return null;
 
-    return Object.values(boardState)
-      .flat()
-      .find((item) => String(item._kanbanId) === String(activeCardId)) || null;
+    return (
+      Object.values(boardState)
+        .flat()
+        .find(item => String(item._kanbanId) === String(activeCardId)) || null
+    );
   }, [activeCardId, boardState]);
 
   const loadColumnPage = useCallback(
@@ -74,19 +89,25 @@ export const useKanbanBoard = ({
         return;
       }
 
-      setColumnPaging((current) => ({
+      setColumnPaging(current => ({
         ...current,
         [columnId]: {
           ...(current[columnId] || {}),
-          loading: true,
-        },
+          loading: true
+        }
       }));
 
       try {
-        const column = columns.find((item) => String(item.id) === String(columnId));
+        const column = columns.find(
+          item => String(item.id) === String(columnId)
+        );
         const res = await onLoadColumnPage({ columnId, page, column });
         const pageRows = Array.isArray(res?.rows) ? res.rows : [];
-        const pageState = buildKanbanState(column ? [column] : columns, pageRows, config || {});
+        const pageState = buildKanbanState(
+          column ? [column] : columns,
+          pageRows,
+          config || {}
+        );
         const fallbackItems = normalizedBoardState[columnId] || [];
         const nextItems =
           page === 1 && !pageRows.length && fallbackItems.length
@@ -94,38 +115,40 @@ export const useKanbanBoard = ({
             : pageState[columnId] || [];
         const pagination = res?.pagination || {};
 
-        setBoardState((current) => {
+        setBoardState(current => {
           const previousItems = page === 1 ? [] : current[columnId] || [];
           const mergedById = new Map();
 
-          [...previousItems, ...nextItems].forEach((item) => {
+          [...previousItems, ...nextItems].forEach(item => {
             mergedById.set(String(item._kanbanId), item);
           });
 
           return {
             ...current,
-            [columnId]: Array.from(mergedById.values()),
+            [columnId]: Array.from(mergedById.values())
           };
         });
 
-        setColumnPaging((current) => ({
+        setColumnPaging(current => ({
           ...current,
           [columnId]: {
             page: pagination.page || page,
             totalPages: pagination.totalPages || page,
-            total: pagination.total ?? Math.max(nextItems.length, fallbackItems.length),
-            loading: false,
-          },
+            total:
+              pagination.total ??
+              Math.max(nextItems.length, fallbackItems.length),
+            loading: false
+          }
         }));
       } catch (error) {
-        setColumnPaging((current) => ({
+        setColumnPaging(current => ({
           ...current,
           [columnId]: {
             ...(current[columnId] || {}),
-            loading: false,
-          },
+            loading: false
+          }
         }));
-        toast.error(error.message || "Unable to load kanban cards");
+        toast.error(error.message || 'Unable to load kanban cards');
       }
     },
     [columns, config, lazyLoad, normalizedBoardState, onLoadColumnPage]
@@ -137,20 +160,27 @@ export const useKanbanBoard = ({
     }
 
     setBoardState(normalizedBoardState);
-    setColumnPaging(Object.fromEntries(columns.map((column) => [column.id, { page: 0, totalPages: 1, total: 0, loading: false }])));
-    columns.forEach((column) => loadColumnPage(column.id, 1));
+    setColumnPaging(
+      Object.fromEntries(
+        columns.map(column => [
+          column.id,
+          { page: 0, totalPages: 1, total: 0, loading: false }
+        ])
+      )
+    );
+    columns.forEach(column => loadColumnPage(column.id, 1));
   }, [columns, lazyLoad, loadColumnPage, onLoadColumnPage, reloadKey]);
 
-  const handleDragStart = (event) => {
+  const handleDragStart = event => {
     setActiveCardId(String(event.active.id));
   };
 
-  const handleDragEnd = async (event) => {
+  const handleDragEnd = async event => {
     const { active, over } = event;
     setActiveCardId(null);
 
     if (!allowUpdate) {
-      toast.error("You do not have permission to edit this record.");
+      toast.error('You do not have permission to edit this record.');
       return;
     }
 
@@ -162,18 +192,20 @@ export const useKanbanBoard = ({
 
     const overData = over.data.current;
     const targetColumnId =
-      overData?.type === "column"
+      overData?.type === 'column'
         ? overData.columnId
-        : overData?.type === "card"
-          ? overData.columnId
-          : findColumnIdForCard(boardState, String(over.id));
+        : overData?.type === 'card'
+        ? overData.columnId
+        : findColumnIdForCard(boardState, String(over.id));
 
     if (!targetColumnId) return;
 
     const targetItems = boardState[targetColumnId] || [];
     const targetIndex =
-      overData?.type === "card"
-        ? targetItems.findIndex((item) => String(item._kanbanId) === String(over.id))
+      overData?.type === 'card'
+        ? targetItems.findIndex(
+            item => String(item._kanbanId) === String(over.id)
+          )
         : targetItems.length;
 
     const nextBoardState = reorderKanbanState(
@@ -183,31 +215,41 @@ export const useKanbanBoard = ({
       targetColumnId,
       targetIndex,
       config || {},
-      columns.find((column) => String(column.id) === String(targetColumnId))
+      columns.find(column => String(column.id) === String(targetColumnId))
     );
 
     if (nextBoardState === boardState) return;
 
-    setBoardState(nextBoardState);
+    if (sourceColumnId === targetColumnId) {
+      setBoardState(nextBoardState);
+      return;
+    }
 
-    if (sourceColumnId === targetColumnId) return;
-
-    const movedCard = Object.values(boardState).flat().find((item) => String(item._kanbanId) === draggingCardId) || null;
+    const movedCard =
+      Object.values(boardState)
+        .flat()
+        .find(item => String(item._kanbanId) === draggingCardId) || null;
     if (!movedCard) return;
 
     try {
+      if (config.onBeforeStatusChange && await config.onBeforeStatusChange(movedCard, targetColumnId) === false) return;
+      setBoardState(nextBoardState);
       setUpdatingCardId(draggingCardId);
-      const res = await updateKanbanCardStatus({ config, movedCard, targetColumnId });
+      const res = await updateKanbanCardStatus({
+        config,
+        movedCard,
+        targetColumnId
+      });
 
       if (!res.success) {
-        throw new Error(res?.message || "Unable to update status");
+        throw new Error(res?.message || 'Unable to update status');
       }
 
-      toast.success(config.successMessage || "Status updated");
+      toast.success(config.successMessage || 'Status updated');
       onAfterUpdate?.();
     } catch (error) {
       setBoardState(boardState);
-      toast.error(error.message || "Unable to update status");
+      toast.error(error.message || 'Unable to update status');
     } finally {
       setUpdatingCardId(null);
     }
@@ -230,6 +272,6 @@ export const useKanbanBoard = ({
     loadColumnPage,
     handleDragStart,
     handleDragEnd,
-    handleDragCancel,
+    handleDragCancel
   };
 };

@@ -1,12 +1,20 @@
 ﻿import { buildFallbackColumnsFromKeys } from "../../../../utils/moduleStructure";
 
 const FIXED_TABLE_COLUMNS = [
-  { key: "select", className: "check-col", checkbox: true, width: 42, minWidth: 42, resizable: false },
+  {
+    key: "select",
+    className: "check-col",
+    checkbox: true,
+    width: 42,
+    minWidth: 42,
+    resizable: false,
+  },
 ];
 
 export const ordersModuleSchema = {
   title: "Production",
-  description: "Track planned production notes through production, procurement and ready quantity.",
+  description:
+    "Track planned production notes through production, procurement and ready quantity.",
   menu_id: 20,
   primaryKey: "production_note_id",
   api: {
@@ -30,14 +38,14 @@ export const ordersModuleSchema = {
     "production_ready_qty",
     "priority",
   ],
-  skipFields: [
-    'company_id',
-    'source',
-    'production_note_week',
-  ],
+  skipFields: ["company_id", "source", "production_note_week"],
   tableCellConfig: [
     { column_name: "customer_id", type: "person" },
-    { column_name: "production_note_status", type: "badge", color_field: "production_note_status_color" },
+    {
+      column_name: "production_note_status",
+      type: "badge",
+      color_field: "production_note_status_color",
+    },
     { column_name: "production_status", type: "badge" },
     { column_name: "priority", type: "badge", color_field: "priority_color" },
   ],

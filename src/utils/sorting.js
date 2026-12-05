@@ -42,7 +42,10 @@ export function sortRows(rows = [], sortConfig = defaultSortConfig) {
   const directionMultiplier = sortConfig.direction === "asc" ? 1 : -1;
 
   return [...rows].sort((left, right) => {
-    const comparison = compareValues(left?.[sortConfig.key], right?.[sortConfig.key]);
+    const comparison = compareValues(
+      left?.[sortConfig.key],
+      right?.[sortConfig.key],
+    );
 
     if (comparison !== 0) {
       return comparison * directionMultiplier;

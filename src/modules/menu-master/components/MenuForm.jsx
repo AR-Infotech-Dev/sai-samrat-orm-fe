@@ -6,7 +6,13 @@ import DynamicModuleForm from "../../../components/ui/DynamicModuleForm";
 import { menuMasterSchema } from "../data/module.schema";
 import { useMenuForm } from "../hooks/useMenuForm";
 
-function MenuForm({ isOpen, onClose, selectedMenu, onAfterSave, menu_id: permissionMenuId }) {
+function MenuForm({
+  isOpen,
+  onClose,
+  selectedMenu,
+  onAfterSave,
+  menu_id: permissionMenuId,
+}) {
   const {
     loading,
     fetchingMenu,
@@ -17,11 +23,27 @@ function MenuForm({ isOpen, onClose, selectedMenu, onAfterSave, menu_id: permiss
     handleClose,
   } = useMenuForm({ isOpen, onClose, selectedMenu, onAfterSave });
 
-  if (!isOpen) return null;
+  const sections = menuMasterSchema.form.sections
+    .map((section) => ({
+      ...section,
+      fields: section.fields.filter(
+        (field) =>
+          !formData.is_parent ||
+          ![
+            "module_name",
+            "menu_link",
+            "table_name",
+            "label",
+            "plural_label",
+          ].includes(field.name),
+      ),
+    }))
+    .filter((section) => section.fields.length);
 
   return (
     <FlyoutPanel
       isOpen={isOpen}
+      loading={fetchingMenu}
       onClose={handleClose}
       title={selectedMenu ? "Edit Menu" : "Create Menu"}
       panelClassName="!w-[540px] max-w-full"
@@ -32,7 +54,7 @@ function MenuForm({ isOpen, onClose, selectedMenu, onAfterSave, menu_id: permiss
       }
       footer={
         <ActionButton
-          disabled={loading}
+          disabled={loading || fetchingMenu}
           variant="flyoutPrimary"
           onClick={handleSave}
         >
@@ -43,21 +65,22 @@ function MenuForm({ isOpen, onClose, selectedMenu, onAfterSave, menu_id: permiss
     >
       <div className="flyout-form-shell">
         <div className="ws-main-container">
-          {fetchingMenu ? (
-            <div className="p-5 text-center">
-              <Spinner />
-            </div>
-          ) : (
-            <div className="rounded-xl bg-white px-4 py-3">
-              <DynamicModuleForm
-                sections={menuMasterSchema.form.sections}
-                values={formData}
-                onChange={handleChange}
-                errors={errors}
-                menuId={permissionMenuId}
-              />
-            </div>
-          )}
+          <div className="rounded-xl bg-white px-4 py-3">
+            {/* <label className="mb-4 flex items-start gap-3 rounded-lg border border-slate-200 p-3">
+                <input type="checkbox" checked={Boolean(formData.is_parent)} disabled={loading || fetchingMenu}
+                  onChange={event => handleChange({target: {name: 'is_parent', value: event.target.checked}})} />
+                <span><span className="block text-sm font-semibold">Parent menu</span>
+                  <span className="text-xs text-slate-500">Groups child menus in an accordion. No menu link or database table is needed.</span>
+                </span>
+              </label> */}
+            <DynamicModuleForm
+              sections={sections}
+              values={formData}
+              onChange={handleChange}
+              errors={errors}
+              menuId={permissionMenuId}
+            />
+          </div>
         </div>
       </div>
     </FlyoutPanel>

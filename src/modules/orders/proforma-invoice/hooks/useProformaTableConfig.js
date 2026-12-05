@@ -1,15 +1,24 @@
 import { toast } from "react-toastify";
 import { useEffect, useMemo, useState } from "react";
 import { defaultSortConfig } from "@utils/sorting";
-import { getDefinitions, buildFilterFieldsFromStructure, buildTableColumnsFromStructure } from "@utils/moduleStructure";
-import { proformaFallbackColumns, proformaModuleSchema } from "../data/module.schema";
+import {
+  getDefinitions,
+  buildFilterFieldsFromStructure,
+  buildTableColumnsFromStructure,
+} from "@utils/moduleStructure";
+import {
+  proformaFallbackColumns,
+  proformaModuleSchema,
+} from "../data/module.schema";
 
 export const useProformaTableConfig = ({ resolvedMenuID, filterState }) => {
   const [fields, setFields] = useState([]);
 
   const sortConfig = {
     key: filterState.order_by || defaultSortConfig.key,
-    direction: String(filterState.order || defaultSortConfig.direction).toLowerCase(),
+    direction: String(
+      filterState.order || defaultSortConfig.direction,
+    ).toLowerCase(),
   };
 
   const columnOptions = {
@@ -19,23 +28,34 @@ export const useProformaTableConfig = ({ resolvedMenuID, filterState }) => {
   };
 
   const resolvedColumns = useMemo(
-    () => buildTableColumnsFromStructure(fields, proformaFallbackColumns, columnOptions),
-    [fields]
+    () =>
+      buildTableColumnsFromStructure(
+        fields,
+        proformaFallbackColumns,
+        columnOptions,
+      ),
+    [fields],
   );
 
-  const defaultVisibleColumnKeys = useMemo(() => proformaFallbackColumns.map((column) => column.key), []);
+  const defaultVisibleColumnKeys = useMemo(
+    () => proformaFallbackColumns.map((column) => column.key),
+    [],
+  );
 
-  const resolvedFilterFields = useMemo(() =>
-    buildFilterFieldsFromStructure(
-      fields,
-      proformaModuleSchema.defaultColumns.map((key) => ({
-        label: proformaFallbackColumns.find((column) => column.key === key)?.label || key,
-        value: key,
-        type: "text",
-      })),
-      columnOptions
-    ),
-    [fields]
+  const resolvedFilterFields = useMemo(
+    () =>
+      buildFilterFieldsFromStructure(
+        fields,
+        proformaModuleSchema.defaultColumns.map((key) => ({
+          label:
+            proformaFallbackColumns.find((column) => column.key === key)
+              ?.label || key,
+          value: key,
+          type: "text",
+        })),
+        columnOptions,
+      ),
+    [fields],
   );
 
   const getColumnList = async () => {
@@ -52,5 +72,10 @@ export const useProformaTableConfig = ({ resolvedMenuID, filterState }) => {
     getColumnList();
   }, [resolvedMenuID]);
 
-  return { sortConfig, resolvedColumns, defaultVisibleColumnKeys, resolvedFilterFields };
+  return {
+    sortConfig,
+    resolvedColumns,
+    defaultVisibleColumnKeys,
+    resolvedFilterFields,
+  };
 };

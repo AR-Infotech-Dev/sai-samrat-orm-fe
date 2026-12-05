@@ -2,13 +2,21 @@
 
 const BASE_URL = "/production-notes/confirmation";
 
-export const getModuleDefinitions = (menuId) => makeRequest("/system/getDefinations", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: { menu_id: menuId, table: "production_notes" },
-});
+export const getModuleDefinitions = (menuId) =>
+  makeRequest("/system/getDefinations", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: { menu_id: menuId, table: "production_notes" },
+  });
 
-export const getConfirmationOrders = async ({ page = 1, searchText = "", filters = {}, status = "waiting", orderBy = "created_date", order = "DESC" } = {}) => {
+export const getConfirmationOrders = async ({
+  page = 1,
+  searchText = "",
+  filters = {},
+  status = "waiting",
+  orderBy = "created_date",
+  order = "DESC",
+} = {}) => {
   return makeRequest(BASE_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -21,7 +29,9 @@ export const getConfirmationOrderDetails = async (orderId) => {
 };
 
 export const getProformaInvoicePreview = async (orderId) => {
-  return makeRequest(`${BASE_URL}/${orderId}/proforma-invoice/preview`, { method: "GET" });
+  return makeRequest(`${BASE_URL}/${orderId}/proforma-invoice/preview`, {
+    method: "GET",
+  });
 };
 
 export const confirmOrder = async ({ orderId, remarks = "" }) => {

@@ -1,4 +1,9 @@
-function ActionButton({ children, variant = "ghost", className = "", ...props }) {
+function ActionButton({
+  children,
+  variant = "ghost",
+  className = "",
+  ...props
+}) {
   const variantClass =
     variant === "primary"
       ? "gradient-button"
@@ -15,7 +20,10 @@ function ActionButton({ children, variant = "ghost", className = "", ...props })
                 : "ghost-button";
 
   return (
-    <button className={`${variantClass}${className ? ` ${className}` : ""}`} {...props}>
+    <button
+      className={`${variantClass}${className ? ` ${className}` : ""}`}
+      {...props}
+    >
       {children}
     </button>
   );

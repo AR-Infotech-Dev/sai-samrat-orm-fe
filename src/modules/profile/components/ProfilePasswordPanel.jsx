@@ -29,7 +29,9 @@ export function ProfilePasswordPanel({
           visible={visiblePasswords.currentPassword}
           disabled={changingPassword}
           onToggle={() => onTogglePasswordVisibility("currentPassword")}
-          onChange={(event) => onPasswordChange("currentPassword", event.target.value)}
+          onChange={(event) =>
+            onPasswordChange("currentPassword", event.target.value)
+          }
         />
         <PasswordField
           label="New Password"
@@ -38,7 +40,9 @@ export function ProfilePasswordPanel({
           visible={visiblePasswords.newPassword}
           disabled={changingPassword}
           onToggle={() => onTogglePasswordVisibility("newPassword")}
-          onChange={(event) => onPasswordChange("newPassword", event.target.value)}
+          onChange={(event) =>
+            onPasswordChange("newPassword", event.target.value)
+          }
         />
         <PasswordField
           label="Confirm Password"
@@ -47,7 +51,9 @@ export function ProfilePasswordPanel({
           visible={visiblePasswords.confirmPassword}
           disabled={changingPassword}
           onToggle={() => onTogglePasswordVisibility("confirmPassword")}
-          onChange={(event) => onPasswordChange("confirmPassword", event.target.value)}
+          onChange={(event) =>
+            onPasswordChange("confirmPassword", event.target.value)
+          }
         />
       </div>
 

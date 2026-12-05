@@ -21,15 +21,19 @@ function arrayBufferToBase64(buffer) {
 
 export async function encryptLoginPassword(password) {
   if (!window.crypto?.subtle) {
-    throw new Error("Secure password encryption is not available in this browser.");
+    throw new Error(
+      "Secure password encryption is not available in this browser.",
+    );
   }
 
   const response = await getSalt();
 
   const salt = response?.salt || response?.data?.salt;
-  
+
   if (!response?.success || !salt) {
-    throw new Error(response?.message || "Unable to fetch login encryption key.");
+    throw new Error(
+      response?.message || "Unable to fetch login encryption key.",
+    );
   }
 
   const key = await window.crypto.subtle.importKey(
@@ -40,9 +44,9 @@ export async function encryptLoginPassword(password) {
       hash: "SHA-256",
     },
     false,
-    ["encrypt"]
+    ["encrypt"],
   );
-  
+
   let encryptedBuffer;
 
   try {
@@ -51,10 +55,12 @@ export async function encryptLoginPassword(password) {
         name: "RSA-OAEP",
       },
       key,
-      new TextEncoder().encode(password)
+      new TextEncoder().encode(password),
     );
   } catch (error) {
-    throw new Error("Unable to encrypt password. Please restart the backend and try again.");
+    throw new Error(
+      "Unable to encrypt password. Please restart the backend and try again.",
+    );
   }
 
   return arrayBufferToBase64(encryptedBuffer);

@@ -43,42 +43,44 @@
 } */
 
 :root {
-  --primary: #F28C5B;
-  --dark-primary: #D96A2B;
-  --light-primary: #FFD2BA;
+  /* --primary: #f28c5b; */
+  /* --primary: #ff8904; */
+  --primary: #FF8904;
+  --dark-primary: #d96a2b;
+  --light-primary: #ffd2ba;
 
-  --primary-50: #FFF8F4;
-  --primary-100: #FFEDE4;
-  --primary-200: #FFD9C7;
-  --primary-300: #FFC0A0;
-  --primary-400: #F7A172;
-  --primary-500: #F28C5B;
-  --primary-600: #D96A2B;
-  --primary-700: #B8501F;
-  --primary-800: #8F3F1E;
-  --primary-900: #6F321B;
+  --primary-50: #fff8f4;
+  --primary-100: #ffede4;
+  --primary-200: #ffd9c7;
+  --primary-300: #ffc0a0;
+  --primary-400: #f7a172;
+  --primary-500: #f28c5b;
+  --primary-600: #d96a2b;
+  --primary-700: #b8501f;
+  --primary-800: #8f3f1e;
+  --primary-900: #6f321b;
 
-  --text-primary: #2F3A4A;
-  --text-secondary: #6B778C;
+  --text-primary: #2f3a4a;
+  --text-secondary: #6b778c;
 
-  --background-color: #F7FAFC;
-  --surface-base: #FFFFFF;
-  --surface-page: #F7FAFC;
-  --surface-soft: #FAFBFC;
-  --surface-soft-2: #F1F5F9;
-  --surface-soft-3: #E5EAF0;
+  --background-color: #f7fafc;
+  --surface-base: #ffffff;
+  --surface-page: #f7fafc;
+  --surface-soft: #fafbfc;
+  --surface-soft-2: #f1f5f9;
+  --surface-soft-3: #e5eaf0;
 
-  --border-soft: #E8EDF3;
-  --border-strong: #CBD5E1;
+  --border-soft: #e8edf3;
+  --border-strong: #cbd5e1;
 
-  --success: #22A06B;
-  --warning: #E5A100;
-  --danger: #E25555;
-  --info: #4F8FD9;
+  --success: #22a06b;
+  --warning: #e5a100;
+  --danger: #e25555;
+  --info: #4f8fd9;
 
-  --primary-gradient: linear-gradient(135deg, #F7A172 0%, #D96A2B 100%);
-  --soft-primary-gradient: linear-gradient(180deg, #FFEDE4 0%, #FFD9C7 100%);
-  --button-gradient: linear-gradient(90deg, #F28C5B 0%, #D96A2B 100%);
+  --primary-gradient: linear-gradient(135deg, #f7a172 0%, #d96a2b 100%);
+  --soft-primary-gradient: linear-gradient(180deg, #ffede4 0%, #ffd9c7 100%);
+  --button-gradient: linear-gradient(90deg, #f28c5b 0%, #d96a2b 100%);
 
   --shadow-soft: rgba(47, 58, 74, 0.08);
   --shadow-primary: rgba(242, 140, 91, 0.18);

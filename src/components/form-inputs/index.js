@@ -1,11 +1,10 @@
-import Checkbox from './Checkbox';
-import Datepicker from './Datepicker';
-import Input from './Input';
-import RadioGroup from './RadioGroup';
-import RichTextEditor from './RichTextEditor';
-import Select from './Select';
-import SelectItem from './SelectItem' ;
-
+import Checkbox from "./Checkbox";
+import Datepicker from "./Datepicker";
+import Input from "./Input";
+import RadioGroup from "./RadioGroup";
+import RichTextEditor from "./RichTextEditor";
+import Select from "./Select";
+import SelectItem from "./SelectItem";
 
 const components = {
   input: Input,
@@ -17,4 +16,4 @@ const components = {
   selectItem: SelectItem,
 };
 
-export default components
+export default components;

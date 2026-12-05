@@ -1,4 +1,10 @@
-export const editableProfileFields = new Set(["email", "dateOfBirth", "whatsappNo", "address", "userName"]);
+export const editableProfileFields = new Set([
+  "email",
+  "dateOfBirth",
+  "whatsappNo",
+  "address",
+  "userName",
+]);
 
 export const getInitials = (name = "") =>
   String(name || "User")
@@ -10,7 +16,10 @@ export const getInitials = (name = "") =>
     .toUpperCase() || "U";
 
 export const getValue = (...values) =>
-  values.find((value) => value !== undefined && value !== null && String(value).trim() !== "") || "";
+  values.find(
+    (value) =>
+      value !== undefined && value !== null && String(value).trim() !== "",
+  ) || "";
 
 export const toDateInput = (value) => {
   if (!value) return "";
@@ -44,7 +53,11 @@ export const buildChangedProfilePayload = (profile = {}) => ({
   userName: profile.userName,
 });
 
-export const buildUpdatedSessionUser = ({ currentUser = {}, responseData = {}, changedPayload = {} }) => ({
+export const buildUpdatedSessionUser = ({
+  currentUser = {},
+  responseData = {},
+  changedPayload = {},
+}) => ({
   ...currentUser,
   ...responseData,
   email: changedPayload.email,

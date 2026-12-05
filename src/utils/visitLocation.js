@@ -1,6 +1,8 @@
 export function getCurrentVisitLocation() {
   if (typeof navigator === "undefined" || !navigator.geolocation) {
-    return Promise.reject(new Error("Location access is not supported on this device."));
+    return Promise.reject(
+      new Error("Location access is not supported on this device."),
+    );
   }
 
   return new Promise((resolve, reject) => {
@@ -13,13 +15,15 @@ export function getCurrentVisitLocation() {
         });
       },
       () => {
-        reject(new Error("Location permission is required to confirm this visit."));
+        reject(
+          new Error("Location permission is required to confirm this visit."),
+        );
       },
       {
         enableHighAccuracy: true,
         maximumAge: 0,
         timeout: 15000,
-      }
+      },
     );
   });
 }

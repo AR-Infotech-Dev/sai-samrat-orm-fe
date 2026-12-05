@@ -21,9 +21,12 @@ import ProductTableRow from "./components/ProductTableRow";
 import { productsModuleSchema } from "./data/module.schema";
 import { useProductsModule } from "./hooks/useProductsModule";
 import { useProductsTableConfig } from "./hooks/useProductsTableConfig";
+import BreadCrumb from "@/components/ui/BreadCrumb";
+import { useLocation } from "react-router-dom";
 
 function ProductModulePage({ menu_id }) {
   const { authSession } = useAuth();
+  const menuName = useLocation().pathname;
   const role_slug = authSession?.user?.role_slug;
   const resolvedMenuID = menu_id || productsModuleSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
@@ -31,12 +34,14 @@ function ProductModulePage({ menu_id }) {
   const [isImportFlyoutOpen, setIsImportFlyoutOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
-
   const productList = useAppSelector(selectProductsRows);
-  const { filterState, setSearchText, applyFilterPayload, setSort, clearFilters } = useModuleFilters(
-    "products",
-    productList
-  );
+  const {
+    filterState,
+    setSearchText,
+    applyFilterPayload,
+    setSort,
+    clearFilters,
+  } = useModuleFilters("products", productList);
   const {
     pagination,
     page,
@@ -60,19 +65,31 @@ function ProductModulePage({ menu_id }) {
 
   useEffect(() => {
     getProductList();
-  }, [page, filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    page,
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   useEffect(() => {
     if (page !== 1) {
       handlePageChange(1);
     }
-  }, [filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   return (
     <>
       <ModulePageLayout
         title={productsModuleSchema.title}
         description={productsModuleSchema.description}
+        breadCrumb={<BreadCrumb menuName={menuName} />}
         controls={
           <ModuleControls
             canCreate={permissions.canAdd}
@@ -95,19 +112,20 @@ function ProductModulePage({ menu_id }) {
                 savedFilters={productsModuleSchema.savedFilters}
                 onSearch={setSearchText}
                 onApplyFilters={applyFilterPayload}
-                onSaveFilter={() => { }}
-                onDeleteFilter={() => { }}
-                onSelectSavedFilter={() => { }}
+                onSaveFilter={() => {}}
+                onDeleteFilter={() => {}}
+                onSelectSavedFilter={() => {}}
                 onClearFilters={clearFilters}
               />
             }
           >
-            {(role_slug == "admin" || role_slug == "super_admin") && permissions.canAdd && (
-              <ActionButton onClick={() => setIsImportFlyoutOpen(true)}>
-                <Download size={15} />
-                Import Data
-              </ActionButton>
-            )}
+            {(role_slug == "admin" || role_slug == "super_admin") &&
+              permissions.canAdd && (
+                <ActionButton onClick={() => setIsImportFlyoutOpen(true)}>
+                  <Download size={15} />
+                  Import Data
+                </ActionButton>
+              )}
             {(role_slug == "admin" || role_slug == "super_admin") && (
               <ActionButton onClick={handleExportsExcel}>
                 <Upload size={15} />
@@ -135,10 +153,14 @@ function ProductModulePage({ menu_id }) {
                 order: nextSort.direction.toUpperCase(),
               });
             }}
-            editRow={permissions.canEdit ? (product) => {
-              setSelectedProduct(product);
-              setIsFlyoutOpen(true);
-            } : undefined}
+            editRow={
+              permissions.canEdit
+                ? (product) => {
+                    setSelectedProduct(product);
+                    setIsFlyoutOpen(true);
+                  }
+                : undefined
+            }
             onDeleteRow={permissions.canDelete ? handleDeleteRow : undefined}
             allowSelection={permissions.canDelete}
             selectedRowIds={selectedRowIds}
@@ -154,7 +176,12 @@ function ProductModulePage({ menu_id }) {
             )}
           />
         }
-        footer={<ModulePagination pagination={pagination} onPageChange={handlePageChange} />}
+        footer={
+          <ModulePagination
+            pagination={pagination}
+            onPageChange={handlePageChange}
+          />
+        }
       />
 
       <ProductForm

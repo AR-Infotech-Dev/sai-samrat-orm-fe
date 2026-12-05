@@ -4,7 +4,10 @@ import {
   buildFilterFieldsFromStructure,
   getDefinitions,
 } from "@utils/moduleStructure";
-import { menuMasterFallbackColumns, menuMasterSchema } from "../data/module.schema";
+import {
+  menuMasterFallbackColumns,
+  menuMasterSchema,
+} from "../data/module.schema";
 
 export const useMenuMasterFilters = ({ resolvedMenuID }) => {
   const [fields, setFields] = useState([]);
@@ -20,13 +23,15 @@ export const useMenuMasterFilters = ({ resolvedMenuID }) => {
       buildFilterFieldsFromStructure(
         fields,
         menuMasterSchema.defaultColumns.map((key) => ({
-          label: menuMasterFallbackColumns.find((column) => column.key === key)?.label || key,
+          label:
+            menuMasterFallbackColumns.find((column) => column.key === key)
+              ?.label || key,
           value: key,
           type: "text",
         })),
-        columnOptions
+        columnOptions,
       ),
-    [fields]
+    [fields],
   );
 
   const getColumnList = async () => {

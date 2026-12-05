@@ -7,7 +7,9 @@ const KanbanContext = createContext({
 });
 
 export function KanbanProvider({ value, children }) {
-  return <KanbanContext.Provider value={value}>{children}</KanbanContext.Provider>;
+  return (
+    <KanbanContext.Provider value={value}>{children}</KanbanContext.Provider>
+  );
 }
 
 export function useKanbanContext() {

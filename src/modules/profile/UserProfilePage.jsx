@@ -29,10 +29,7 @@ function UserProfilePage() {
         onSave={handleSave}
       />
 
-      <ProfileDetailsPanel
-        profile={profile}
-        onChange={handleChange}
-      />
+      <ProfileDetailsPanel profile={profile} onChange={handleChange} />
 
       <ProfilePasswordPanel
         passwordForm={passwordForm}

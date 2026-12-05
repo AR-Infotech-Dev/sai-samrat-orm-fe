@@ -35,6 +35,7 @@ const PILL_BASE_CLASS = {
 
 export function getRowIdentifier(row) {
   return (
+    row?.__moduleRowId ??
     row?.production_note_id ??
     row?.order_id ??
     row?.pi_id ??
@@ -71,7 +72,11 @@ export function getColumnWidth(...values) {
 }
 
 export function getCellStyle(column) {
-  const width = getColumnWidth(column.currentWidth, column.minWidth || 40, DEFAULT_COLUMN_WIDTH);
+  const width = getColumnWidth(
+    column.currentWidth,
+    column.minWidth || 40,
+    DEFAULT_COLUMN_WIDTH,
+  );
 
   return {
     width,
@@ -142,7 +147,11 @@ function getBadgeClassName(type, colorValue) {
 
 function renderCheckboxCell(row, selectionProps) {
   const rowId = getRowIdentifier(row);
-  const { selectedRowIds = [], onToggleRow, allowSelection = true } = selectionProps;
+  const {
+    selectedRowIds = [],
+    onToggleRow,
+    allowSelection = true,
+  } = selectionProps;
 
   if (!allowSelection) return null;
 
@@ -176,7 +185,10 @@ function renderPersonCell(value, row, colorField, index) {
   return (
     <div className="person-cell w-full justify-between">
       <div className="flex gap-1.5 items-center">
-        <span className={`person-avatar ${avatarStyle ? "" : `avatar-${index % 12}`}`.trim()} style={avatarStyle}>
+        <span
+          className={`person-avatar ${avatarStyle ? "" : `avatar-${index % 12}`}`.trim()}
+          style={avatarStyle}
+        >
           {String(value || "?").charAt(0)}
         </span>
         <span className="text-overflow">{value || "-"}</span>
@@ -191,7 +203,9 @@ function renderDotTextCell(value, row, colorField, index) {
   const dotStyle = isInlineColorValue(dotColor)
     ? { background: dotColor }
     : undefined;
-  const dotClassName = dotStyle ? "company-dot" : `company-dot user-department-dot dept-${index % 5}`;
+  const dotClassName = dotStyle
+    ? "company-dot"
+    : `company-dot user-department-dot dept-${index % 5}`;
 
   return (
     <div className="company-cell">
@@ -203,12 +217,18 @@ function renderDotTextCell(value, row, colorField, index) {
 
 function renderBadgeCell(type, value, row, colorField) {
   const colorValue = row?.[colorField];
-  const fallbackClassName = type === "status" ? getStatusClass(value) : type === "tag" ? "lilac" : "status-gray";
+  const fallbackClassName =
+    type === "status"
+      ? getStatusClass(value)
+      : type === "tag"
+        ? "lilac"
+        : "status-gray";
   const className = getBadgeClassName(type, colorValue);
   const inlineStyle = getInlineBadgeStyle(colorValue);
-  const finalClassName = !colorValue || isInlineColorValue(colorValue)
-    ? `${PILL_BASE_CLASS[type] || "status-pill"} ${fallbackClassName}`
-    : className;
+  const finalClassName =
+    !colorValue || isInlineColorValue(colorValue)
+      ? `${PILL_BASE_CLASS[type] || "status-pill"} ${fallbackClassName}`
+      : className;
 
   return (
     <span className={`text-overflow ${finalClassName}`} style={inlineStyle}>
@@ -282,13 +302,22 @@ function renderCustomerProductsCell(value) {
           : product?.add_ons || "";
 
         return (
-          <div className="customer-product-item" key={`${product?.product_id || index}-${product?.serial_number || index}`}>
+          <div
+            className="customer-product-item"
+            key={`${product?.product_id || index}-${product?.serial_number || index}`}
+          >
             <div className="customer-product-head">
               <strong>{product?.product_name || "-"}</strong>
-              {product?.expiry_date ? <small>{changeTimeFormat(product.expiry_date)}</small> : null}
+              {product?.expiry_date ? (
+                <small>{changeTimeFormat(product.expiry_date)}</small>
+              ) : null}
             </div>
             <div className="customer-product-meta">
-              <span>{product?.serial_number ? `SN ${product.serial_number}` : "No serial"}</span>
+              <span>
+                {product?.serial_number
+                  ? `SN ${product.serial_number}`
+                  : "No serial"}
+              </span>
               {addOns ? <span>{addOns}</span> : null}
             </div>
           </div>
@@ -315,7 +344,9 @@ function renderValueCell(column, row, index, selectionProps) {
     case "person":
       return renderPersonCell(value, row, colorField, index);
     case "clip":
-      return <div className="text-overflow table-text-clip">{value || "-"}</div>;
+      return (
+        <div className="text-overflow table-text-clip">{value || "-"}</div>
+      );
     case "tag":
       return renderBadgeCell("tag", value, row, colorField);
     case "badge":
@@ -362,8 +393,16 @@ function renderActionIcon(icon) {
   return null;
 }
 
-function ActionCell({ row, index, editRow, onDeleteRow, rowActions = [], renderActions }) {
-  const customContent = typeof renderActions === "function" ? renderActions(row, index) : null;
+function ActionCell({
+  row,
+  index,
+  editRow,
+  onDeleteRow,
+  rowActions = [],
+  renderActions,
+}) {
+  const customContent =
+    typeof renderActions === "function" ? renderActions(row, index) : null;
 
   if (customContent) {
     return <div className="table-row-actions">{customContent}</div>;
@@ -372,24 +411,26 @@ function ActionCell({ row, index, editRow, onDeleteRow, rowActions = [], renderA
   const actions = [
     typeof editRow === "function"
       ? {
-        key: "edit",
-        label: "Edit",
-        icon: Edit3,
-        className: "table-action-edit",
-        onClick: editRow,
-      }
+          key: "edit",
+          label: "Edit",
+          icon: Edit3,
+          className: "table-action-edit",
+          onClick: editRow,
+        }
       : null,
     typeof onDeleteRow === "function"
       ? {
-        key: "delete",
-        label: "Delete",
-        icon: Trash2,
-        className: "table-action-delete",
-        onClick: onDeleteRow,
-      }
+          key: "delete",
+          label: "Delete",
+          icon: Trash2,
+          className: "table-action-delete",
+          onClick: onDeleteRow,
+        }
       : null,
     ...rowActions.map((action) => normalizeAction(action, row, index)),
-  ].filter(Boolean).filter((action) => !action.hidden);
+  ]
+    .filter(Boolean)
+    .filter((action) => !action.hidden);
 
   if (!actions.length) return null;
 
@@ -417,19 +458,33 @@ function ActionCell({ row, index, editRow, onDeleteRow, rowActions = [], renderA
   );
 }
 
-export function DefaultRow({ row, index, columns, editRow, selectionProps, onDeleteRow, rowActions, renderActions }) {
+export function DefaultRow({
+  row,
+  index,
+  columns,
+  editRow,
+  selectionProps,
+  onDeleteRow,
+  rowActions,
+  renderActions,
+}) {
   const rowKey = getRowIdentifier(row) ?? row?.name ?? index;
   const activeAmc = isAmcActive(row);
 
   return (
-    <tr key={rowKey} className={`group ${activeAmc ? "table-row-amc-active" : ""}`}>
+    <tr
+      key={rowKey}
+      className={`group ${activeAmc ? "table-row-amc-active" : ""}`}
+    >
       {columns.map((column) => (
         <td
           key={column.key}
           className={`${column.className || ""} ${column.isActionsColumn ? "table-actions-cell" : ""}`.trim()}
           style={getCellStyle(column)}
           onClick={
-            typeof editRow === "function" && !column.isActionsColumn && !column.checkbox
+            typeof editRow === "function" &&
+            !column.isActionsColumn &&
+            !column.checkbox
               ? () => editRow(row)
               : undefined
           }
@@ -453,11 +508,18 @@ export function DefaultRow({ row, index, columns, editRow, selectionProps, onDel
   );
 }
 
-export function createRowRenderContext({ editRow, selectionProps, onDeleteRow, rowActions, renderActions }) {
+export function createRowRenderContext({
+  editRow,
+  selectionProps,
+  onDeleteRow,
+  rowActions,
+  renderActions,
+}) {
   return {
     getRowIdentifier,
     getCellStyle,
-    renderCell: (column, row, index) => renderValueCell(column, row, index, selectionProps),
+    renderCell: (column, row, index) =>
+      renderValueCell(column, row, index, selectionProps),
     renderActionCell: (row, index) => (
       <ActionCell
         row={row}
@@ -469,10 +531,10 @@ export function createRowRenderContext({ editRow, selectionProps, onDeleteRow, r
       />
     ),
     getRowClick: (column, row) =>
-      typeof editRow === "function" && !column.isActionsColumn && !column.checkbox
+      typeof editRow === "function" &&
+      !column.isActionsColumn &&
+      !column.checkbox
         ? () => editRow(row)
         : undefined,
   };
 }
-
-

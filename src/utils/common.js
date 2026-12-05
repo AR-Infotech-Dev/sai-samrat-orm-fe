@@ -1,4 +1,5 @@
-﻿const COLORS = [
+﻿import { getStoredMenuList } from "@auth/utils/authStorage";
+const COLORS = [
   "#FF8D4B",
   "#7C3AED",
   "#DC2626",
@@ -11,7 +12,8 @@
   "#9333EA",
 ];
 
-export const getRandomAvatarColor = () => COLORS[Math.floor(Math.random() * COLORS.length)];
+export const getRandomAvatarColor = () =>
+  COLORS[Math.floor(Math.random() * COLORS.length)];
 
 export const formatDate = (dateString, type = "full") => {
   if (!dateString) return "";
@@ -69,14 +71,17 @@ export const formatRelativeTime = (dateString) => {
   const years = Math.floor(days / 365);
   return `${years}yr${years > 1 ? "s" : ""} ago`;
 };
-export const formatNumber = (value) => new Intl.NumberFormat("en-IN").format(Number(value) || 0);
+export const formatNumber = (value) =>
+  new Intl.NumberFormat("en-IN").format(Number(value) || 0);
 export const getCurrencySymbol = (currency = "INR") => {
-  const normalized = String(currency || "INR").trim().toUpperCase();
+  const normalized = String(currency || "INR")
+    .trim()
+    .toUpperCase();
   const currencyMap = {
     INR: "₹",
     "₹": "₹",
     USD: "$",
-    "$": "$",
+    $: "$",
     EUR: "€",
     "€": "€",
     GBP: "£",
@@ -87,9 +92,46 @@ export const getCurrencySymbol = (currency = "INR") => {
 
   return currencyMap[normalized] || currencyMap[currency] || currency || "₹";
 };
-export const formatCurrency = (value, currency = "INR") => `${getCurrencySymbol(currency)} ${new Intl.NumberFormat("en-IN", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-}).format(Number(value) || 0)}`;
+export const formatCurrency = (value, currency = "INR") =>
+  `${getCurrencySymbol(currency)} ${new Intl.NumberFormat("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(Number(value) || 0)}`;
 
+export const getBreadCrumbByMenu = (menu) => {
+  const menuList = getStoredMenuList();
+  const normalize = (value) =>
+    String(value || "")
+      .trim()
+      .replace(/^\/+|\/+$/g, "");
 
+  const menuName = normalize(menu);
+  const breadcrumbs = [];
+
+  if (!menuName) return breadcrumbs;
+
+  const findMenuItem = (items) => {
+    for (const item of items) {
+      const label = item.menuName || item.menu_name;
+      const name = normalize(label);
+      const path = normalize(item.menuLink || item.menu_link || item.path);
+
+      if (name === menuName || path === menuName) {
+        breadcrumbs.push(label);
+        return true;
+      }
+
+      const children = item.subMenu || item.children || item.submenu || [];
+
+      if (findMenuItem(children)) {
+        breadcrumbs.unshift(label);
+        return true;
+      }
+    }
+
+    return false;
+  };
+
+  findMenuItem(menuList);
+  return breadcrumbs;
+};
