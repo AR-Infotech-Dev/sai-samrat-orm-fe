@@ -44,7 +44,9 @@ function App() {
             bodyClassName="toast-body-compact"
             progressClassName="toast-progress-compact"
           />
-          <CategoryQuickCreateProvider><MainRoutes /></CategoryQuickCreateProvider>
+          <CategoryQuickCreateProvider>
+            <MainRoutes />
+          </CategoryQuickCreateProvider>
         </AuthProvider>
       </LoaderProvider>
     </BrowserRouter>

@@ -24,7 +24,9 @@ export const useCustomerForm = ({
 }) => {
   const [loading, setLoading] = useState(false);
   const [fetchingCustomer, setFetchingCustomer] = useState(false);
-  const [formData, setFormData] = useState(customerModuleSchema.form.initialValues);
+  const [formData, setFormData] = useState(
+    customerModuleSchema.form.initialValues,
+  );
   const [productOptions, setProductOptions] = useState([]);
   const [productRows, setProductRows] = useState([]);
   const [contactRows, setContactRows] = useState([]);
@@ -110,9 +112,12 @@ export const useCustomerForm = ({
       }
 
       if (["amc_start_date", "amc_term_period"].includes(name)) {
-        const startDate = name === "amc_start_date" ? value : current.amc_start_date;
-        const termPeriod = name === "amc_term_period" ? value : current.amc_term_period;
-        nextState.amc_end_date = calculateAmcEndDate(startDate, termPeriod) || null;
+        const startDate =
+          name === "amc_start_date" ? value : current.amc_start_date;
+        const termPeriod =
+          name === "amc_term_period" ? value : current.amc_term_period;
+        nextState.amc_end_date =
+          calculateAmcEndDate(startDate, termPeriod) || null;
       }
 
       return nextState;
@@ -122,7 +127,13 @@ export const useCustomerForm = ({
   const addProductRow = () => {
     setProductRows((current) => [
       ...current,
-      { product_id: "", product_name: "", serial_number: "", expiry_date: "", add_ons: [] },
+      {
+        product_id: "",
+        product_name: "",
+        serial_number: "",
+        expiry_date: "",
+        add_ons: [],
+      },
     ]);
   };
 
@@ -132,7 +143,9 @@ export const useCustomerForm = ({
         if (rowIndex !== index) return row;
 
         if (key === "product_id") {
-          const product = productOptions.find((item) => String(item.product_id) === String(value));
+          const product = productOptions.find(
+            (item) => String(item.product_id) === String(value),
+          );
 
           return {
             ...row,
@@ -142,7 +155,7 @@ export const useCustomerForm = ({
         }
 
         return { ...row, [key]: value };
-      })
+      }),
     );
   };
 
@@ -151,8 +164,8 @@ export const useCustomerForm = ({
       current.map((row, rowIndex) =>
         rowIndex === index
           ? { ...row, add_ons: [...normalizeAddOns(row.add_ons), ""] }
-          : row
-      )
+          : row,
+      ),
     );
   };
 
@@ -168,7 +181,7 @@ export const useCustomerForm = ({
           ...row,
           add_ons: addOns,
         };
-      })
+      }),
     );
   };
 
@@ -176,14 +189,21 @@ export const useCustomerForm = ({
     setProductRows((current) =>
       current.map((row, rowIndex) =>
         rowIndex === productIndex
-          ? { ...row, add_ons: normalizeAddOns(row.add_ons).filter((_, index) => index !== addonIndex) }
-          : row
-      )
+          ? {
+              ...row,
+              add_ons: normalizeAddOns(row.add_ons).filter(
+                (_, index) => index !== addonIndex,
+              ),
+            }
+          : row,
+      ),
     );
   };
 
   const removeProductRow = (index) => {
-    setProductRows((current) => current.filter((_, rowIndex) => rowIndex !== index));
+    setProductRows((current) =>
+      current.filter((_, rowIndex) => rowIndex !== index),
+    );
   };
 
   const addContactRow = () => {
@@ -210,8 +230,8 @@ export const useCustomerForm = ({
   const updateContactRow = (index, key, value) => {
     setContactRows((current) =>
       current.map((row, rowIndex) =>
-        rowIndex === index ? { ...row, [key]: value } : row
-      )
+        rowIndex === index ? { ...row, [key]: value } : row,
+      ),
     );
     setErrors((current) => {
       const nextErrors = { ...current };
@@ -250,7 +270,7 @@ export const useCustomerForm = ({
       current.map((row, rowIndex) => ({
         ...row,
         is_primary: rowIndex === index ? "y" : "n",
-      }))
+      })),
     );
     setErrors((current) => {
       const nextErrors = { ...current };
@@ -270,24 +290,32 @@ export const useCustomerForm = ({
         email: row.email || "",
         is_primary: row.is_primary === "y" ? "y" : "n",
       }))
-      .filter((row) => row.name || row.designation || row.mobile_no || row.email || row.department);
+      .filter(
+        (row) =>
+          row.name ||
+          row.designation ||
+          row.mobile_no ||
+          row.email ||
+          row.department,
+      );
 
     const primaryContact =
       normalizedContacts.find((row) => row.is_primary === "y") ||
       normalizedContacts[0] ||
       null;
 
-    const normalizedAmcData = formData.is_amc === "yes"
-      ? {
-        amc_term_period: formData.amc_term_period || null,
-        amc_start_date: formData.amc_start_date || null,
-        amc_end_date: formData.amc_end_date || null,
-      }
-      : {
-        amc_term_period: null,
-        amc_start_date: null,
-        amc_end_date: null,
-      };
+    const normalizedAmcData =
+      formData.is_amc === "yes"
+        ? {
+            amc_term_period: formData.amc_term_period || null,
+            amc_start_date: formData.amc_start_date || null,
+            amc_end_date: formData.amc_end_date || null,
+          }
+        : {
+            amc_term_period: null,
+            amc_start_date: null,
+            amc_end_date: null,
+          };
 
     const payload = {
       ...formData,
@@ -325,7 +353,10 @@ export const useCustomerForm = ({
       const res = await saveCustomer({ mode, customerId, payload });
 
       if (res.success) {
-        toast.success(res?.message || `Customer ${mode === "create" ? "created" : "updated"} successfully`);
+        toast.success(
+          res?.message ||
+            `Customer ${mode === "create" ? "created" : "updated"} successfully`,
+        );
         setFormData(customerModuleSchema.form.initialValues);
         setContactRows([]);
         onAfterSave?.(res, payload);

@@ -13,8 +13,37 @@ import readyStockReducer from "@modules/orders/ready-stock/data/readyStock.slice
 import dispatchReducer from "@modules/orders/dispatch/data/dispatch.slice";
 import proformaInvoiceReducer from "@modules/orders/proforma-invoice/data/proforma.slice";
 
+import departmentsReducer from "@modules/departments/data/departments.slice";
+import machinesReducer from "@modules/machines/data/machines.slice";
+import shiftsReducer from "@modules/shifts/data/shifts.slice";
+import partsReducer from "@modules/parts/data/parts.slice";
+
+import materialsReducer from "@modules/materials/data/materials.slice";
+
+import parametersReducer from "@modules/parameters/data/parameters.slice";
+
+import vendorsReducer from "@modules/vendors/data/vendors.slice";
+
+import castingProductionsReducer from "@modules/casting-productions/data/castingProductions.slice";
+
+import castingReadingsReducer from "@modules/casting-productions/data/castingReadings.slice";
+import castingClosingReducer from "@modules/casting-productions/data/castingClosing.slice";
+
+import inspectionReducer from "@modules/inspection/data/inspection.slice";
+
 export const store = configureStore({
   reducer: {
+    inspection: inspectionReducer,
+    castingReadings: castingReadingsReducer,
+    castingClosing: castingClosingReducer,
+    castingProductions: castingProductionsReducer,
+    vendors: vendorsReducer,
+    parameters: parametersReducer,
+    materials: materialsReducer,
+    parts: partsReducer,
+    shifts: shiftsReducer,
+    machines: machinesReducer,
+    departments: departmentsReducer,
     moduleFilters: moduleFiltersReducer,
     users: usersReducer,
     customers: customersReducer,
@@ -32,4 +61,3 @@ export const store = configureStore({
 });
 
 export default store;
-

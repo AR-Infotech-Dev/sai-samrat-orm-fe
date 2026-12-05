@@ -1,13 +1,19 @@
-﻿import '@auth/styles/auth.css';
+import "@auth/styles/auth.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { getUserAuthId, saveAuthSession, saveMenuList, savePermissions } from "@auth/utils/authStorage";
+import {
+  getUserAuthId,
+  clearAuthSession,
+  saveAuthSession,
+  saveMenuList,
+  savePermissions,
+} from "@auth/utils/authStorage";
 import { fetchMenuList, fetchUserPermissions } from "@auth/utils/permissions";
 import { useAuth } from "../AuthProvider";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { FiArrowRight, FiUser } from "react-icons/fi";
-import Spinner from '@components/ui/Spinner';
+import Spinner from "@components/ui/Spinner";
 import { encryptLoginPassword } from "@auth/utils/loginEncryption";
 import { getlogin } from "@auth/data/auth.service";
 
@@ -17,7 +23,7 @@ function LoginForm() {
 
   const [form, setForm] = useState({
     username: "",
-    password: ""
+    password: "",
   });
 
   const [loading, setLoading] = useState(false);
@@ -30,14 +36,17 @@ function LoginForm() {
       [name]: value,
     };
     setForm(updatedData);
-  }
+  };
 
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
       setLoading(true);
       const encryptedPassword = await encryptLoginPassword(form.password);
-      const res = await getlogin({ username: form.username, encryptedPassword })
+      const res = await getlogin({
+        username: form.username,
+        encryptedPassword,
+      });
 
       if (!res.success) {
         toast.error(res.message);
@@ -49,9 +58,10 @@ function LoginForm() {
         authid: getUserAuthId(res?.user),
       };
 
+      clearAuthSession();
       saveAuthSession(session);
       const permissions = await fetchUserPermissions(session.authid);
-      const menus = await fetchMenuList("ithech Login madhe", {
+      const menus = await fetchMenuList("login", {
         fallbackPermissions: permissions,
         forceRefresh: true,
       });
@@ -61,6 +71,7 @@ function LoginForm() {
       toast.success("Login success");
       navigate("/dashboard");
     } catch (error) {
+      clearAuthSession();
       console.error(error);
       toast.error(error.message);
     } finally {
@@ -72,7 +83,13 @@ function LoginForm() {
     <form onSubmit={handleLogin} className="space-y-2.5">
       <div>
         <div className="mb-1 flex items-center justify-between">
-          <label htmlFor="login-username" className="auth-login-label text-[9px] font-semibold uppercase text-slate-600"> Username </label>
+          <label
+            htmlFor="login-username"
+            className="auth-login-label text-[9px] font-semibold uppercase text-slate-600"
+          >
+            {" "}
+            Username{" "}
+          </label>
         </div>
         <div className="relative">
           <input
@@ -85,14 +102,29 @@ function LoginForm() {
             // autoComplete="username"
             onChange={handleChange}
           />
-          <FiUser className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400" size={12} />
+          <FiUser
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+            size={12}
+          />
         </div>
       </div>
 
       <div>
         <div className="mb-1 flex items-center justify-between">
-          <label htmlFor="login-password" className="auth-login-label text-[9px] font-semibold uppercase text-slate-600"> Password </label>
-          <Link to="/forgot-password" className="auth-login-link text-[10px] font-medium text-orange-600 hover:underline"> Forgot password? </Link>
+          <label
+            htmlFor="login-password"
+            className="auth-login-label text-[9px] font-semibold uppercase text-slate-600"
+          >
+            {" "}
+            Password{" "}
+          </label>
+          <Link
+            to="/forgot-password"
+            className="auth-login-link text-[10px] font-medium text-orange-600 hover:underline"
+          >
+            {" "}
+            Forgot password?{" "}
+          </Link>
         </div>
         <div className="relative">
           <input
@@ -105,16 +137,38 @@ function LoginForm() {
             // autoComplete="current-password"
             onChange={handleChange}
           />
-          <button type="button" className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" onClick={() => {
-            setShowPassword(!showPassword);
-          }}>{!showPassword ? <FaEye size={12} /> : <FaEyeSlash size={12} />}  </button>
+          <button
+            type="button"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+            onClick={() => {
+              setShowPassword(!showPassword);
+            }}
+          >
+            {!showPassword ? (
+              <FaEye size={12} />
+            ) : (
+              <FaEyeSlash size={12} />
+            )}{" "}
+          </button>
         </div>
       </div>
-      <button type="submit" className="flex h-8 w-full items-center justify-center gap-1.5 rounded bg-[#FF8D4B] text-xs font-semibold text-white shadow-sm transition hover:bg-[#EC6A06] disabled:cursor-not-allowed disabled:opacity-70">
-        {loading ? <Spinner /> : <>Sign In <FiArrowRight size={13} /></>}
+      <button
+        type="submit"
+        className="flex h-8 w-full items-center justify-center gap-1.5 rounded bg-[#FF8D4B] text-xs font-semibold text-white shadow-sm transition hover:bg-[#EC6A06] disabled:cursor-not-allowed disabled:opacity-70"
+      >
+        {loading ? (
+          <Spinner />
+        ) : (
+          <>
+            Sign In <FiArrowRight size={13} />
+          </>
+        )}
       </button>
       <p className="auth-login-help text-center text-[10px] text-slate-500">
-        Don&apos;t have an account? <span className="auth-login-link font-medium text-orange-600">Contact administrator</span>
+        Don&apos;t have an account?{" "}
+        <span className="auth-login-link font-medium text-orange-600">
+          Contact administrator
+        </span>
       </p>
     </form>
   );

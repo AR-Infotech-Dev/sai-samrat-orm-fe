@@ -25,11 +25,12 @@ import { useCustomersModule } from "./hooks/useCustomersModule";
 import { useCustomerTableConfig } from "./hooks/useCustomerTableConfig";
 
 import { selectCustomersRows } from "./data/customer.slice";
+import BreadCrumb from "@/components/ui/BreadCrumb";
 
 function CustomerModulePage({ menu_id }) {
-
   const navigate = useNavigate();
   const location = useLocation();
+  const menuName = useLocation().pathname;
   const { authSession } = useAuth();
   const role_slug = authSession?.user?.role_slug;
   const resolvedMenuID = menu_id || customerModuleSchema.menu_id || null;
@@ -41,11 +42,34 @@ function CustomerModulePage({ menu_id }) {
   const [getBackTo, setGetBackTo] = useState(null);
   const [visibleColumnKeys, setVisibleColumnKeys] = useState([]);
 
-
   const customerList = useAppSelector(selectCustomersRows);
-  const { filterState, setSearchText, applyFilterPayload, setSort, clearFilters } = useModuleFilters("customer", customerList);
-  const { pagination, page, loading, deleting, selectedRowIds, getCustomersList, handlePageChange, handleToggleRow, handleToggleAllRows, handleDeleteSelected, handleDeleteRow, handleExportsExcel } = useCustomersModule({ filterState, exportColumnKeys: visibleColumnKeys });
-  const { sortConfig, resolvedColumns, defaultVisibleColumnKeys, resolvedFilterFields, } = useCustomerTableConfig({ resolvedMenuID, filterState, role_slug });
+  const {
+    filterState,
+    setSearchText,
+    applyFilterPayload,
+    setSort,
+    clearFilters,
+  } = useModuleFilters("customer", customerList);
+  const {
+    pagination,
+    page,
+    loading,
+    deleting,
+    selectedRowIds,
+    getCustomersList,
+    handlePageChange,
+    handleToggleRow,
+    handleToggleAllRows,
+    handleDeleteSelected,
+    handleDeleteRow,
+    handleExportsExcel,
+  } = useCustomersModule({ filterState, exportColumnKeys: visibleColumnKeys });
+  const {
+    sortConfig,
+    resolvedColumns,
+    defaultVisibleColumnKeys,
+    resolvedFilterFields,
+  } = useCustomerTableConfig({ resolvedMenuID, filterState, role_slug });
 
   const handleReport = (customer) => {
     const customerId = customer?.customer_id ?? customer?.id;
@@ -80,18 +104,30 @@ function CustomerModulePage({ menu_id }) {
 
   useEffect(() => {
     getCustomersList();
-  }, [page, filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    page,
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   useEffect(() => {
     if (page !== 1) {
       handlePageChange(1);
     }
-  }, [filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   return (
     <>
       <ModulePageLayout
         title={customerModuleSchema.title}
+        breadCrumb={<BreadCrumb menuName={menuName} />}
         description={customerModuleSchema.description}
         controls={
           <ModuleControls
@@ -115,19 +151,20 @@ function CustomerModulePage({ menu_id }) {
                 savedFilters={customerModuleSchema.savedFilters}
                 onSearch={setSearchText}
                 onApplyFilters={applyFilterPayload}
-                onSaveFilter={() => { }}
-                onDeleteFilter={() => { }}
-                onSelectSavedFilter={() => { }}
+                onSaveFilter={() => {}}
+                onDeleteFilter={() => {}}
+                onSelectSavedFilter={() => {}}
                 onClearFilters={clearFilters}
               />
             }
           >
-            {(role_slug == "admin" || role_slug == "super_admin") && permissions.canAdd && (
-              <ActionButton onClick={() => setIsImportFlyoutOpen(true)}>
-                <Download size={15} />
-                Import Data
-              </ActionButton>
-            )}
+            {(role_slug == "admin" || role_slug == "super_admin") &&
+              permissions.canAdd && (
+                <ActionButton onClick={() => setIsImportFlyoutOpen(true)}>
+                  <Download size={15} />
+                  Import Data
+                </ActionButton>
+              )}
             {(role_slug == "admin" || role_slug == "super_admin") && (
               <ActionButton onClick={handleExportsExcel}>
                 <Upload size={15} />
@@ -146,10 +183,14 @@ function CustomerModulePage({ menu_id }) {
             defaultVisibleColumnKeys={defaultVisibleColumnKeys}
             sortConfig={sortConfig}
             onSortChange={handleSortChange}
-            editRow={permissions.canEdit ? (customer) => {
-              setSelectedCustomer(customer);
-              setIsFlyoutOpen(true);
-            } : undefined}
+            editRow={
+              permissions.canEdit
+                ? (customer) => {
+                    setSelectedCustomer(customer);
+                    setIsFlyoutOpen(true);
+                  }
+                : undefined
+            }
             onDeleteRow={permissions.canDelete ? handleDeleteRow : undefined}
             allowSelection={permissions.canDelete}
             selectedRowIds={selectedRowIds}
@@ -175,7 +216,12 @@ function CustomerModulePage({ menu_id }) {
             ]}
           />
         }
-        footer={<ModulePagination pagination={pagination} onPageChange={handlePageChange} />}
+        footer={
+          <ModulePagination
+            pagination={pagination}
+            onPageChange={handlePageChange}
+          />
+        }
       />
 
       <CustomerForm

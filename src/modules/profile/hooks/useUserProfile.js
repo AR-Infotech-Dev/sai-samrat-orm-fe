@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import { validatePasswordUpdate } from "@utils/passwordValidation";
-import { changeProfilePassword, getProfile, updateProfile } from "../data/profile.service";
+import {
+  changeProfilePassword,
+  getProfile,
+  updateProfile,
+} from "../data/profile.service";
 import {
   buildChangedProfilePayload,
   buildUpdatedSessionUser,
@@ -22,14 +26,21 @@ const initialVisiblePasswords = {
 };
 
 export const useUserProfile = ({ authSession, login }) => {
-  const [profile, setProfile] = useState(() => normalizeProfile(authSession?.user));
+  const [profile, setProfile] = useState(() =>
+    normalizeProfile(authSession?.user),
+  );
   const [passwordForm, setPasswordForm] = useState(emptyPasswordForm);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [changingPassword, setChangingPassword] = useState(false);
-  const [visiblePasswords, setVisiblePasswords] = useState(initialVisiblePasswords);
+  const [visiblePasswords, setVisiblePasswords] = useState(
+    initialVisiblePasswords,
+  );
 
-  const changedPayload = useMemo(() => buildChangedProfilePayload(profile), [profile]);
+  const changedPayload = useMemo(
+    () => buildChangedProfilePayload(profile),
+    [profile],
+  );
 
   const loadProfile = async () => {
     setLoading(true);

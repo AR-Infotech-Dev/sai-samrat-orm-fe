@@ -21,7 +21,12 @@ export function ProfileHero({ profile, loading, saving, onSave }) {
           </span>
         </div>
       </div>
-      <button type="button" className="profile-save-button" onClick={onSave} disabled={saving || loading}>
+      <button
+        type="button"
+        className="profile-save-button"
+        onClick={onSave}
+        disabled={saving || loading}
+      >
         {saving ? null : <Save size={15} />}
         {saving ? "Saving..." : "Save Profile"}
       </button>

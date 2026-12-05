@@ -5,7 +5,10 @@ function CategoryTableRow({ row, index, columns, table }) {
   const activeAmc = isAmcActive(row);
 
   return (
-    <tr key={rowKey} className={`group ${activeAmc ? "table-row-amc-active" : ""}`}>
+    <tr
+      key={rowKey}
+      className={`group ${activeAmc ? "table-row-amc-active" : ""}`}
+    >
       {columns.map((column) => (
         <td
           key={column.key}

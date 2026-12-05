@@ -13,7 +13,7 @@ function TableHeader({
   onSortChange,
   allRowsSelected = false,
   onToggleAllRows,
-  setIsColumnMenuOpen
+  setIsColumnMenuOpen,
 }) {
   const resizeStateRef = useRef(null);
 
@@ -24,7 +24,7 @@ function TableHeader({
 
     const { key, startX, startWidth, minWidth } = resizeStateRef.current;
     const delta = event.clientX - startX;
-    
+
     onResize(key, Math.max(minWidth, startWidth + delta));
   };
 
@@ -51,7 +51,7 @@ function TableHeader({
 
   const lastColumnKey = useMemo(
     () => columns[columns.length - 1]?.key,
-    [columns]
+    [columns],
   );
 
   const getSortIcon = (columnKey) => {
@@ -59,9 +59,11 @@ function TableHeader({
       return <ChevronsUpDown size={13} />;
     }
 
-    return sortConfig?.direction === "asc"
-      ? <ArrowUp size={13} />
-      : <ArrowDown size={13} />;
+    return sortConfig?.direction === "asc" ? (
+      <ArrowUp size={13} />
+    ) : (
+      <ArrowDown size={13} />
+    );
   };
 
   return (
@@ -74,59 +76,66 @@ function TableHeader({
             <th
               key={column.key}
               className={`${column.className || ""} ${column.isActionsColumn ? "table-actions-sticky-header" : ""} ${column.resizable === false ? "" : "is-resizable"} ${sortConfig?.key === column.key ? "is-sorted" : ""}`}
-              style={{ width: columnWidth, minWidth: columnWidth, maxWidth: columnWidth }}
+              style={{
+                width: columnWidth,
+                minWidth: columnWidth,
+                maxWidth: columnWidth,
+              }}
             >
-            {column.checkbox ? (
-              <input
-                type="checkbox"
-                checked={allRowsSelected}
-                onChange={(event) => onToggleAllRows?.(event.target.checked)}
-              />
-            ) : column.isActionsColumn ? (
-              <div className="table-header-shell table-actions-header">
-                <span className="table-header-label table-header-label-static">
-                  <span className="sr-only">Row actions</span>
-                </span>
-              </div>
-            ) : column.className === "icon-col" ? null : (
-              <div className="table-header-shell">
-                <button
-                  type="button"
-                  className="table-header-label"
-                  onClick={() => onSortChange?.(column.key)}
-                >
-                  <span className="table-header-text">{column.label}</span>
-                  <span className={`table-header-sort ${sortConfig?.key === column.key ? "is-active" : ""}`}>
-                    {getSortIcon(column.key)}
+              {column.checkbox ? (
+                <input
+                  type="checkbox"
+                  checked={allRowsSelected}
+                  onChange={(event) => onToggleAllRows?.(event.target.checked)}
+                />
+              ) : column.isActionsColumn ? (
+                <div className="table-header-shell table-actions-header">
+                  <span className="table-header-label table-header-label-static">
+                    <span className="sr-only">Row actions</span>
                   </span>
-                </button>
-              </div>
-            )}
-            {column.resizable === false ? null : (
-              <span
-                className="table-resize-handle"
-                onMouseDown={(event) => startResize(event, column)}
-              />
-            )}
+                </div>
+              ) : column.className === "icon-col" ? null : (
+                <div className="table-header-shell">
+                  <button
+                    type="button"
+                    className="table-header-label"
+                    onClick={() => onSortChange?.(column.key)}
+                  >
+                    <span className="table-header-text">{column.label}</span>
+                    <span
+                      className={`table-header-sort ${sortConfig?.key === column.key ? "is-active" : ""}`}
+                    >
+                      {getSortIcon(column.key)}
+                    </span>
+                  </button>
+                </div>
+              )}
+              {column.resizable === false ? null : (
+                <span
+                  className="table-resize-handle"
+                  onMouseDown={(event) => startResize(event, column)}
+                />
+              )}
             </th>
           );
         })}
-        {setIsColumnMenuOpen && <th className="table-column-picker-header">
-          <div className="table-column-picker">
-            <button
-              type="button"
-              className="table-column-picker-trigger"
-              onClick={(event) => {
-                event.stopPropagation();
-                setIsColumnMenuOpen((current) => !current);
-              }}
-            >
-              <Plus className={'animate-pulse'} size={10} />
-              {/* <span>Add</span> */}
-            </button>
-
-          </div>
-        </th>}
+        {setIsColumnMenuOpen && (
+          <th className="table-column-picker-header">
+            <div className="table-column-picker">
+              <button
+                type="button"
+                className="table-column-picker-trigger"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setIsColumnMenuOpen((current) => !current);
+                }}
+              >
+                <Plus className={"animate-pulse"} size={10} />
+                {/* <span>Add</span> */}
+              </button>
+            </div>
+          </th>
+        )}
         <th></th>
       </tr>
     </thead>

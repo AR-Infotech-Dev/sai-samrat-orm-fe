@@ -42,7 +42,10 @@ function ForgotPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-2.5">
       <div>
-        <label htmlFor="forgot-email" className="mb-1 block text-[9px] font-semibold uppercase text-slate-600">
+        <label
+          htmlFor="forgot-email"
+          className="mb-1 block text-[9px] font-semibold uppercase text-slate-600"
+        >
           Email
         </label>
         <div className="relative">
@@ -57,15 +60,37 @@ function ForgotPasswordForm() {
             autoComplete="email"
             disabled={loading}
           />
-          <FiMail className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400" size={12} />
+          <FiMail
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+            size={12}
+          />
         </div>
       </div>
 
-      <button type="submit" className="flex h-8 w-full items-center justify-center gap-1.5 rounded bg-[#FF8D4B] text-xs font-semibold text-white shadow-sm transition hover:bg-[#EC6A06] disabled:cursor-not-allowed disabled:opacity-70" disabled={loading}>
-        {loading ? (<> <Spinner /> Sending... </>) : (<> Send Verification <FiArrowRight size={13} /> </>)}
+      <button
+        type="submit"
+        className="flex h-8 w-full items-center justify-center gap-1.5 rounded bg-[#FF8D4B] text-xs font-semibold text-white shadow-sm transition hover:bg-[#EC6A06] disabled:cursor-not-allowed disabled:opacity-70"
+        disabled={loading}
+      >
+        {loading ? (
+          <>
+            {" "}
+            <Spinner /> Sending...{" "}
+          </>
+        ) : (
+          <>
+            {" "}
+            Send Verification <FiArrowRight size={13} />{" "}
+          </>
+        )}
       </button>
 
-      <button type="button" className="flex h-8 w-full items-center justify-center gap-1.5 rounded border border-slate-200 bg-white text-sm shadow-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70" onClick={() => navigate("/login")} disabled={loading}>
+      <button
+        type="button"
+        className="flex h-8 w-full items-center justify-center gap-1.5 rounded border border-slate-200 bg-white text-sm shadow-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70"
+        onClick={() => navigate("/login")}
+        disabled={loading}
+      >
         <FiArrowLeft size={12} />
         Back to Login
       </button>

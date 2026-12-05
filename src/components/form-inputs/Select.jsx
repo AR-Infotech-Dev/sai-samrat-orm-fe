@@ -1,13 +1,16 @@
-import React from 'react';
-import DefaultLabel from './DefaultLabel';
-import { getFormInputClass } from './formInput.styles';
+import React from "react";
+import DefaultLabel from "./DefaultLabel";
+import { getFormInputClass } from "./formInput.styles";
 
-
-const Select = ({ field, value, onChange, className = '', ...rest }) => {
+const Select = ({ field, value, onChange, className = "", ...rest }) => {
   const isLocked = Boolean(field.disabled || field.readOnly);
   const options = Array.isArray(field.options) ? field.options : [];
   const isMulti = Boolean(field.multi || field.multiple);
-  const selectValue = isMulti ? (Array.isArray(value) ? value.map(String) : []) : (value ?? "");
+  const selectValue = isMulti
+    ? Array.isArray(value)
+      ? value.map(String)
+      : []
+    : (value ?? "");
 
   const handleChange = (event) => {
     if (!isMulti) {
@@ -18,7 +21,9 @@ const Select = ({ field, value, onChange, className = '', ...rest }) => {
     onChange?.({
       target: {
         name: field.name,
-        value: Array.from(event.target.selectedOptions).map((option) => option.value),
+        value: Array.from(event.target.selectedOptions).map(
+          (option) => option.value,
+        ),
       },
     });
   };
@@ -36,9 +41,16 @@ const Select = ({ field, value, onChange, className = '', ...rest }) => {
         className={getFormInputClass(false, className)}
         {...rest}
       >
-        {!isMulti && <option value="">{field.placeholder || `Select ${field.label}`}</option>}
+        {!isMulti && (
+          <option value="">
+            {field.placeholder || `Select ${field.label}`}
+          </option>
+        )}
         {options.map((opt, index) => (
-          <option key={opt.key || `${field.name}-${opt.value}-${index}`} value={opt.value}>
+          <option
+            key={opt.key || `${field.name}-${opt.value}-${index}`}
+            value={opt.value}
+          >
             {opt.label}
           </option>
         ))}

@@ -14,17 +14,42 @@ import ResizableTable from "@components/table/ResizableTable";
 import useMenuPermissions from "@auth/utils/useMenuPermissions";
 import UserForm from "./components/UserForm";
 import UserTableRow from "./components/UserTableRow";
+import { useLocation } from "react-router-dom";
+import BreadCrumb from "@/components/ui/BreadCrumb";
 
 function UsersModulePage({ menu_id }) {
-
+  const menuName = useLocation().pathname;
   const resolvedMenuID = menu_id || usersModuleSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
   const [selectedUser, setSelectedUser] = useState(null);
   const [isFlyoutOpen, setIsFlyoutOpen] = useState(false);
   const userList = useAppSelector(selectUsersRows);
-  const { filterState, setSearchText, applyFilterPayload, setSort, clearFilters, } = useModuleFilters("user-master", userList);
-  const { pagination, page, loading, deleting, selectedRowIds, getUserList, handlePageChange, handleToggleRow, handleToggleAllRows, handleDeleteSelected, handleDeleteRow, } = useUsersModule({ filterState });
-  const { sortConfig, resolvedColumns, defaultVisibleColumnKeys, resolvedFilterFields, } = useUsersTableConfig({ resolvedMenuID, filterState });
+  const {
+    filterState,
+    setSearchText,
+    applyFilterPayload,
+    setSort,
+    clearFilters,
+  } = useModuleFilters("user-master", userList);
+  const {
+    pagination,
+    page,
+    loading,
+    deleting,
+    selectedRowIds,
+    getUserList,
+    handlePageChange,
+    handleToggleRow,
+    handleToggleAllRows,
+    handleDeleteSelected,
+    handleDeleteRow,
+  } = useUsersModule({ filterState });
+  const {
+    sortConfig,
+    resolvedColumns,
+    defaultVisibleColumnKeys,
+    resolvedFilterFields,
+  } = useUsersTableConfig({ resolvedMenuID, filterState });
 
   const handleSortChange = (columnKey) => {
     const nextSort = getNextSortConfig(sortConfig, columnKey);
@@ -41,18 +66,30 @@ function UsersModulePage({ menu_id }) {
 
   useEffect(() => {
     getUserList();
-  }, [page, filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    page,
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   useEffect(() => {
     if (page !== 1) {
-      handlePageChange(1)
+      handlePageChange(1);
     }
-  }, [filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   return (
     <>
       <ModulePageLayout
         title={usersModuleSchema.title}
+        breadCrumb={<BreadCrumb menuName={menuName} />}
         description={usersModuleSchema.description}
         controls={
           <ModuleControls
@@ -67,7 +104,9 @@ function UsersModulePage({ menu_id }) {
             onDeleteSelected={handleDeleteSelected}
             showDelete={selectedRowIds.length !== 0}
             deleteDisabled={deleting || loading || selectedRowIds.length === 0}
-            deleteLabel={`Delete Selected${selectedRowIds.length ? ` (${selectedRowIds.length})` : ""}`}
+            deleteLabel={`Delete Selected${
+              selectedRowIds.length ? ` (${selectedRowIds.length})` : ""
+            }`}
             deleting={deleting}
             filter={
               <DynamicFilter
@@ -76,9 +115,9 @@ function UsersModulePage({ menu_id }) {
                 savedFilters={usersModuleSchema.savedFilters}
                 onSearch={setSearchText}
                 onApplyFilters={applyFilterPayload}
-                onSaveFilter={() => { }}
-                onDeleteFilter={() => { }}
-                onSelectSavedFilter={() => { }}
+                onSaveFilter={() => {}}
+                onDeleteFilter={() => {}}
+                onSelectSavedFilter={() => {}}
                 onClearFilters={clearFilters}
               />
             }
@@ -94,10 +133,14 @@ function UsersModulePage({ menu_id }) {
             defaultVisibleColumnKeys={defaultVisibleColumnKeys}
             sortConfig={sortConfig}
             onSortChange={handleSortChange}
-            editRow={permissions.canEdit ? (user) => {
-              setSelectedUser(user);
-              setIsFlyoutOpen(true);
-            } : undefined}
+            editRow={
+              permissions.canEdit
+                ? (user) => {
+                    setSelectedUser(user);
+                    setIsFlyoutOpen(true);
+                  }
+                : undefined
+            }
             onDeleteRow={permissions.canDelete ? handleDeleteRow : undefined}
             allowSelection={permissions.canDelete}
             selectedRowIds={selectedRowIds}
@@ -113,7 +156,12 @@ function UsersModulePage({ menu_id }) {
             )}
           />
         }
-        footer={<ModulePagination pagination={pagination} onPageChange={handlePageChange} />}
+        footer={
+          <ModulePagination
+            pagination={pagination}
+            onPageChange={handlePageChange}
+          />
+        }
       />
       <UserForm
         isOpen={isFlyoutOpen}

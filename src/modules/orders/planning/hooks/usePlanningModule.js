@@ -22,13 +22,19 @@ export const useOrderPlanningModule = ({ filterState }) => {
 
   const getOrderList = async () => {
     const action = await dispatch(fetchOrderPlannings({ filterState, page }));
-    if (fetchOrderPlannings.rejected.match(action)) toast.error(action.payload || "Error while fetching production plannings");
+    if (fetchOrderPlannings.rejected.match(action))
+      toast.error(
+        action.payload || "Error while fetching production plannings",
+      );
   };
 
-  const handlePageChange = (pageNumber) => dispatch(setOrderPlanningPage(pageNumber));
+  const handlePageChange = (pageNumber) =>
+    dispatch(setOrderPlanningPage(pageNumber));
 
   const handleToggleRow = (rowId, checked) => {
-    const currentSelectedRowIds = Array.isArray(selectedRowIds) ? selectedRowIds : [];
+    const currentSelectedRowIds = Array.isArray(selectedRowIds)
+      ? selectedRowIds
+      : [];
     const nextSelectedRowIds = checked
       ? [...new Set([...currentSelectedRowIds, rowId])]
       : currentSelectedRowIds.filter((item) => item !== rowId);
@@ -36,9 +42,25 @@ export const useOrderPlanningModule = ({ filterState }) => {
   };
 
   const handleToggleAllRows = (checked) => {
-    if (!checked) { dispatch(clearOrderPlanningSelection()); return; }
-    dispatch(setOrderPlanningSelection(orderList.map((row) => row?.production_note_id).filter(Boolean)));
+    if (!checked) {
+      dispatch(clearOrderPlanningSelection());
+      return;
+    }
+    dispatch(
+      setOrderPlanningSelection(
+        orderList.map((row) => row?.production_note_id).filter(Boolean),
+      ),
+    );
   };
 
-  return { pagination, page, loading, selectedRowIds, handlePageChange, getOrderList, handleToggleRow, handleToggleAllRows };
+  return {
+    pagination,
+    page,
+    loading,
+    selectedRowIds,
+    handlePageChange,
+    getOrderList,
+    handleToggleRow,
+    handleToggleAllRows,
+  };
 };

@@ -6,7 +6,12 @@ export function buildJoinedOptions(joinConfig, selectedValue, selectedLabel) {
     label: option.label ?? option[joinConfig.labelKey],
   }));
 
-  if (selectedValue && !configuredOptions.some((option) => String(option.value) === String(selectedValue))) {
+  if (
+    selectedValue &&
+    !configuredOptions.some(
+      (option) => String(option.value) === String(selectedValue),
+    )
+  ) {
     return [
       ...configuredOptions,
       {
@@ -24,11 +29,21 @@ export function getSelectedLabel(field, value, selectedOrder) {
   }
 
   if (field.name === "roleID") {
-    return selectedOrder?.roleName || selectedOrder?.role_name || selectedOrder?.roleID || value;
+    return (
+      selectedOrder?.roleName ||
+      selectedOrder?.role_name ||
+      selectedOrder?.roleID ||
+      value
+    );
   }
 
   if (field.name === "default_company") {
-    return selectedOrder?.company_name || selectedOrder?.default_company_name || selectedOrder?.default_company || value;
+    return (
+      selectedOrder?.company_name ||
+      selectedOrder?.default_company_name ||
+      selectedOrder?.default_company ||
+      value
+    );
   }
 
   return value;
@@ -68,7 +83,10 @@ export const getGstRateByOrderType = (orderType = "domestic") => {
 };
 
 export function normalizeOrderData(selectedOrder = {}) {
-  const orderType = selectedOrder?.order_type || ordersModuleSchema.form.initialValues.order_type || "domestic";
+  const orderType =
+    selectedOrder?.order_type ||
+    ordersModuleSchema.form.initialValues.order_type ||
+    "domestic";
   const gstRate = selectedOrder?.gst_rate ?? getGstRateByOrderType(orderType);
 
   return {
@@ -80,8 +98,13 @@ export function normalizeOrderData(selectedOrder = {}) {
     contactNo: selectedOrder?.contactNo || selectedOrder?.contactno || "",
     whatsappNo: selectedOrder?.whatsappNo || selectedOrder?.whatsappno || "",
     // dateOfBirth: selectedOrder?.dateOfBirth || selectedOrder?.dateofbirth || "",
-    roleID: selectedOrder?.roleID || selectedOrder?.roleid || selectedOrder?.roleId || "",
-    default_company: selectedOrder?.default_company || selectedOrder?.company_id || "",
+    roleID:
+      selectedOrder?.roleID ||
+      selectedOrder?.roleid ||
+      selectedOrder?.roleId ||
+      "",
+    default_company:
+      selectedOrder?.default_company || selectedOrder?.company_id || "",
     is_approver: selectedOrder?.is_approver || "no",
     time_zone: selectedOrder?.time_zone || "Asia/Kolkata",
     google_location: selectedOrder?.google_location || "",
@@ -144,23 +167,30 @@ export const productCatalog = [
 ];
 
 export const productOptions = productCatalog.map((item) => item.product);
-export const modelOptions = [...new Set(productCatalog.map((item) => item.model))];
+export const modelOptions = [
+  ...new Set(productCatalog.map((item) => item.model)),
+];
 export const gstOptions = [0, 0.1, 5, 12, 18, 28];
-export const formatCurrency = (amount, currency = "INR") => `${getCurrencySymbol(currency)} ${new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2, }).format(Number(amount) || 0)}`;
-export const formatNumber = (value) => new Intl.NumberFormat("en-IN").format(value);
+export const formatCurrency = (amount, currency = "INR") =>
+  `${getCurrencySymbol(currency)} ${new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(amount) || 0)}`;
+export const formatNumber = (value) =>
+  new Intl.NumberFormat("en-IN").format(value);
 
-export const formatIndianCurrency = (value) => new Intl.NumberFormat("en-IN", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-}).format(Number(value) || 0);
+export const formatIndianCurrency = (value) =>
+  new Intl.NumberFormat("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(Number(value) || 0);
 
 export const getCurrencySymbol = (currency = "INR") => {
-  const normalized = String(currency || "INR").trim().toUpperCase();
+  const normalized = String(currency || "INR")
+    .trim()
+    .toUpperCase();
   const currencyMap = {
     INR: "₹",
     "₹": "₹",
     USD: "$",
-    "$": "$",
+    $: "$",
     EUR: "€",
     "€": "€",
     GBP: "£",
@@ -173,11 +203,13 @@ export const getCurrencySymbol = (currency = "INR") => {
 };
 
 export const getCurrencyCode = (currency = "INR") => {
-  const normalized = String(currency || "INR").trim().toUpperCase();
+  const normalized = String(currency || "INR")
+    .trim()
+    .toUpperCase();
   const currencyMap = {
     "₹": "INR",
     INR: "INR",
-    "$": "USD",
+    $: "USD",
     USD: "USD",
     "€": "EUR",
     EUR: "EUR",
@@ -187,7 +219,9 @@ export const getCurrencyCode = (currency = "INR") => {
     JPY: "JPY",
   };
 
-  return currencyMap[normalized] || currencyMap[currency] || normalized || "INR";
+  return (
+    currencyMap[normalized] || currencyMap[currency] || normalized || "INR"
+  );
 };
 
 export const convertInrToCurrency = (amount, exchangeRate = 1) => {
@@ -216,7 +250,7 @@ export function buildOrderSummary(items = [], orderHeader = {}) {
       const readyQty = Math.min(qty, readyStock);
       const pendingQty = Math.max(qty - readyStock, 0);
 
-      summary.orderNo = orderHeader.production_code || '-';
+      summary.orderNo = orderHeader.production_code || "-";
       summary.totalItems += item.product_id || item.product ? 1 : 0;
       summary.totalQty += qty;
       summary.readyQty += readyQty;
@@ -235,7 +269,7 @@ export function buildOrderSummary(items = [], orderHeader = {}) {
       subtotal: 0,
       gstAmount: 0,
       grandTotal: 0,
-    }
+    },
   );
 }
 export const currencyOptions = [

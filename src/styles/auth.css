@@ -7,9 +7,22 @@
   padding: 32px;
   overflow: hidden;
   background:
-    radial-gradient(circle at top left, rgba(56, 183, 255, 0.18), transparent 24%),
-    radial-gradient(circle at bottom right, rgba(0, 120, 212, 0.18), transparent 22%),
-    linear-gradient(180deg, var(--primary-50) 0%, #fcfcff 48%, var(--background-color) 100%);
+    radial-gradient(
+      circle at top left,
+      rgba(56, 183, 255, 0.18),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(0, 120, 212, 0.18),
+      transparent 22%
+    ),
+    linear-gradient(
+      180deg,
+      var(--primary-50) 0%,
+      #fcfcff 48%,
+      var(--background-color) 100%
+    );
 }
 
 .auth-backdrop {
@@ -50,7 +63,11 @@
   gap: 14px;
   padding: 26px 26px 18px;
   border-bottom: 1px solid var(--border-soft);
-  background: linear-gradient(180deg, rgba(238, 248, 255, 0.96), rgba(255, 255, 255, 0.96));
+  background: linear-gradient(
+    180deg,
+    rgba(238, 248, 255, 0.96),
+    rgba(255, 255, 255, 0.96)
+  );
 }
 
 .auth-brand-mark {

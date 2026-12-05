@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 
 /**
  * Loader5: Glowing Shimmer
@@ -23,9 +23,9 @@ const FlowupSLoader = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden ">
-      <div className='absolute h-full w-full z-0' >
-        <div className='h-full w-full z-0 bg-white bg-linear-to-br from-[#FF8D4B] via-[#ffffff] relative'>
-          <div className='absolute top-16 left-44 h-56 w-50 rounded-br-full rounded-bl-full rounded-tr-full rounded-tl-full bg-white/70 blur-2xl animate-spin delay-1000' ></div>
+      <div className="absolute h-full w-full z-0">
+        <div className="h-full w-full z-0 bg-white bg-linear-to-br from-[#FF8D4B] via-[#ffffff] relative">
+          <div className="absolute top-16 left-44 h-56 w-50 rounded-br-full rounded-bl-full rounded-tr-full rounded-tl-full bg-white/70 blur-2xl animate-spin delay-1000"></div>
         </div>
       </div>
       <div className="absolute inset-0 opacity-20">
@@ -47,18 +47,19 @@ const FlowupSLoader = () => {
 
         {/* Brand Typography */}
 
-
         {/* Progress Container */}
-
       </div>
 
       {/* Footer Branding */}
       <div className="absolute bottom-10 flex items-center gap-2 px-6 py-2 bg-white">
-        <span className="text-[11px] font-light text-slate-400 tracking-tight">Copyright @ 2026 flowupS CallDesk</span>
+        <span className="text-[11px] font-light text-slate-400 tracking-tight">
+          Copyright @ 2026 flowupS CallDesk
+        </span>
       </div>
 
-      <style dangerouslySetInnerHTML={{
-        __html: `
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         @keyframes shimmer {
           0% { background-position: 200% 0; }
           100% { background-position: -200% 0; }
@@ -78,7 +79,9 @@ const FlowupSLoader = () => {
         .animate-blob { animation: blob 7s infinite alternate; }
         .animate-tilt { animation: tilt 10s infinite linear; }
         .animation-delay-2000 { animation-delay: 2s; }
-      `}} />
+      `,
+        }}
+      />
     </div>
   );
 };

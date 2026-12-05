@@ -5,6 +5,7 @@ import Spinner from "../../components/ui/Spinner";
 function ModuleControls({
   loading,
   onCreate,
+  canRefresh = true,
   onRefresh,
   onDeleteSelected,
   showDelete,
@@ -18,59 +19,65 @@ function ModuleControls({
   children,
   showTraditional = true,
   canCreate = true,
-  canDelete = true
+  canDelete = true,
 }) {
   const columns = useModuleColumns();
   return (
     <div className="module-controls">
       {showTraditional && (
         <div className="module-header-actions">
-          {columns?.openColumns && <ActionButton className="bg-white! shadow-xs!" onClick={columns.openColumns} title="Manage Columns"><Columns3 size={15}  className="text-gray-500"  /></ActionButton>}
+          {columns?.openColumns && (
+            <ActionButton
+              className="bg-white! shadow-xs!"
+              onClick={columns.openColumns}
+              title="Manage Columns"
+            >
+              <Columns3 size={15} className="text-gray-500" />
+            </ActionButton>
+          )}
+          {canRefresh && (
+            <ActionButton className="bg-white! shadow-xs!" onClick={onRefresh}>
+              {loading ? (
+                <Spinner />
+              ) : (
+                <RefreshCcw className="text-gray-500" size={15} />
+              )}
+            </ActionButton>
+          )}
           {canCreate && (
             <ActionButton variant="primary" onClick={onCreate}>
               <CirclePlus size={16} />
               {createLabel}
             </ActionButton>
           )}
-          <ActionButton className="bg-white! shadow-xs!" onClick={onRefresh}>
-            {loading ? <Spinner /> : <RefreshCcw className="text-gray-500" size={15} />}
-          </ActionButton>
+
+          {children}
         </div>
       )}
 
       <div className="module-toolbar-row">
         <div className="module-toolbar-left">
-          {filter}
-          {/* <ActionButton variant="ghostPrimary">
-            <CirclePlus size={16} />
-            Update
-          </ActionButton>
-          <ActionButton>{selectedLabel}</ActionButton> */}
-          {/* <ActionButton>
-            <Filter size={15} />
-            Filter
-            <span className="pill">4</span>
-          </ActionButton> */}
-          {/* <ActionButton>
-            <Settings2 size={15} />
-            Filters
-          </ActionButton> */}
-          {/* <span className="results-text">{resultsLabel}</span> */}
-        </div>
-
-        <div className="module-toolbar-right">
-          {showTraditional &&
-            <>
-              {/* Delete button is shown only when delete permission exists and rows are selected. */}
-              {canDelete && showDelete &&
-                <ActionButton onClick={onDeleteSelected} disabled={deleteDisabled}>
-                  {deleting ? <Spinner /> : <Trash2 size={15} color="var(--primary)" />}
-                  {/* {deleteLabel} */}
-                </ActionButton>
-              }
-            </>
-          }
-          {children}
+          <div className="flex gap-4">
+            {showTraditional && (
+              <>
+                {canDelete && showDelete && (
+                  <ActionButton
+                    onClick={onDeleteSelected}
+                    disabled={deleteDisabled}
+                    className="border-none! p-0!"
+                  >
+                    {deleting ? (
+                      <Spinner />
+                    ) : (
+                      <Trash2 size={15} color="var(--primary)" />
+                    )}
+                    {/* {deleteLabel} */}
+                  </ActionButton>
+                )}
+              </>
+            )}
+            {filter}
+          </div>
         </div>
       </div>
     </div>

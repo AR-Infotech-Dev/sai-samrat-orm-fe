@@ -13,11 +13,11 @@
 }
 
 .flyout-panel.open {
-  animation: slideInRight .2s ease forwards;
+  animation: slideInRight 0.2s ease forwards;
 }
 
 .flyout-panel.close {
-  animation: slideOutRight .2s ease forwards;
+  animation: slideOutRight 0.2s ease forwards;
 }
 
 .flyout-panel {
@@ -34,9 +34,8 @@
 }
 
 .flyout-close {
-  animation: fadeIn .6s ease forwards;
+  animation: fadeIn 0.6s ease forwards;
 }
-
 
 @keyframes fadeIn {
   from {
@@ -345,7 +344,6 @@
   text-align: left;
 }
 
-
 @media (max-width: 900px) {
   .flyout-form-shell {
     padding: 10px 0px;
@@ -355,7 +353,6 @@
     position: fixed;
     inset: 0;
     z-index: 90;
-
   }
 
   .flyout-panel {
@@ -405,7 +402,7 @@
     padding: 6px 8px;
   }
 
-  .flyout-footer>* {
+  .flyout-footer > * {
     flex: 1 1 120px;
   }
 
@@ -423,7 +420,7 @@
     overflow: visible;
   }
 
-  .ticket-drawer-layout>.ticket-scroll-pane {
+  .ticket-drawer-layout > .ticket-scroll-pane {
     flex: 0 0 auto;
     overflow: visible;
     border-right: 0;
@@ -432,29 +429,29 @@
     padding-left: 8px;
   }
 
-  .ticket-drawer-layout>div:last-child {
+  .ticket-drawer-layout > div:last-child {
     flex: 0 0 auto;
     min-height: min(360px, 48dvh);
   }
 }
 
 .text-xs {
-  font-size: .65rem;
+  font-size: 0.65rem;
   line-height: 1rem;
 }
 
 .text-sm {
-  font-size: .75rem;
+  font-size: 0.75rem;
   line-height: 1rem;
 }
 
 .rounded {
-  border-radius: .25rem;
+  border-radius: 0.25rem;
 }
 
 .py2 {
-  padding-bottom: .5rem;
-  padding-top: .5rem;
+  padding-bottom: 0.5rem;
+  padding-top: 0.5rem;
 }
 
 .ql-toolbar {
@@ -462,11 +459,11 @@
 }
 
 .gap-1 {
-  gap: .1rem
+  gap: 0.1rem;
 }
 
 input .py-2 {
-  padding: .3rem;
+  padding: 0.3rem;
 }
 
 /* Keep the backdrop present until the panel finishes sliding out. */
@@ -475,7 +472,7 @@ input .py-2 {
 }
 
 .flyout-overlay.close {
-  animation: flyoutBackdropOut .2s ease forwards;
+  animation: flyoutBackdropOut 0.2s ease forwards;
 }
 
 .flyout-overlay.close .flyout-panel {
@@ -493,7 +490,6 @@ input .py-2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .flyout-panel.open,
   .flyout-panel.close,
   .flyout-overlay.close,
@@ -503,7 +499,7 @@ input .py-2 {
 }
 
 /* Shared flyout loading state fills the space between header and footer. */
-.flyout-panel>.flyout-body-loading {
+.flyout-panel > .flyout-body-loading {
   display: flex;
   align-items: center;
   justify-content: center;

@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import OrderItemsHeader from "./order-items/OrderItemsHeader";
 import OrderItemRow from "./order-items/OrderItemRow";
-import { convertInrToCurrency, getCurrencySymbol } from "../utils/booking.utils";
+import {
+  convertInrToCurrency,
+  getCurrencySymbol,
+} from "../utils/booking.utils";
 
 const getSafeGstRate = (value) => {
   const numericValue = Number(value);
@@ -31,16 +34,27 @@ const createBlankRow = (gstRate = 0) => ({
 
 const normalizeRows = (rows = [], gstRate = 0) => {
   const normalizedGstRate = getSafeGstRate(gstRate);
-  const sourceRows = Array.isArray(rows) && rows.length ? rows : [createBlankRow(normalizedGstRate)];
+  const sourceRows =
+    Array.isArray(rows) && rows.length
+      ? rows
+      : [createBlankRow(normalizedGstRate)];
   return sourceRows.map((row) => ({
     ...row,
     gst: normalizedGstRate,
   }));
 };
 
-const rowGridClass = "grid grid-cols-[28px_minmax(160px,1.8fr)_minmax(96px,1fr)_58px_64px_82px_58px_96px_34px]";
+const rowGridClass =
+  "grid grid-cols-[28px_minmax(160px,1.8fr)_minmax(96px,1fr)_58px_64px_82px_58px_96px_34px]";
 
-const OrderItems = ({ currency = "INR", formData, exchangeRate = 1, defaultItems = [], piItems = [], onItemsChange }) => {
+const OrderItems = ({
+  currency = "INR",
+  formData,
+  exchangeRate = 1,
+  defaultItems = [],
+  piItems = [],
+  onItemsChange,
+}) => {
   const [items, setItems] = useState(() => normalizeRows());
   const defaultItemsSignatureRef = useRef("");
   const currencySignatureRef = useRef("");
@@ -71,23 +85,37 @@ const OrderItems = ({ currency = "INR", formData, exchangeRate = 1, defaultItems
       items.map((item) =>
         item.id === rowId
           ? (() => {
-            if (piMode && field === "qty" && numericValue !== "") {
-              const availableQty = Number(item.available_qty || 0);
-              if (availableQty > 0) numericValue = Math.min(Number(numericValue) || 0, availableQty);
-            }
-            return {
-              ...item,
-              [field]: numericFields.includes(field) ? numericValue : value,
-              ...(field === "unitRate" && numericValue !== ""
-                ? {
-                  unitRateInInr: Number(exchangeRate) > 0 ? Math.round((numericValue / Number(exchangeRate)) * 100) / 100 : numericValue,
-                  standard_rate: Number(exchangeRate) > 0 ? Math.round((numericValue / Number(exchangeRate)) * 100) / 100 : numericValue,
-                }
-                : {}),
-            };
-          })()
-          : item
-      )
+              if (piMode && field === "qty" && numericValue !== "") {
+                const availableQty = Number(item.available_qty || 0);
+                if (availableQty > 0)
+                  numericValue = Math.min(
+                    Number(numericValue) || 0,
+                    availableQty,
+                  );
+              }
+              return {
+                ...item,
+                [field]: numericFields.includes(field) ? numericValue : value,
+                ...(field === "unitRate" && numericValue !== ""
+                  ? {
+                      unitRateInInr:
+                        Number(exchangeRate) > 0
+                          ? Math.round(
+                              (numericValue / Number(exchangeRate)) * 100,
+                            ) / 100
+                          : numericValue,
+                      standard_rate:
+                        Number(exchangeRate) > 0
+                          ? Math.round(
+                              (numericValue / Number(exchangeRate)) * 100,
+                            ) / 100
+                          : numericValue,
+                    }
+                  : {}),
+              };
+            })()
+          : item,
+      ),
     );
   };
 
@@ -96,26 +124,40 @@ const OrderItems = ({ currency = "INR", formData, exchangeRate = 1, defaultItems
       items.map((item) =>
         item.id === rowId
           ? {
-            ...item,
-            pi_item_id: piItem.pi_item_id,
-            pi_qty: Number(piItem.piQty ?? piItem.qty ?? 0),
-            booked_qty: Number(piItem.bookedQty ?? piItem.booked_qty ?? 0),
-            available_qty: Number(piItem.availableQty ?? piItem.available_qty ?? 0),
-            product_id: piItem.product_id,
-            product: piItem.product,
-            productCode: piItem.productCode,
-            model: piItem.model,
-            weight: piItem.weight,
-            qty: Number(piItem.availableQty ?? piItem.available_qty ?? 0),
-            unitRate: Number(piItem.unitRate ?? piItem.unit_rate ?? 0),
-            unitRateInInr: Number(piItem.unitRateInInr ?? piItem.unit_rate_in_inr ?? piItem.unit_rate ?? 0),
-            standard_rate: Number(piItem.unitRateInInr ?? piItem.unit_rate_in_inr ?? piItem.unit_rate ?? 0),
-            gst: getSafeGstRate(piItem.gst ?? piItem.gst_rate ?? headerGstRate),
-            readyStock: piItem.readyStock || 0,
-            pendingStock: piItem.pendingStock || 0,
-          }
-          : item
-      )
+              ...item,
+              pi_item_id: piItem.pi_item_id,
+              pi_qty: Number(piItem.piQty ?? piItem.qty ?? 0),
+              booked_qty: Number(piItem.bookedQty ?? piItem.booked_qty ?? 0),
+              available_qty: Number(
+                piItem.availableQty ?? piItem.available_qty ?? 0,
+              ),
+              product_id: piItem.product_id,
+              product: piItem.product,
+              productCode: piItem.productCode,
+              model: piItem.model,
+              weight: piItem.weight,
+              qty: Number(piItem.availableQty ?? piItem.available_qty ?? 0),
+              unitRate: Number(piItem.unitRate ?? piItem.unit_rate ?? 0),
+              unitRateInInr: Number(
+                piItem.unitRateInInr ??
+                  piItem.unit_rate_in_inr ??
+                  piItem.unit_rate ??
+                  0,
+              ),
+              standard_rate: Number(
+                piItem.unitRateInInr ??
+                  piItem.unit_rate_in_inr ??
+                  piItem.unit_rate ??
+                  0,
+              ),
+              gst: getSafeGstRate(
+                piItem.gst ?? piItem.gst_rate ?? headerGstRate,
+              ),
+              readyStock: piItem.readyStock || 0,
+              pendingStock: piItem.pendingStock || 0,
+            }
+          : item,
+      ),
     );
   };
 
@@ -124,21 +166,21 @@ const OrderItems = ({ currency = "INR", formData, exchangeRate = 1, defaultItems
       items.map((item) =>
         item.id === rowId
           ? {
-            ...item,
-            product_id: product.product_id,
-            product: product.product,
-            productCode: product.productCode,
-            model: product.product_type,
-            weight: product.weight,
-            unitRate: convertInrToCurrency(product.unitRate, exchangeRate),
-            unitRateInInr: product.unitRate,
-            standard_rate: product.unitRate,
-            gst: headerGstRate,
-            readyStock: product.readyStock,
-            pendingStock: product.pendingStock,
-          }
-          : item
-      )
+              ...item,
+              product_id: product.product_id,
+              product: product.product,
+              productCode: product.productCode,
+              model: product.product_type,
+              weight: product.weight,
+              unitRate: convertInrToCurrency(product.unitRate, exchangeRate),
+              unitRateInInr: product.unitRate,
+              standard_rate: product.unitRate,
+              gst: headerGstRate,
+              readyStock: product.readyStock,
+              pendingStock: product.pendingStock,
+            }
+          : item,
+      ),
     );
   };
 
@@ -174,7 +216,9 @@ const OrderItems = ({ currency = "INR", formData, exchangeRate = 1, defaultItems
 
     setItems((currentItems) => {
       const nextItems = currentItems.map((item) => {
-        const baseInrRate = Number(item.unitRateInInr || item.standard_rate || 0);
+        const baseInrRate = Number(
+          item.unitRateInInr || item.standard_rate || 0,
+        );
         if (!baseInrRate) return item;
         return {
           ...item,
@@ -200,7 +244,9 @@ const OrderItems = ({ currency = "INR", formData, exchangeRate = 1, defaultItems
     <section className="flex h-full min-h-0 flex-col overflow-visible border border-slate-100 bg-white px-2.5 py-2 shadow-sm">
       <div className="mb-1 flex shrink-0 flex-wrap items-center justify-between gap-2 pb-2">
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-slate-800">Production Note Items</h2>
+          <h2 className="text-sm font-semibold text-slate-800">
+            Production Note Items
+          </h2>
         </div>
 
         <div className="flex items-center gap-2">
@@ -221,7 +267,10 @@ const OrderItems = ({ currency = "INR", formData, exchangeRate = 1, defaultItems
 
       <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden [scrollbar-width:thin]">
         <div className="min-w-0 border border-gray-200">
-          <OrderItemsHeader className={rowGridClass} currencySymbol={currencySymbol} />
+          <OrderItemsHeader
+            className={rowGridClass}
+            currencySymbol={currencySymbol}
+          />
 
           <div className="divide-y divide-slate-100">
             {items.map((item, index) => (

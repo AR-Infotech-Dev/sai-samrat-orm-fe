@@ -1,3 +1,5 @@
+import { getMenus as getNavigationMenus } from "../../../auth/data/auth.service";
+import { saveMenuList } from "../../../auth/utils/authStorage";
 import { toast } from "react-toastify";
 import { useAppDispatch, useAppSelector } from "@store/hooks";
 import {
@@ -12,6 +14,7 @@ import {
   setMenuMasterRows,
 } from "../data/menuMaster.slice";
 import { getMenuIdentifier } from "../utils/menuMaster.utils";
+import { confirmDelete } from "@utils/confirmDelete";
 
 export const useMenuMasterModule = ({ filterState }) => {
   const dispatch = useAppDispatch();
@@ -28,6 +31,14 @@ export const useMenuMasterModule = ({ filterState }) => {
     if (fetchMenus.rejected.match(action)) {
       toast.error(action.payload || "Error while fetching menus");
     }
+    if (fetchMenus.fulfilled.match(action)) {
+      try {
+        const navigation = await getNavigationMenus();
+        if (navigation.success) saveMenuList(navigation.data || []);
+      } catch {
+        /* Keep existing navigation if its refresh fails. */
+      }
+    }
   };
 
   const handleDeleteMenu = async (menu) => {
@@ -37,6 +48,8 @@ export const useMenuMasterModule = ({ filterState }) => {
       toast.error("Menu id not found.");
       return;
     }
+
+    if (!(await confirmDelete({ itemLabel: "menu" }))) return;
 
     const action = await dispatch(deleteMenuItems([menuId]));
 

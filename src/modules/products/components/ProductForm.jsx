@@ -6,7 +6,13 @@ import DynamicModuleForm from "@components/ui/DynamicModuleForm";
 import { productsModuleSchema } from "../data/module.schema";
 import { useProductForm } from "../hooks/useProductForm";
 
-function ProductForm({ isOpen, onClose, selectedProduct, onAfterSave, menu_id }) {
+function ProductForm({
+  isOpen,
+  onClose,
+  selectedProduct,
+  onAfterSave,
+  menu_id,
+}) {
   const {
     loading,
     fetchingProduct,
@@ -27,19 +33,27 @@ function ProductForm({ isOpen, onClose, selectedProduct, onAfterSave, menu_id })
       onClose={handleClose}
       title={selectedProduct ? "Edit Product" : "Create Product"}
       closeButton={
-        <button className="flyout-close" onClick={handleClose} aria-label="Close panel">
+        <button
+          className="flyout-close"
+          onClick={handleClose}
+          aria-label="Close panel"
+        >
           <X size={18} />
         </button>
       }
       footer={
         <div className="flex w-full items-center justify-end gap-3">
-          <ActionButton disabled={loading || fetchingProduct} variant="flyoutSecondary" onClick={handleClose}>
+          <ActionButton
+            disabled={loading || fetchingProduct}
+            variant="flyoutSecondary"
+            onClick={handleClose}
+          >
             Cancel
           </ActionButton>
           <ActionButton
             className={loading ? "bg-purple-200 cursor-not-allowed" : ""}
             disabled={loading || fetchingProduct}
-            variant="flyoutSecondary"
+            variant="flyoutPrimary"
             onClick={handleSave}
           >
             {loading || fetchingProduct ? <Spinner /> : null} Save

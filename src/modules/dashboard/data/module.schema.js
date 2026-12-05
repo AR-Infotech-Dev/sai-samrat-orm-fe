@@ -1,11 +1,11 @@
 export const emptyDashboardData = {
-    role: "user",
-    scope: "user",
-    summary: [],
-    charts: {
-        ticketStatus: [],
-        ticketTrend: [],
-        workload: [],
-    },
-    recentActivity: [],
+  role: "user",
+  scope: "user",
+  summary: [],
+  charts: {
+    ticketStatus: [],
+    ticketTrend: [],
+    workload: [],
+  },
+  recentActivity: [],
 };

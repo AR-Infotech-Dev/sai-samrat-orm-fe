@@ -6,14 +6,19 @@ import {
   buildTableColumnsFromStructure,
   getDefinitions,
 } from "@utils/moduleStructure";
-import { categoryFallbackColumns, categoryModuleSchema } from "../data/module.schema";
+import {
+  categoryFallbackColumns,
+  categoryModuleSchema,
+} from "../data/module.schema";
 
 export const useCategoriesTableConfig = ({ resolvedMenuID, filterState }) => {
   const [fields, setFields] = useState([]);
 
   const sortConfig = {
     key: filterState.order_by || defaultSortConfig.key,
-    direction: String(filterState.order || defaultSortConfig.direction).toLowerCase(),
+    direction: String(
+      filterState.order || defaultSortConfig.direction,
+    ).toLowerCase(),
   };
 
   const columnOptions = {
@@ -23,13 +28,18 @@ export const useCategoriesTableConfig = ({ resolvedMenuID, filterState }) => {
   };
 
   const resolvedColumns = useMemo(
-    () => buildTableColumnsFromStructure(fields, categoryFallbackColumns, columnOptions),
-    [fields]
+    () =>
+      buildTableColumnsFromStructure(
+        fields,
+        categoryFallbackColumns,
+        columnOptions,
+      ),
+    [fields],
   );
 
   const defaultVisibleColumnKeys = useMemo(
     () => categoryFallbackColumns.map((column) => column.key),
-    []
+    [],
   );
 
   const resolvedFilterFields = useMemo(
@@ -37,13 +47,15 @@ export const useCategoriesTableConfig = ({ resolvedMenuID, filterState }) => {
       buildFilterFieldsFromStructure(
         fields,
         categoryModuleSchema.defaultColumns.map((key) => ({
-          label: categoryFallbackColumns.find((column) => column.key === key)?.label || key,
+          label:
+            categoryFallbackColumns.find((column) => column.key === key)
+              ?.label || key,
           value: key,
           type: "text",
         })),
-        columnOptions
+        columnOptions,
       ),
-    [fields]
+    [fields],
   );
 
   const getColumnList = async () => {

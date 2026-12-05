@@ -18,7 +18,11 @@ const Clock = () => {
       </div>
 
       <div className="text-xs w-full text-gray-500">
-        {time.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", })}
+        {time.toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })}
       </div>
     </div>
   );

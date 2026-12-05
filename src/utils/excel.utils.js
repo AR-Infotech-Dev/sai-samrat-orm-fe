@@ -8,11 +8,19 @@ export const escapeHtml = (value = "") =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 
-export const formatExcelLabel = (key = "") => String(key).replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+export const formatExcelLabel = (key = "") =>
+  String(key)
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
 
-export const buildBlankCells = (count = 0, className = "sheet-empty") => Array.from({ length: Math.max(Number(count) || 0, 0) }, () => `<td class="${className}">&nbsp;</td>`).join("");
+export const buildBlankCells = (count = 0, className = "sheet-empty") =>
+  Array.from(
+    { length: Math.max(Number(count) || 0, 0) },
+    () => `<td class="${className}">&nbsp;</td>`,
+  ).join("");
 
-export const buildSheetSpacerRow = (height = 20, spreadsheetColumnCount = 1) => `<tr style="height:${height}px;">${buildBlankCells(spreadsheetColumnCount)}</tr>`;
+export const buildSheetSpacerRow = (height = 20, spreadsheetColumnCount = 1) =>
+  `<tr style="height:${height}px;">${buildBlankCells(spreadsheetColumnCount)}</tr>`;
 
 export function buildSideBySideRows({
   leftTitle = "Left",
@@ -91,13 +99,17 @@ export function buildExcelSummaryRows({
     `;
   }
 
-  return entries.map(([key, value], index) => `
+  return entries
+    .map(
+      ([key, value], index) => `
     <tr>
       <td class="summary-label-cell" colspan="${labelColspan}">${escapeHtml(labels[key] || formatExcelLabel(key))}</td>
       <td class="summary-value-cell tone-${tones[index % tones.length]}-cell" colspan="${valueColspan}">${escapeHtml(value)}</td>
       ${buildBlankCells(spreadsheetColumnCount - labelColspan - valueColspan)}
     </tr>
-  `).join("");
+  `,
+    )
+    .join("");
 }
 export const excelFormat = (html) => {
   return `
@@ -169,16 +181,18 @@ export const excelFormat = (html) => {
                 </table>
             </body>
         </html>
-    `
-}
+    `;
+};
 export const stripHtml = (value = "") => {
-  return String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-}
+  return String(value || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+};
 
 export const toDateInputValue = (value) => {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
   return date.toISOString().split("T")[0];
-}
-
+};

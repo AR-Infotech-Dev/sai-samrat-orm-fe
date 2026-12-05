@@ -12,7 +12,7 @@ document.documentElement.style.colorScheme = "light";
 document.body.style.colorScheme = "light";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-    <App />
+  <App />,
   // <React.StrictMode>
   // </React.StrictMode>
 );

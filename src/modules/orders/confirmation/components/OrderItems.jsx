@@ -18,9 +18,11 @@ const createBlankRow = () => ({
   pendingStock: 0,
 });
 
-const normalizeRows = (rows = []) => (Array.isArray(rows) && rows.length ? rows : [createBlankRow()]);
+const normalizeRows = (rows = []) =>
+  Array.isArray(rows) && rows.length ? rows : [createBlankRow()];
 
-const rowGridClass = "grid grid-cols-[28px_minmax(160px,1.8fr)_minmax(96px,1fr)_58px_64px_82px_58px_96px_34px]";
+const rowGridClass =
+  "grid grid-cols-[28px_minmax(160px,1.8fr)_minmax(96px,1fr)_58px_64px_82px_58px_96px_34px]";
 
 const OrderItems = ({ currency = "INR", defaultItems = [], onItemsChange }) => {
   const [items, setItems] = useState(() => normalizeRows());
@@ -37,9 +39,16 @@ const OrderItems = ({ currency = "INR", defaultItems = [], onItemsChange }) => {
     updateItems(
       items.map((item) =>
         item.id === rowId
-          ? { ...item, [field]: numericFields.includes(field) ? (value === "" ? "" : Number(value)) : value }
-          : item
-      )
+          ? {
+              ...item,
+              [field]: numericFields.includes(field)
+                ? value === ""
+                  ? ""
+                  : Number(value)
+                : value,
+            }
+          : item,
+      ),
     );
   };
 
@@ -48,19 +57,19 @@ const OrderItems = ({ currency = "INR", defaultItems = [], onItemsChange }) => {
       items.map((item) =>
         item.id === rowId
           ? {
-            ...item,
-            product_id: product.product_id,
-            product: product.product,
-            productCode: product.productCode,
-            model: product.model,
-            weight: product.weight,
-            unitRate: product.unitRate,
-            gst: product.gst,
-            readyStock: product.readyStock,
-            pendingStock: product.pendingStock,
-          }
-          : item
-      )
+              ...item,
+              product_id: product.product_id,
+              product: product.product,
+              productCode: product.productCode,
+              model: product.model,
+              weight: product.weight,
+              unitRate: product.unitRate,
+              gst: product.gst,
+              readyStock: product.readyStock,
+              pendingStock: product.pendingStock,
+            }
+          : item,
+      ),
     );
   };
 
@@ -110,7 +119,10 @@ const OrderItems = ({ currency = "INR", defaultItems = [], onItemsChange }) => {
 
       <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden [scrollbar-width:thin]">
         <div className="min-w-0">
-          <OrderItemsHeader className={rowGridClass} currencySymbol={currencySymbol} />
+          <OrderItemsHeader
+            className={rowGridClass}
+            currencySymbol={currencySymbol}
+          />
 
           <div className="divide-y divide-slate-100">
             {items.map((item, index) => (

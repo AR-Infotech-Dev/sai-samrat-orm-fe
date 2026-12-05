@@ -1,6 +1,11 @@
 import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import store from "./index";
-import { clearModuleFilters, selectModuleFilterState, setModuleFilters, setModuleSort, setModuleSearchText,
+import {
+  clearModuleFilters,
+  selectModuleFilterState,
+  setModuleFilters,
+  setModuleSort,
+  setModuleSearchText,
 } from "./moduleFiltersSlice";
 import { applyModuleFilters } from "../utils/filtering";
 
@@ -12,7 +17,7 @@ export function useAppSelector(selector) {
   return useSyncExternalStore(
     store.subscribe,
     () => selector(store.getState()),
-    () => selector(store.getState())
+    () => selector(store.getState()),
   );
 }
 
@@ -48,11 +53,13 @@ function normalizeInitialFilters(defaultFilters = []) {
 
 export function useModuleFilters(moduleKey, rows = [], defaultFilters = []) {
   const dispatch = useAppDispatch();
-  const filterState = useAppSelector((state) => selectModuleFilterState(state, moduleKey));
+  const filterState = useAppSelector((state) =>
+    selectModuleFilterState(state, moduleKey),
+  );
   const initializedDefaultFiltersRef = useRef(false);
   const initialFilters = useMemo(
     () => normalizeInitialFilters(defaultFilters),
-    [defaultFilters]
+    [defaultFilters],
   );
 
   useLayoutEffect(() => {
@@ -63,25 +70,33 @@ export function useModuleFilters(moduleKey, rows = [], defaultFilters = []) {
     }
 
     initializedDefaultFiltersRef.current = true;
-    dispatch(setModuleFilters({
-      moduleKey,
-      filters: initialFilters,
-      selectedFilterId: "",
-    }));
+    dispatch(
+      setModuleFilters({
+        moduleKey,
+        filters: initialFilters,
+        selectedFilterId: "",
+      }),
+    );
   }, [dispatch, filterState.filters, initialFilters, moduleKey]);
 
   const filteredRows = useMemo(
     () => applyModuleFilters(rows, filterState),
-    [rows, filterState]
+    [rows, filterState],
   );
 
   return {
     filterState,
     filteredRows,
-    setSearchText: (searchText) => dispatch(setModuleSearchText({ moduleKey, searchText })),
-    setFilters: ({ filters = [], selectedFilterId = "" }) => dispatch(setModuleFilters({ moduleKey, filters, selectedFilterId })),
-    applyFilterPayload: ({ filters = [], selectedFilterId = "", searchText }) => dispatch(setModuleFilters({ moduleKey, filters, selectedFilterId, searchText })),
-    setSort: ({ order_by, order }) => dispatch(setModuleSort({ moduleKey, order_by, order })),
+    setSearchText: (searchText) =>
+      dispatch(setModuleSearchText({ moduleKey, searchText })),
+    setFilters: ({ filters = [], selectedFilterId = "" }) =>
+      dispatch(setModuleFilters({ moduleKey, filters, selectedFilterId })),
+    applyFilterPayload: ({ filters = [], selectedFilterId = "", searchText }) =>
+      dispatch(
+        setModuleFilters({ moduleKey, filters, selectedFilterId, searchText }),
+      ),
+    setSort: ({ order_by, order }) =>
+      dispatch(setModuleSort({ moduleKey, order_by, order })),
     clearFilters: () => dispatch(clearModuleFilters(moduleKey)),
   };
 }

@@ -2,20 +2,31 @@ function KanbanSkeleton({ columns = [] }) {
   const skeletonColumns = columns.length
     ? columns
     : Array.from({ length: 4 }).map((_, index) => ({
-      id: `skeleton-${index}`,
-      title: "",
-      color: "var(--primary-100)",
-    }));
+        id: `skeleton-${index}`,
+        title: "",
+        color: "var(--primary-100)",
+      }));
 
   return (
     <div className="kanban-shell">
       <div className="kanban-board">
         {skeletonColumns.map((column, columnIndex) => (
-          <section className="kanban-column kanban-column-skeleton" key={column.id || columnIndex}>
-            <div className="kanban-column-top" style={{ backgroundColor: column.color || "var(--primary-100)" }}>&nbsp;</div>
+          <section
+            className="kanban-column kanban-column-skeleton"
+            key={column.id || columnIndex}
+          >
+            <div
+              className="kanban-column-top"
+              style={{ backgroundColor: column.color || "var(--primary-100)" }}
+            >
+              &nbsp;
+            </div>
             <div className="kanban-column-head">
               <div className="kanban-column-title-wrap">
-                <span className="kanban-column-grip kanban-skeleton-grip" aria-hidden="true" />
+                <span
+                  className="kanban-column-grip kanban-skeleton-grip"
+                  aria-hidden="true"
+                />
                 <div className="kanban-column-copy">
                   {column.title ? (
                     <h3 className="kanban-column-title">{column.title}</h3>
@@ -29,7 +40,10 @@ function KanbanSkeleton({ columns = [] }) {
             </div>
             <div className="kanban-column-body">
               {Array.from({ length: 4 }).map((_, cardIndex) => (
-                <div className="kanban-card kanban-card-skeleton" key={cardIndex}>
+                <div
+                  className="kanban-card kanban-card-skeleton"
+                  key={cardIndex}
+                >
                   <div className="kanban-card-head">
                     <span className="kanban-skeleton-grip" />
                     <div className="kanban-card-title-wrap">

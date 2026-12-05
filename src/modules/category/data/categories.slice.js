@@ -24,7 +24,7 @@ export const fetchCategories = createAsyncThunk(
       rows: res.data || [],
       pagination: res.pagination || {},
     };
-  }
+  },
 );
 
 export const deleteCategoryItems = createAsyncThunk(
@@ -40,7 +40,7 @@ export const deleteCategoryItems = createAsyncThunk(
       message: res?.message || "Categories deleted successfully",
       deletedIds: selectedRowIds,
     };
-  }
+  },
 );
 
 const categoriesSlice = createSlice({
@@ -51,7 +51,9 @@ const categoriesSlice = createSlice({
       state.page = action.payload || 1;
     },
     setCategoriesSelection(state, action) {
-      state.selectedRowIds = Array.isArray(action.payload) ? action.payload : [];
+      state.selectedRowIds = Array.isArray(action.payload)
+        ? action.payload
+        : [];
     },
     clearCategoriesSelection(state) {
       state.selectedRowIds = [];
@@ -95,11 +97,13 @@ export const {
 } = categoriesSlice.actions;
 
 export const selectCategoriesRows = (state) => state.categories.rows;
-export const selectCategoriesPagination = (state) => state.categories.pagination;
+export const selectCategoriesPagination = (state) =>
+  state.categories.pagination;
 export const selectCategoriesPage = (state) => state.categories.page;
 export const selectCategoriesLoading = (state) => state.categories.loading;
 export const selectCategoriesDeleting = (state) => state.categories.deleting;
-export const selectCategoriesSelectedRowIds = (state) => state.categories.selectedRowIds;
+export const selectCategoriesSelectedRowIds = (state) =>
+  state.categories.selectedRowIds;
 export const selectCategoriesError = (state) => state.categories.error;
 
 export default categoriesSlice.reducer;

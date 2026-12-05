@@ -18,13 +18,15 @@
           <div className="relative z-10 flex min-h-screen flex-col justify-center px-6 py-6 xl:px-16">
             <div className="max-w-md ">
               <h1 className="auth-visual-title font-manrope text-[32px] font-bold leading-[40px] tracking-[-0.64px]">
-                Plan smarter. <br/>
-                Produce faster.<br/>
+                Plan smarter. <br />
+                Produce faster.
+                <br />
                 Dispatch accurately.
               </h1>
               <p className="auth-visual-copy mt-2 max-w-sm text-[11px] leading-4 text-orange-100/80">
                 {/* Track customer requests, schedule visits, manage AMC follow-ups, and keep every support activity organized. */}
-                Track product-wise quantities, planning, production, ready stock, and dispatch flow in real time.
+                Track product-wise quantities, planning, production, ready
+                stock, and dispatch flow in real time.
               </p>
             </div>
           </div>
@@ -42,8 +44,12 @@
             </div>
 
             <div className="mb-4">
-              <h2 className="auth-login-title text-xl font-bold text-slate-950">{title}</h2>
-              <p className="auth-login-subtitle mt-1 text-[11px] text-slate-500">{subtitle}</p>
+              <h2 className="auth-login-title text-xl font-bold text-slate-950">
+                {title}
+              </h2>
+              <p className="auth-login-subtitle mt-1 text-[11px] text-slate-500">
+                {subtitle}
+              </p>
             </div>
 
             {children}

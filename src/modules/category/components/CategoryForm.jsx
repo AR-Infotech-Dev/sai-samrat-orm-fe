@@ -6,7 +6,15 @@ import DynamicModuleForm from "@components/ui/DynamicModuleForm";
 import { categoryModuleSchema } from "../data/module.schema";
 import { useCategoryForm } from "../hooks/useCategoryForm";
 
-function CategoryForm({ isOpen, onClose, selectedCategory, onAfterSave, menu_id, parentSlug = "", initialName = "" }) {
+function CategoryForm({
+  isOpen,
+  onClose,
+  selectedCategory,
+  onAfterSave,
+  menu_id,
+  parentSlug = "",
+  initialName = "",
+}) {
   const {
     loading,
     fetchingCategory,
@@ -15,7 +23,14 @@ function CategoryForm({ isOpen, onClose, selectedCategory, onAfterSave, menu_id,
     handleClose,
     handleChange,
     handleSave,
-  } = useCategoryForm({ isOpen, onClose, selectedCategory, onAfterSave, parentSlug, initialName });
+  } = useCategoryForm({
+    isOpen,
+    onClose,
+    selectedCategory,
+    onAfterSave,
+    parentSlug,
+    initialName,
+  });
 
   if (!isOpen) {
     return null;
@@ -27,19 +42,27 @@ function CategoryForm({ isOpen, onClose, selectedCategory, onAfterSave, menu_id,
       onClose={handleClose}
       title={selectedCategory ? "Edit Category" : "Create Category"}
       closeButton={
-        <button className="flyout-close" onClick={handleClose} aria-label="Close panel">
+        <button
+          className="flyout-close"
+          onClick={handleClose}
+          aria-label="Close panel"
+        >
           <X size={18} />
         </button>
       }
       footer={
         <div className="flex w-full items-center justify-end gap-3">
-          <ActionButton disabled={loading || fetchingCategory} variant="flyoutSecondary" onClick={handleClose}>
+          <ActionButton
+            disabled={loading || fetchingCategory}
+            variant="flyoutSecondary"
+            onClick={handleClose}
+          >
             Cancel
           </ActionButton>
           <ActionButton
             className={loading ? "bg-purple-200 cursor-not-allowed" : ""}
             disabled={loading || fetchingCategory}
-            variant="flyoutSecondary"
+            variant="flyoutPrimary"
             onClick={handleSave}
           >
             {loading || fetchingCategory ? <Spinner /> : null} Save

@@ -13,8 +13,11 @@ import { categoryModuleSchema } from "./data/module.schema";
 import { selectCategoriesRows } from "./data/categories.slice";
 import { useCategoriesModule } from "./hooks/useCategoriesModule";
 import { useCategoriesTableConfig } from "./hooks/useCategoriesTableConfig";
+import { useLocation } from "react-router-dom";
+import BreadCrumb from "@/components/ui/BreadCrumb";
 
 function CategoryModulePage({ menu_id }) {
+  const menuName = useLocation().pathname;
   const resolvedMenuID = menu_id || categoryModuleSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -63,18 +66,30 @@ function CategoryModulePage({ menu_id }) {
 
   useEffect(() => {
     getCategoryList();
-  }, [page, filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    page,
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   useEffect(() => {
     if (page !== 1) {
       handlePageChange(1);
     }
-  }, [filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   return (
     <>
       <ModulePageLayout
         title={categoryModuleSchema.title}
+        breadCrumb={<BreadCrumb menuName={menuName} />}
         description={categoryModuleSchema.description}
         controls={
           <ModuleControls
@@ -98,9 +113,9 @@ function CategoryModulePage({ menu_id }) {
                 savedFilters={categoryModuleSchema.savedFilters}
                 onSearch={setSearchText}
                 onApplyFilters={applyFilterPayload}
-                onSaveFilter={() => { }}
-                onDeleteFilter={() => { }}
-                onSelectSavedFilter={() => { }}
+                onSaveFilter={() => {}}
+                onDeleteFilter={() => {}}
+                onSelectSavedFilter={() => {}}
                 onClearFilters={clearFilters}
               />
             }
@@ -116,10 +131,14 @@ function CategoryModulePage({ menu_id }) {
             defaultVisibleColumnKeys={defaultVisibleColumnKeys}
             sortConfig={sortConfig}
             onSortChange={handleSortChange}
-            editRow={permissions.canEdit ? (category) => {
-              setSelectedCategory(category);
-              setIsFlyoutOpen(true);
-            } : undefined}
+            editRow={
+              permissions.canEdit
+                ? (category) => {
+                    setSelectedCategory(category);
+                    setIsFlyoutOpen(true);
+                  }
+                : undefined
+            }
             onDeleteRow={permissions.canDelete ? handleDeleteRow : undefined}
             allowSelection={permissions.canDelete}
             selectedRowIds={selectedRowIds}
@@ -135,7 +154,12 @@ function CategoryModulePage({ menu_id }) {
             )}
           />
         }
-        footer={<ModulePagination pagination={pagination} onPageChange={handlePageChange} />}
+        footer={
+          <ModulePagination
+            pagination={pagination}
+            onPageChange={handlePageChange}
+          />
+        }
       />
 
       <CategoryForm

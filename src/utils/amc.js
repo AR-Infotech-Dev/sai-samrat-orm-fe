@@ -13,10 +13,14 @@ export function isAmcActive(record = {}) {
     return String(record?.active_amc || "").toLowerCase() === "y";
   }
 
-  const isAmc = String(record?.client_is_amc ?? record?.is_amc ?? "").toLowerCase() === "yes";
+  const isAmc =
+    String(record?.client_is_amc ?? record?.is_amc ?? "").toLowerCase() ===
+    "yes";
   if (!isAmc) return false;
 
-  const endDate = parseDateOnly(record?.client_amc_end_date ?? record?.amc_end_date);
+  const endDate = parseDateOnly(
+    record?.client_amc_end_date ?? record?.amc_end_date,
+  );
   if (!endDate) return false;
 
   const today = new Date();

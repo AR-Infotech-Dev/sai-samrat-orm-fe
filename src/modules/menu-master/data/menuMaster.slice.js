@@ -1,14 +1,34 @@
+import { menuPositions } from "../../../utils/menuTree";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { deleteMenus, getMenuList, updateMenuPositions } from "./menuMaster.service";
+import {
+  deleteMenus,
+  getMenuList,
+  getMenuDetails,
+  updateMenuPositions,
+} from "./menuMaster.service";
 
 const initialState = {
   rows: [],
+  detailsById: {},
+  detailsLoadingById: {},
+  detailsErrorById: {},
   loading: false,
   deleting: false,
   savingSequence: false,
   sequenceDirty: false,
   error: "",
 };
+
+export const fetchMenuDetails = createAsyncThunk(
+  "menuMaster/fetchMenuDetails",
+  async (menuId, { rejectWithValue }) => {
+    const res = await getMenuDetails(menuId);
+    if (!res?.success || !res.data) {
+      return rejectWithValue(res?.message || "Unable to fetch menu details");
+    }
+    return res.data;
+  },
+);
 
 export const fetchMenus = createAsyncThunk(
   "menuMaster/fetchMenus",
@@ -20,7 +40,7 @@ export const fetchMenus = createAsyncThunk(
     }
 
     return res.data || [];
-  }
+  },
 );
 
 export const deleteMenuItems = createAsyncThunk(
@@ -36,18 +56,13 @@ export const deleteMenuItems = createAsyncThunk(
       message: res?.message || "Menus deleted successfully.",
       deletedIds: selectedRowIds,
     };
-  }
+  },
 );
 
 export const saveMenuSequence = createAsyncThunk(
   "menuMaster/saveMenuSequence",
   async (rows, { rejectWithValue }) => {
-    const positions = rows
-      .map((menu, index) => ({
-        menu_id: menu?.menu_id,
-        menu_index: index + 1,
-      }))
-      .filter((item) => item.menu_id);
+    const positions = menuPositions(rows);
 
     if (!positions.length) {
       return rejectWithValue("No menu sequence found to save.");
@@ -60,7 +75,7 @@ export const saveMenuSequence = createAsyncThunk(
     }
 
     return res?.message || "Menu sequence saved.";
-  }
+  },
 );
 
 const menuMasterSlice = createSlice({
@@ -77,6 +92,21 @@ const menuMasterSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      .addCase(fetchMenuDetails.pending, (state, action) => {
+        const id = action.meta.arg;
+        state.detailsLoadingById[id] = true;
+        state.detailsErrorById[id] = "";
+      })
+      .addCase(fetchMenuDetails.fulfilled, (state, action) => {
+        const id = action.meta.arg;
+        state.detailsLoadingById[id] = false;
+        state.detailsById[id] = action.payload;
+      })
+      .addCase(fetchMenuDetails.rejected, (state, action) => {
+        const id = action.meta.arg;
+        state.detailsLoadingById[id] = false;
+        state.detailsErrorById[id] = action.payload || action.error.message;
+      })
       .addCase(fetchMenus.pending, (state) => {
         state.loading = true;
         state.error = "";
@@ -116,13 +146,16 @@ const menuMasterSlice = createSlice({
   },
 });
 
-export const { clearMenuSequenceDirty, setMenuMasterRows } = menuMasterSlice.actions;
+export const { clearMenuSequenceDirty, setMenuMasterRows } =
+  menuMasterSlice.actions;
 
 export const selectMenuMasterRows = (state) => state.menuMaster.rows;
 export const selectMenuMasterLoading = (state) => state.menuMaster.loading;
 export const selectMenuMasterDeleting = (state) => state.menuMaster.deleting;
-export const selectMenuMasterSavingSequence = (state) => state.menuMaster.savingSequence;
-export const selectMenuMasterSequenceDirty = (state) => state.menuMaster.sequenceDirty;
+export const selectMenuMasterSavingSequence = (state) =>
+  state.menuMaster.savingSequence;
+export const selectMenuMasterSequenceDirty = (state) =>
+  state.menuMaster.sequenceDirty;
 export const selectMenuMasterError = (state) => state.menuMaster.error;
 
 export default menuMasterSlice.reducer;

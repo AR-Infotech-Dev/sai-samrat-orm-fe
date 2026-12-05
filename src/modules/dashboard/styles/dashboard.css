@@ -31,7 +31,14 @@
   padding: 10px;
   overflow: hidden;
   background: #f8fafc;
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    "Inter",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
@@ -40,7 +47,14 @@
 .dashboard-kpi-card,
 .lifecycle-table,
 .dashboard-column-trigger {
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    "Inter",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 }
 
 .dashboard-header,
@@ -97,7 +111,9 @@
 .dashboard-filters {
   display: grid;
   grid-template-columns:
-    minmax(155px, 1.05fr) minmax(155px, 1.05fr) minmax(155px, 1.05fr) minmax(126px, 0.7fr) minmax(126px, 0.7fr) minmax(132px, 0.74fr) max-content;
+    minmax(155px, 1.05fr) minmax(155px, 1.05fr) minmax(155px, 1.05fr)
+    minmax(126px, 0.7fr) minmax(126px, 0.7fr) minmax(132px, 0.74fr)
+    max-content;
   gap: 8px;
   align-items: end;
   padding: 8px 10px;
@@ -115,9 +131,9 @@
   gap: 2px;
 }
 
-.dashboard-filters label>span,
-.dashboard-filters :where(label, .form-group, .input-group)>span,
-.dashboard-filters :where(label, .form-group, .input-group)>label {
+.dashboard-filters label > span,
+.dashboard-filters :where(label, .form-group, .input-group) > span,
+.dashboard-filters :where(label, .form-group, .input-group) > label {
   color: #64748b;
   font-size: 9.5px;
   font-weight: 600;
@@ -128,7 +144,14 @@
 
 .dashboard-filters input,
 .dashboard-filters select,
-.dashboard-filters :where(.smart-select-input, .smart-select-control, .select-control, .form-control, .input-box) {
+.dashboard-filters
+  :where(
+    .smart-select-input,
+    .smart-select-control,
+    .select-control,
+    .form-control,
+    .input-box
+  ) {
   width: 100%;
   height: 32px !important;
   min-height: 32px !important;
@@ -148,7 +171,14 @@
 }
 
 .dashboard-filters :where(input, select, button):focus,
-.dashboard-filters :where(.smart-select-input, .smart-select-control, .select-control, .form-control, .input-box):focus-within {
+.dashboard-filters
+  :where(
+    .smart-select-input,
+    .smart-select-control,
+    .select-control,
+    .form-control,
+    .input-box
+  ):focus-within {
   border-color: var(--primary) !important;
   box-shadow: 0 0 0 2px rgba(255, 141, 75, 0.14) !important;
 }
@@ -222,7 +252,7 @@
   background: #ffffff;
 }
 
-.company-ticket-summary-card>span {
+.company-ticket-summary-card > span {
   display: inline-flex;
   width: 28px;
   height: 28px;
@@ -379,7 +409,7 @@
   text-align: center !important;
 }
 
-.dashboard-panel>.module-pagination {
+.dashboard-panel > .module-pagination {
   padding: 7px 10px;
   border-top: 1px solid var(--border-soft);
 }
@@ -482,7 +512,10 @@
   background: #ffffff;
   padding: 8px;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.035);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
 }
 
 .dashboard-kpi-card:hover {
@@ -714,14 +747,38 @@
   --row-accent: #94a3b8;
 }
 
-.lifecycle-table-row.lifecycle-tone-confirmation { --row-tint: #fff9e8; --row-accent: #d97706; }
-.lifecycle-table-row.lifecycle-tone-planning { --row-tint: #f5f2ff; --row-accent: #8b5cf6; }
-.lifecycle-table-row.lifecycle-tone-production { --row-tint: #edf5ff; --row-accent: #3b82f6; }
-.lifecycle-table-row.lifecycle-tone-ready { --row-tint: #eafbf2; --row-accent: #10b981; }
-.lifecycle-table-row.lifecycle-tone-partial-dispatch { --row-tint: #fff5e9; --row-accent: #f97316; }
-.lifecycle-table-row.lifecycle-tone-completed { --row-tint: #f1f4f8; --row-accent: #64748b; }
-.lifecycle-table-row.lifecycle-tone-hold { --row-tint: #fff0f0; --row-accent: #ef4444; }
-.lifecycle-table-row.lifecycle-tone-neutral { --row-tint: #f8fafc; --row-accent: #94a3b8; }
+.lifecycle-table-row.lifecycle-tone-confirmation {
+  --row-tint: #fff9e8;
+  --row-accent: #d97706;
+}
+.lifecycle-table-row.lifecycle-tone-planning {
+  --row-tint: #f5f2ff;
+  --row-accent: #8b5cf6;
+}
+.lifecycle-table-row.lifecycle-tone-production {
+  --row-tint: #edf5ff;
+  --row-accent: #3b82f6;
+}
+.lifecycle-table-row.lifecycle-tone-ready {
+  --row-tint: #eafbf2;
+  --row-accent: #10b981;
+}
+.lifecycle-table-row.lifecycle-tone-partial-dispatch {
+  --row-tint: #fff5e9;
+  --row-accent: #f97316;
+}
+.lifecycle-table-row.lifecycle-tone-completed {
+  --row-tint: #f1f4f8;
+  --row-accent: #64748b;
+}
+.lifecycle-table-row.lifecycle-tone-hold {
+  --row-tint: #fff0f0;
+  --row-accent: #ef4444;
+}
+.lifecycle-table-row.lifecycle-tone-neutral {
+  --row-tint: #f8fafc;
+  --row-accent: #94a3b8;
+}
 
 .lifecycle-parent-row td {
   background: var(--row-tint);
@@ -746,7 +803,11 @@
 }
 
 .lifecycle-child-row:hover td {
-  background: color-mix(in srgb, var(--row-tint, #f8fafc), var(--row-accent, #94a3b8) 5%);
+  background: color-mix(
+    in srgb,
+    var(--row-tint, #f8fafc),
+    var(--row-accent, #94a3b8) 5%
+  );
 }
 
 .lifecycle-qty {
@@ -797,7 +858,10 @@
   font-weight: 400;
 }
 
-.dashboard-lifecycle-table .lifecycle-child-row td .lifecycle-qty:not(.is-zero) {
+.dashboard-lifecycle-table
+  .lifecycle-child-row
+  td
+  .lifecycle-qty:not(.is-zero) {
   font-weight: 600;
 }
 

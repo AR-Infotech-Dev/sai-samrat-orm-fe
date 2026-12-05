@@ -5,7 +5,10 @@ import ActionButton from "../../../components/ui/ActionButton";
 import FlyoutPanel from "../../../components/ui/FlyoutPanel";
 import Spinner from "../../../components/ui/Spinner";
 import { downloadBlobResponse } from "../../../utils/download.utils";
-import { downloadProductImportTemplate, importProductWorkbook } from "../data/products.service";
+import {
+  downloadProductImportTemplate,
+  importProductWorkbook,
+} from "../data/products.service";
 
 const workbookSheets = ["Products"];
 
@@ -39,8 +42,13 @@ function ProductImportFlyout({ isOpen, onClose, onImported }) {
     setTemplateDownloading(true);
     const response = await downloadProductImportTemplate();
     setTemplateDownloading(false);
-    if (!response?.success || !downloadBlobResponse(response, "product-import-template.xlsx")) {
-      toast.error(response?.message || "Unable to download product import template.");
+    if (
+      !response?.success ||
+      !downloadBlobResponse(response, "product-import-template.xlsx")
+    ) {
+      toast.error(
+        response?.message || "Unable to download product import template.",
+      );
     }
   };
 
@@ -58,7 +66,9 @@ function ProductImportFlyout({ isOpen, onClose, onImported }) {
       mode,
       onUploadProgress: (progressEvent) => {
         if (!progressEvent.total) return;
-        const nextProgress = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+        const nextProgress = Math.round(
+          (progressEvent.loaded * 100) / progressEvent.total,
+        );
         setUploadProgress(Math.min(nextProgress, 100));
         if (nextProgress >= 100) setImportStage("Processing file...");
       },
@@ -76,7 +86,12 @@ function ProductImportFlyout({ isOpen, onClose, onImported }) {
     setImportStage(isPreview ? "Preview ready" : "Import complete");
     setResult(res);
     setPreviewReady(isPreview);
-    toast.success(res.message || (isPreview ? "Product import preview generated." : "Products imported successfully."));
+    toast.success(
+      res.message ||
+        (isPreview
+          ? "Product import preview generated."
+          : "Products imported successfully."),
+    );
     if (!isPreview) onImported?.();
   };
 
@@ -87,16 +102,28 @@ function ProductImportFlyout({ isOpen, onClose, onImported }) {
       title="Import Product Data"
       subtitle="Download the Excel template, fill product data, then upload it here."
       closeButton={
-        <button className="flyout-close" onClick={handleClose} aria-label="Close import panel">
+        <button
+          className="flyout-close"
+          onClick={handleClose}
+          aria-label="Close import panel"
+        >
           <X size={18} />
         </button>
       }
       footer={
         <>
-          <ActionButton disabled={importing} variant="flyoutSecondary" onClick={handleClose}>
+          <ActionButton
+            disabled={importing}
+            variant="flyoutSecondary"
+            onClick={handleClose}
+          >
             Cancel
           </ActionButton>
-          <ActionButton disabled={importing || !file} variant="flyoutPrimary" onClick={() => handleImport(previewReady ? "commit" : "preview")}>
+          <ActionButton
+            disabled={importing || !file}
+            variant="flyoutPrimary"
+            onClick={() => handleImport(previewReady ? "commit" : "preview")}
+          >
             {importing ? <Spinner /> : <Upload size={16} />}
             {previewReady ? "Apply Changes" : "Preview Import"}
           </ActionButton>
@@ -112,7 +139,11 @@ function ProductImportFlyout({ isOpen, onClose, onImported }) {
             <h3>Product Excel Template</h3>
             <p>Use this exact format for importing products into database.</p>
           </div>
-          <ActionButton disabled={templateDownloading} variant="ghostPrimary" onClick={handleTemplateDownload}>
+          <ActionButton
+            disabled={templateDownloading}
+            variant="ghostPrimary"
+            onClick={handleTemplateDownload}
+          >
             {templateDownloading ? <Spinner /> : <Download size={15} />}
             {templateDownloading ? "Downloading..." : "Download"}
           </ActionButton>
@@ -126,7 +157,11 @@ function ProductImportFlyout({ isOpen, onClose, onImported }) {
             </div>
           </div>
 
-          <button type="button" className="customer-import-dropzone" onClick={() => fileInputRef.current?.click()}>
+          <button
+            type="button"
+            className="customer-import-dropzone"
+            onClick={() => fileInputRef.current?.click()}
+          >
             <Upload size={22} />
             <strong>{fileName}</strong>
             <span>Click to choose the product import file</span>
@@ -191,8 +226,11 @@ function ProductImportFlyout({ isOpen, onClose, onImported }) {
             {!!result.errors?.length && (
               <ul>
                 {result.errors.slice(0, 5).map((error, index) => (
-                  <li key={`${error.sheet || "sheet"}-${error.row || index}-${error.message}`}>
-                    {error.sheet ? `${error.sheet} - ` : ""}Row {error.row}: {error.message}
+                  <li
+                    key={`${error.sheet || "sheet"}-${error.row || index}-${error.message}`}
+                  >
+                    {error.sheet ? `${error.sheet} - ` : ""}Row {error.row}:{" "}
+                    {error.message}
                   </li>
                 ))}
               </ul>

@@ -22,20 +22,44 @@ export const useReadyStockModule = ({ filterState }) => {
 
   const getOrderList = async () => {
     const action = await dispatch(fetchReadyStockOrders({ filterState, page }));
-    if (fetchReadyStockOrders.rejected.match(action)) toast.error(action.payload || "Error while fetching ready stock orders");
+    if (fetchReadyStockOrders.rejected.match(action))
+      toast.error(action.payload || "Error while fetching ready stock orders");
   };
 
-  const handlePageChange = (pageNumber) => dispatch(setReadyStockPage(pageNumber));
+  const handlePageChange = (pageNumber) =>
+    dispatch(setReadyStockPage(pageNumber));
 
   const handleToggleRow = (rowId, checked) => {
     const current = Array.isArray(selectedRowIds) ? selectedRowIds : [];
-    dispatch(setReadyStockSelection(checked ? [...new Set([...current, rowId])] : current.filter((item) => item !== rowId)));
+    dispatch(
+      setReadyStockSelection(
+        checked
+          ? [...new Set([...current, rowId])]
+          : current.filter((item) => item !== rowId),
+      ),
+    );
   };
 
   const handleToggleAllRows = (checked) => {
-    if (!checked) { dispatch(clearReadyStockSelection()); return; }
-    dispatch(setReadyStockSelection(orderList.map((row) => row?.production_note_id).filter(Boolean)));
+    if (!checked) {
+      dispatch(clearReadyStockSelection());
+      return;
+    }
+    dispatch(
+      setReadyStockSelection(
+        orderList.map((row) => row?.production_note_id).filter(Boolean),
+      ),
+    );
   };
 
-  return { pagination, page, loading, selectedRowIds, handlePageChange, getOrderList, handleToggleRow, handleToggleAllRows };
+  return {
+    pagination,
+    page,
+    loading,
+    selectedRowIds,
+    handlePageChange,
+    getOrderList,
+    handleToggleRow,
+    handleToggleAllRows,
+  };
 };

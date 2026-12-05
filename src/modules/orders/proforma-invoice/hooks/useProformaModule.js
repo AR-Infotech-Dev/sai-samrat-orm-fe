@@ -1,5 +1,8 @@
 import { toast } from "react-toastify";
-import { submitProformaInvoice, approveProformaInvoice } from "../data/proforma.service";
+import {
+  submitProformaInvoice,
+  approveProformaInvoice,
+} from "../data/proforma.service";
 import { useAppDispatch, useAppSelector } from "@store/hooks";
 import {
   clearProformaSelection,
@@ -26,45 +29,93 @@ export const useProformaModule = ({ filterState }) => {
 
   const getProformaList = async () => {
     const action = await dispatch(fetchProformaInvoices({ filterState, page }));
-    if (fetchProformaInvoices.rejected.match(action)) toast.error(action.payload || "Error while fetching Proforma Invoices");
+    if (fetchProformaInvoices.rejected.match(action))
+      toast.error(action.payload || "Error while fetching Proforma Invoices");
   };
 
-  const handlePageChange = (pageNumber) => dispatch(setProformaPage(pageNumber));
+  const handlePageChange = (pageNumber) =>
+    dispatch(setProformaPage(pageNumber));
 
   const handleToggleRow = (rowId, checked) => {
     const current = Array.isArray(selectedRowIds) ? selectedRowIds : [];
-    const next = checked ? [...new Set([...current, rowId])] : current.filter((item) => item !== rowId);
+    const next = checked
+      ? [...new Set([...current, rowId])]
+      : current.filter((item) => item !== rowId);
     dispatch(setProformaSelection(next));
   };
 
   const handleToggleAllRows = (checked) => {
-    if (!checked) { dispatch(clearProformaSelection()); return; }
-    dispatch(setProformaSelection(rows.map((row) => row?.pi_id).filter(Boolean)));
+    if (!checked) {
+      dispatch(clearProformaSelection());
+      return;
+    }
+    dispatch(
+      setProformaSelection(rows.map((row) => row?.pi_id).filter(Boolean)),
+    );
   };
 
   const handleDeleteSelected = async () => {
-    if (!selectedRowIds.length) { toast.error("Please select at least one Proforma Invoice."); return; }
+    if (!selectedRowIds.length) {
+      toast.error("Please select at least one Proforma Invoice.");
+      return;
+    }
     const action = await dispatch(deleteProformaInvoiceRows(selectedRowIds));
-    if (deleteProformaInvoiceRows.fulfilled.match(action)) { toast.success(action.payload.message); await getProformaList(); }
-    if (deleteProformaInvoiceRows.rejected.match(action)) toast.error(action.payload);
+    if (deleteProformaInvoiceRows.fulfilled.match(action)) {
+      toast.success(action.payload.message);
+      await getProformaList();
+    }
+    if (deleteProformaInvoiceRows.rejected.match(action))
+      toast.error(action.payload);
   };
 
   const handleDeleteRow = async (row) => {
     const rowId = row.pi_id;
-    if (!rowId) { toast.error("PI id not found."); return; }
-    if (!await confirmAction("Delete this Proforma Invoice?")) return;
+    if (!rowId) {
+      toast.error("PI id not found.");
+      return;
+    }
+    if (!(await confirmAction("Delete this Proforma Invoice?"))) return;
     const action = await dispatch(deleteProformaInvoiceRows([rowId]));
-    if (deleteProformaInvoiceRows.fulfilled.match(action)) { toast.success(action.payload.message); await getProformaList(); }
-    if (deleteProformaInvoiceRows.rejected.match(action)) toast.error(action.payload);
+    if (deleteProformaInvoiceRows.fulfilled.match(action)) {
+      toast.success(action.payload.message);
+      await getProformaList();
+    }
+    if (deleteProformaInvoiceRows.rejected.match(action))
+      toast.error(action.payload);
   };
 
   const handleLifecycle = async (row, action) => {
-    if (!await confirmAction(action === "approve" ? "Approve this PI? It cannot be edited after approval." : "Submit this PI for approval? It cannot be edited after submission.")) return;
-    const res = await (action === "approve" ? approveProformaInvoice(row.pi_id) : submitProformaInvoice(row.pi_id));
-    if (!res.success) { toast.error(res.message || "Unable to update PI status"); return; }
+    if (
+      !(await confirmAction(
+        action === "approve"
+          ? "Approve this PI? It cannot be edited after approval."
+          : "Submit this PI for approval? It cannot be edited after submission.",
+      ))
+    )
+      return;
+    const res = await (action === "approve"
+      ? approveProformaInvoice(row.pi_id)
+      : submitProformaInvoice(row.pi_id));
+    if (!res.success) {
+      toast.error(res.message || "Unable to update PI status");
+      return;
+    }
     toast.success(res.message);
     await getProformaList();
   };
-  return { pagination, page, loading, deleting, selectedRowIds, handlePageChange, getProformaList, handleToggleRow, handleToggleAllRows, handleDeleteSelected, handleDeleteRow, handleLifecycle };
+  return {
+    pagination,
+    page,
+    loading,
+    deleting,
+    selectedRowIds,
+    handlePageChange,
+    getProformaList,
+    handleToggleRow,
+    handleToggleAllRows,
+    handleDeleteSelected,
+    handleDeleteRow,
+    handleLifecycle,
+  };
 };
 import { confirmAction } from "@utils/confirmAction";

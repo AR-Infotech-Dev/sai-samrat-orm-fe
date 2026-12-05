@@ -54,7 +54,11 @@ function matchesDateCondition(rawValue, condition, filterValue) {
   }
 
   const today = new Date();
-  const currentDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const currentDate = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate(),
+  );
 
   if (condition === "today") {
     return isSameDate(rowDate, currentDate);
@@ -139,7 +143,9 @@ function matchesSearch(row, searchText) {
 
   const query = searchText.toLowerCase();
 
-  return Object.values(row || {}).some((value) => toLower(value).includes(query));
+  return Object.values(row || {}).some((value) =>
+    toLower(value).includes(query),
+  );
 }
 
 export function applyModuleFilters(rows = [], filterState = {}) {
@@ -150,6 +156,8 @@ export function applyModuleFilters(rows = [], filterState = {}) {
       return false;
     }
 
-    return filters.every((filter) => matchesCondition(row?.[filter.field], filter));
+    return filters.every((filter) =>
+      matchesCondition(row?.[filter.field], filter),
+    );
   });
 }

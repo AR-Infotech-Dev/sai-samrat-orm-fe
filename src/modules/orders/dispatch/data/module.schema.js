@@ -2,32 +2,83 @@ import { buildFallbackColumnsFromKeys } from "../../../../utils/moduleStructure"
 import { z } from "zod";
 
 const FIXED_TABLE_COLUMNS = [
-  { key: "select", className: "check-col", checkbox: true, width: 42, minWidth: 42, resizable: false },
+  {
+    key: "select",
+    className: "check-col",
+    checkbox: true,
+    width: 42,
+    minWidth: 42,
+    resizable: false,
+  },
   // { key: "favorite", className: "icon-col", width: 42, minWidth: 42, resizable: false },
 ];
 export const dispatchFormSchema = {
-  sections: [{ columns: 2, fields: [
-    { name: "dispatch_no", label: "Dispatch No", readOnly: true, gridSpan: 12 },
-    { name: "production_code", label: "Production Code", readOnly: true, gridSpan: 6 },
-    { name: "pi_number", label: "PI Number", readOnly: true, gridSpan: 6 },
-    { name: "dispatch_date", label: "Dispatch Date", type: "date", gridSpan: 12 },
-    { name: "vehicle_capacity_kg", label: "Vehicle Capacity (kg)", type: "number", min: 0, step: "0.01", gridSpan: 6 },
-    { name: "total_consignment_weight_kg", label: "Consignment Weight (kg)", type: "number", readOnly: true, gridSpan: 6 },
-    { name: "transporter_name", label: "Transporter", gridSpan: 12 },
-    { name: "vehicle_no", label: "Vehicle No", gridSpan: 6 },
-    { name: "driver_name", label: "Driver Name", gridSpan: 6 },
-    { name: "driver_mobile", label: "Driver Mobile", type: "tel", gridSpan: 6 },
-    { name: "invoice_no", label: "Invoice No", gridSpan: 6 },
-  ].map((field) => ({ type: "text", alwaysVisible: true, alwaysEditable: true, disabledWhen: (values) => values.__readOnly, ...field })) }],
+  sections: [
+    {
+      columns: 2,
+      fields: [
+        {
+          name: "dispatch_no",
+          label: "Dispatch No",
+          readOnly: true,
+          gridSpan: 12,
+        },
+        {
+          name: "production_code",
+          label: "Production Code",
+          readOnly: true,
+          gridSpan: 6,
+        },
+        { name: "pi_number", label: "PI Number", readOnly: true, gridSpan: 6 },
+        {
+          name: "dispatch_date",
+          label: "Dispatch Date",
+          type: "date",
+          gridSpan: 12,
+        },
+        {
+          name: "vehicle_capacity_kg",
+          label: "Vehicle Capacity (kg)",
+          type: "number",
+          min: 0,
+          step: "0.01",
+          gridSpan: 6,
+        },
+        {
+          name: "total_consignment_weight_kg",
+          label: "Consignment Weight (kg)",
+          type: "number",
+          readOnly: true,
+          gridSpan: 6,
+        },
+        { name: "transporter_name", label: "Transporter", gridSpan: 12 },
+        { name: "vehicle_no", label: "Vehicle No", gridSpan: 6 },
+        { name: "driver_name", label: "Driver Name", gridSpan: 6 },
+        {
+          name: "driver_mobile",
+          label: "Driver Mobile",
+          type: "tel",
+          gridSpan: 6,
+        },
+        { name: "invoice_no", label: "Invoice No", gridSpan: 6 },
+      ].map((field) => ({
+        type: "text",
+        alwaysVisible: true,
+        alwaysEditable: true,
+        disabledWhen: (values) => values.__readOnly,
+        ...field,
+      })),
+    },
+  ],
 };
 export const ordersModuleSchema = {
   title: "Dispatch",
   description: "View and track dispatch entries created from ready stock.",
   table: "dispatches",
   menu_id: 20,
-  primaryKey: 'production_note_id',
+  primaryKey: "production_note_id",
   api: {
-    list: "/production-notes/dispatch"
+    list: "/production-notes/dispatch",
   },
   definitionRequest: {
     menuIDField: "menu_id",
@@ -35,11 +86,34 @@ export const ordersModuleSchema = {
     modelName: "order",
   },
   staticJoined: [],
-  defaultColumns: ["dispatch_no","production_note_status", "production_note_id", "customer_id", "dispatch_date", "total_items", "total_dispatch_qty", "transporter_name", "vehicle_no", "invoice_no", "dispatch_status"],
-  skipFields: ["created_by", "created_date", "modified_by", "modified_date", "status", "remarks"],
+  defaultColumns: [
+    "dispatch_no",
+    "production_note_status",
+    "production_note_id",
+    "customer_id",
+    "dispatch_date",
+    "total_items",
+    "total_dispatch_qty",
+    "transporter_name",
+    "vehicle_no",
+    "invoice_no",
+    "dispatch_status",
+  ],
+  skipFields: [
+    "created_by",
+    "created_date",
+    "modified_by",
+    "modified_date",
+    "status",
+    "remarks",
+  ],
   tableCellConfig: [
     { key: "customer_id", type: "person" },
-    { key: "dispatch_status", type: "badge", colorField: "dispatch_status_color" },
+    {
+      key: "dispatch_status",
+      type: "badge",
+      colorField: "dispatch_status_color",
+    },
   ],
   columnMappings: [
     { dispatch_no: "Dispatch No" },
@@ -108,33 +182,46 @@ export const ordersModuleSchema = {
               multi: false,
               getValue: (item) => item.customer_id,
               getLabel: (item) => {
-                const serialNumbers =
-                  item.customer_products?.length
-                    ? item.customer_products
-                      .map(product => product.serial_number)
+                const serialNumbers = item.customer_products?.length
+                  ? item.customer_products
+                      .map((product) => product.serial_number)
                       .filter(Boolean)
                       .join(", ")
-                    : "";
+                  : "";
 
                 return serialNumbers
                   ? `${item.name} (${serialNumbers})`
-                  : (item.name || "Unnamed Customer");
-              }
+                  : item.name || "Unnamed Customer";
+              },
             },
           },
-        ]
+        ],
       },
       {
         columns: 3,
         fields: [
-          { name: "production_note_date", label: "Order Date", type: "date", required: true, placeholder: "Order date", gridSpan: 12 },
-        ]
+          {
+            name: "production_note_date",
+            label: "Order Date",
+            type: "date",
+            required: true,
+            placeholder: "Order date",
+            gridSpan: 12,
+          },
+        ],
       },
       {
         columns: 3,
         fields: [
-          { name: "expected_delivery_date", label: "Expected delivery Date", type: "date", required: true, placeholder: "Expected delivery date", gridSpan: 12 },
-        ]
+          {
+            name: "expected_delivery_date",
+            label: "Expected delivery Date",
+            type: "date",
+            required: true,
+            placeholder: "Expected delivery date",
+            gridSpan: 12,
+          },
+        ],
       },
       // {
       //   columns: 3,
@@ -163,9 +250,9 @@ export const ordersModuleSchema = {
               selectFields: "category_id,categoryName,slug",
               searchField: "categoryName",
               labelKey: "categoryName",
-              slug: 'order-priority',
+              slug: "order-priority",
               isCompanyWise: true,
-              status: 'active',
+              status: "active",
               valueKey: "slug",
               placeholder: "Select Order Priority",
               multi: false,
@@ -188,9 +275,9 @@ export const ordersModuleSchema = {
               selectFields: "category_id,categoryName,slug",
               searchField: "categoryName",
               labelKey: "categoryName",
-              slug: 'order-status',
+              slug: "order-status",
               isCompanyWise: true,
-              status: 'active',
+              status: "active",
               valueKey: "slug",
               placeholder: "Select order status",
               multi: false,
@@ -201,21 +288,36 @@ export const ordersModuleSchema = {
       {
         columns: 1,
         fields: [
-          { gridSpan: 12, name: "remarks", label: "Remark", type: "textarea", placeholder: "Provide remark about the order...", rows: 1 },
-        ]
+          {
+            gridSpan: 12,
+            name: "remarks",
+            label: "Remark",
+            type: "textarea",
+            placeholder: "Provide remark about the order...",
+            rows: 1,
+          },
+        ],
       },
     ],
   },
   validationSchema: z.object({
-    customer_id: z.coerce.number({ required_error: "Customer is required", invalid_type_error: "Customer is required", }).int("Invalid customer").positive("Customer is required"),
-    production_note_date: z.coerce.date().nullable()
+    customer_id: z.coerce
+      .number({
+        required_error: "Customer is required",
+        invalid_type_error: "Customer is required",
+      })
+      .int("Invalid customer")
+      .positive("Customer is required"),
+    production_note_date: z.coerce
+      .date()
+      .nullable()
       .refine((val) => val !== null, {
         message: "Order date is required",
       })
       .refine((val) => val && val <= new Date(), {
         message: "Order date cannot be in the future",
       }),
-  })
+  }),
 };
 
 export const ordersFallbackColumns = [
@@ -225,4 +327,3 @@ export const ordersFallbackColumns = [
     tableCellConfig: ordersModuleSchema.tableCellConfig,
   }),
 ];
-

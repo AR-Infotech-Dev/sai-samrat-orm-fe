@@ -1,5 +1,9 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { hideGlobalLoader, showGlobalLoader, subscribeLoader } from "./loaderStore";
+import {
+  hideGlobalLoader,
+  showGlobalLoader,
+  subscribeLoader,
+} from "./loaderStore";
 
 const LoaderContext = createContext(null);
 

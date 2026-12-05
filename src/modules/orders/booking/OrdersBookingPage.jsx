@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import BreadCrumb from "@/components/ui/BreadCrumb";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ordersModuleSchema } from "./data/module.schema";
 import { useOrderBookingTableConfig } from "./hooks/useBookingTableConfig";
@@ -20,15 +21,39 @@ import ProductionNotePreview from "./components/ProductionNotePreview";
 
 function OrdersBookingPage({ menu_id }) {
   const location = useLocation();
+  const menuName = location.pathname;
   const resolvedMenuID = menu_id || ordersModuleSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [previewOrder, setPreviewOrder] = useState(null);
   const [isFlyoutOpen, setIsFlyoutOpen] = useState(false);
   const orderList = useAppSelector(selectOrderBookingRows);
-  const { filterState, setSearchText, applyFilterPayload, setSort, clearFilters, } = useModuleFilters("order-master", orderList);
-  const { pagination, page, loading, deleting, selectedRowIds, getOrderList, handlePageChange, handleToggleRow, handleToggleAllRows, handleDeleteSelected, handleDeleteRow, } = useOrderBookingModule({ filterState });
-  const { sortConfig, resolvedColumns, defaultVisibleColumnKeys, resolvedFilterFields, } = useOrderBookingTableConfig({ resolvedMenuID, filterState });
+  const {
+    filterState,
+    setSearchText,
+    applyFilterPayload,
+    setSort,
+    clearFilters,
+  } = useModuleFilters("order-master", orderList);
+  const {
+    pagination,
+    page,
+    loading,
+    deleting,
+    selectedRowIds,
+    getOrderList,
+    handlePageChange,
+    handleToggleRow,
+    handleToggleAllRows,
+    handleDeleteSelected,
+    handleDeleteRow,
+  } = useOrderBookingModule({ filterState });
+  const {
+    sortConfig,
+    resolvedColumns,
+    defaultVisibleColumnKeys,
+    resolvedFilterFields,
+  } = useOrderBookingTableConfig({ resolvedMenuID, filterState });
 
   const handleSortChange = (columnKey) => {
     const nextSort = getNextSortConfig(sortConfig, columnKey);
@@ -45,25 +70,40 @@ function OrdersBookingPage({ menu_id }) {
 
   useEffect(() => {
     getOrderList();
-  }, [page, filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    page,
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   useEffect(() => {
     if (page !== 1) {
-      handlePageChange(1)
+      handlePageChange(1);
     }
-  }, [filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+  }, [
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters),
+  ]);
 
   useEffect(() => {
     const dashboardFilters = location.state?.dashboardFilters;
     if (!Array.isArray(dashboardFilters) || !dashboardFilters.length) return;
-    applyFilterPayload({ filters: dashboardFilters, selectedFilterId: "", searchText: "" });
+    applyFilterPayload({
+      filters: dashboardFilters,
+      selectedFilterId: "",
+      searchText: "",
+    });
     if (page !== 1) handlePageChange(1);
   }, [location.key]);
-
 
   return (
     <>
       <ModulePageLayout
+        breadCrumb={<BreadCrumb menuName={menuName} />}
         title={ordersModuleSchema.title}
         description={ordersModuleSchema.description}
         controls={
@@ -88,9 +128,9 @@ function OrdersBookingPage({ menu_id }) {
                 savedFilters={ordersModuleSchema.savedFilters}
                 onSearch={setSearchText}
                 onApplyFilters={applyFilterPayload}
-                onSaveFilter={() => { }}
-                onDeleteFilter={() => { }}
-                onSelectSavedFilter={() => { }}
+                onSaveFilter={() => {}}
+                onDeleteFilter={() => {}}
+                onSelectSavedFilter={() => {}}
                 onClearFilters={clearFilters}
               />
             }
@@ -106,12 +146,23 @@ function OrdersBookingPage({ menu_id }) {
             defaultVisibleColumnKeys={defaultVisibleColumnKeys}
             sortConfig={sortConfig}
             onSortChange={handleSortChange}
-            editRow={permissions.canEdit ? (order) => {
-              setSelectedOrder(order);
-              setIsFlyoutOpen(true);
-            } : undefined}
+            editRow={
+              permissions.canEdit
+                ? (order) => {
+                    setSelectedOrder(order);
+                    setIsFlyoutOpen(true);
+                  }
+                : undefined
+            }
             onDeleteRow={permissions.canDelete ? handleDeleteRow : undefined}
-            rowActions={[{ key: "production-note", label: "Production Note", icon: FileText, onClick: setPreviewOrder }]}
+            rowActions={[
+              {
+                key: "production-note",
+                label: "Production Note",
+                icon: FileText,
+                onClick: setPreviewOrder,
+              },
+            ]}
             allowSelection={permissions.canDelete}
             selectedRowIds={selectedRowIds}
             onToggleRow={handleToggleRow}
@@ -126,7 +177,12 @@ function OrdersBookingPage({ menu_id }) {
             )}
           />
         }
-        footer={<ModulePagination pagination={pagination} onPageChange={handlePageChange} />}
+        footer={
+          <ModulePagination
+            pagination={pagination}
+            onPageChange={handlePageChange}
+          />
+        }
       />
       <OrderForm
         isOpen={isFlyoutOpen}
@@ -135,10 +191,12 @@ function OrdersBookingPage({ menu_id }) {
         onAfterSave={getOrderList}
         menu_id={resolvedMenuID}
       />
-      <ProductionNotePreview order={previewOrder} onClose={() => setPreviewOrder(null)} />
+      <ProductionNotePreview
+        order={previewOrder}
+        onClose={() => setPreviewOrder(null)}
+      />
     </>
   );
 }
 
 export default OrdersBookingPage;
-

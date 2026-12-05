@@ -9,7 +9,14 @@ import CustomerContactsEditor from "./CustomerContactsEditor";
 
 const EMPTY_INITIAL_VALUES = {};
 
-function CustomerForm({ isOpen, onClose, selectedCustomer, initialValues = EMPTY_INITIAL_VALUES, onAfterSave, menu_id, }) {
+function CustomerForm({
+  isOpen,
+  onClose,
+  selectedCustomer,
+  initialValues = EMPTY_INITIAL_VALUES,
+  onAfterSave,
+  menu_id,
+}) {
   const {
     loading,
     fetchingCustomer,
@@ -42,19 +49,27 @@ function CustomerForm({ isOpen, onClose, selectedCustomer, initialValues = EMPTY
       title={selectedCustomer ? "Edit Customer" : "Create Customer"}
       panelClassName="!w-[640px] max-w-full"
       closeButton={
-        <button className="flyout-close" onClick={handleClose} aria-label="Close panel">
+        <button
+          className="flyout-close"
+          onClick={handleClose}
+          aria-label="Close panel"
+        >
           <X size={18} />
         </button>
       }
       footer={
         <div className="flex w-full items-center justify-end gap-3">
-          <ActionButton disabled={loading || fetchingCustomer} variant="flyoutSecondary" onClick={handleClose}>
+          <ActionButton
+            disabled={loading || fetchingCustomer}
+            variant="flyoutSecondary"
+            onClick={handleClose}
+          >
             Cancel
           </ActionButton>
           <ActionButton
             className={loading ? "bg-purple-200 cursor-not-allowed" : ""}
             disabled={loading || fetchingCustomer}
-            variant="flyoutSecondary"
+            variant="flyoutPrimary"
             onClick={handleSave}
           >
             {loading || fetchingCustomer ? <Spinner /> : null} Save

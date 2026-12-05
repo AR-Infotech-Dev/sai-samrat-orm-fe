@@ -24,7 +24,11 @@ function parseCustomerProducts(value) {
 function formatProductDate(value) {
   if (!value) return "";
 
-  const parsedDate = moment(value, [moment.ISO_8601, "YYYY-MM-DD", "DD-MM-YYYY"]);
+  const parsedDate = moment(value, [
+    moment.ISO_8601,
+    "YYYY-MM-DD",
+    "DD-MM-YYYY",
+  ]);
   return parsedDate.isValid() ? parsedDate.format("DD MMM YYYY") : value;
 }
 
@@ -38,12 +42,19 @@ function ProductDetailList({ products }) {
         const expiryDate = formatProductDate(product?.expiry_date);
 
         return (
-          <div className="customer-products-popover-item" key={`${product?.product_id || index}-${product?.serial_number || index}`}>
+          <div
+            className="customer-products-popover-item"
+            key={`${product?.product_id || index}-${product?.serial_number || index}`}
+          >
             <div>
               <strong>{product?.product_name || "-"}</strong>
               {expiryDate ? <small>{expiryDate}</small> : null}
             </div>
-            <span>{product?.serial_number ? `SN ${product.serial_number}` : "No serial"}</span>
+            <span>
+              {product?.serial_number
+                ? `SN ${product.serial_number}`
+                : "No serial"}
+            </span>
             {addOns ? <span>{addOns}</span> : null}
           </div>
         );
@@ -70,9 +81,15 @@ function CustomerProductsCell({ value }) {
   const expiryDate = formatProductDate(primaryProduct?.expiry_date);
   const productSummary = products
     .map((product) => {
-      const serial = product?.serial_number ? `SN ${product.serial_number}` : "No serial";
-      const expiry = product?.expiry_date ? `Exp ${formatProductDate(product.expiry_date)}` : "";
-      return [product?.product_name || "-", serial, expiry].filter(Boolean).join(" | ");
+      const serial = product?.serial_number
+        ? `SN ${product.serial_number}`
+        : "No serial";
+      const expiry = product?.expiry_date
+        ? `Exp ${formatProductDate(product.expiry_date)}`
+        : "";
+      return [product?.product_name || "-", serial, expiry]
+        .filter(Boolean)
+        .join(" | ");
     })
     .join("\n");
 
@@ -84,7 +101,7 @@ function CustomerProductsCell({ value }) {
     const width = Math.min(360, window.innerWidth - 24);
     const left = Math.min(
       Math.max(12, rect.right - width),
-      window.innerWidth - width - 12
+      window.innerWidth - width - 12,
     );
 
     setPopoverPosition({
@@ -129,14 +146,21 @@ function CustomerProductsCell({ value }) {
   }, [isPopoverOpen]);
 
   return (
-    <div className="customer-products-cell customer-products-summary" title={productSummary}>
+    <div
+      className="customer-products-cell customer-products-summary"
+      title={productSummary}
+    >
       <div className="customer-product-item">
         <div className="customer-product-head">
           <strong>{primaryProduct?.product_name || "-"}</strong>
           {expiryDate ? <small>{expiryDate}</small> : null}
         </div>
         <div className="customer-product-meta">
-          <span>{primaryProduct?.serial_number ? `SN ${primaryProduct.serial_number}` : "No serial"}</span>
+          <span>
+            {primaryProduct?.serial_number
+              ? `SN ${primaryProduct.serial_number}`
+              : "No serial"}
+          </span>
           {addOns ? <span>{addOns}</span> : null}
         </div>
       </div>
@@ -156,23 +180,28 @@ function CustomerProductsCell({ value }) {
           </button>
           {isPopoverOpen
             ? createPortal(
-              <div
-                ref={popoverRef}
-                className="customer-products-popover"
-                style={{
-                  top: popoverPosition.top,
-                  left: popoverPosition.left,
-                }}
-                onClick={(event) => event.stopPropagation()}
-              >
-                <div className="customer-products-popover-head">
-                  <strong>Products</strong>
-                  <button type="button" onClick={() => setIsPopoverOpen(false)}>Close</button>
-                </div>
-                <ProductDetailList products={products} />
-              </div>,
-              document.body
-            )
+                <div
+                  ref={popoverRef}
+                  className="customer-products-popover"
+                  style={{
+                    top: popoverPosition.top,
+                    left: popoverPosition.left,
+                  }}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <div className="customer-products-popover-head">
+                    <strong>Products</strong>
+                    <button
+                      type="button"
+                      onClick={() => setIsPopoverOpen(false)}
+                    >
+                      Close
+                    </button>
+                  </div>
+                  <ProductDetailList products={products} />
+                </div>,
+                document.body,
+              )
             : null}
         </span>
       ) : null}
@@ -185,7 +214,10 @@ function CustomerTableRow({ row, index, columns, table }) {
   const activeAmc = isAmcActive(row);
 
   return (
-    <tr key={rowKey} className={`group ${activeAmc ? "table-row-amc-active" : ""}`}>
+    <tr
+      key={rowKey}
+      className={`group ${activeAmc ? "table-row-amc-active" : ""}`}
+    >
       {columns.map((column) => (
         <td
           key={column.key}

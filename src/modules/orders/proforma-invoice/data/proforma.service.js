@@ -1,14 +1,22 @@
 import { makeRequest } from "@/api/httpClient";
 
 const BASE_URL = "/orders/proforma-invoice";
-export const submitProformaInvoice = (id) => makeRequest(`${BASE_URL}/${id}/submit`, { method: "POST", body: {} });
-export const approveProformaInvoice = (id) => makeRequest(`${BASE_URL}/${id}/approve`, { method: "POST", body: {} });
+export const submitProformaInvoice = (id) =>
+  makeRequest(`${BASE_URL}/${id}/submit`, { method: "POST", body: {} });
+export const approveProformaInvoice = (id) =>
+  makeRequest(`${BASE_URL}/${id}/approve`, { method: "POST", body: {} });
 
-export const getProformaInvoicePdf = (piId) => makeRequest(`${BASE_URL}/${piId}/pdf`, {
-  method: "GET", responseType: "blob", timeout: 60000,
-});
+export const getProformaInvoicePdf = (piId) =>
+  makeRequest(`${BASE_URL}/${piId}/pdf`, {
+    method: "GET",
+    responseType: "blob",
+    timeout: 60000,
+  });
 
-export const getProformaInvoices = async ({ filterState = {}, page = 1 } = {}) => {
+export const getProformaInvoices = async ({
+  filterState = {},
+  page = 1,
+} = {}) => {
   return makeRequest(BASE_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -37,8 +45,13 @@ export const getProformaInvoiceDetails = async (piId) => {
   return makeRequest(`${BASE_URL}/${piId}`, { method: "GET" });
 };
 
-export const saveProformaInvoice = async ({ mode = "create", piId = null, payload = {} }) => {
-  const saveUrl = mode === "create" ? `${BASE_URL}/create` : `${BASE_URL}/${piId}`;
+export const saveProformaInvoice = async ({
+  mode = "create",
+  piId = null,
+  payload = {},
+}) => {
+  const saveUrl =
+    mode === "create" ? `${BASE_URL}/create` : `${BASE_URL}/${piId}`;
   const method = mode === "create" ? "PUT" : "POST";
 
   return makeRequest(saveUrl, {

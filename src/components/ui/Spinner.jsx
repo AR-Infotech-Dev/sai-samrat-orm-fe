@@ -1,8 +1,5 @@
-const Spinner = ({ size = 'sm' }) => (
-  <span
-    className={`spinner spinner-${size}`}
-    aria-hidden="true"
-  />
+const Spinner = ({ size = "sm" }) => (
+  <span className={`spinner spinner-${size}`} aria-hidden="true" />
 );
 
 export default Spinner;

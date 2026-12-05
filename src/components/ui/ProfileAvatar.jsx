@@ -1,10 +1,7 @@
 ﻿import { User } from "lucide-react";
 
 function getInitials(name = "") {
-  const words = String(name)
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
+  const words = String(name).trim().split(/\s+/).filter(Boolean);
 
   if (!words.length) return "";
   if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
@@ -30,7 +27,8 @@ function getAvatarTone(name = "") {
 function ProfileAvatar({ size = 32, name = "", image = "", className = "" }) {
   const initials = getInitials(name);
   const dimension = typeof size === "number" ? `${size}px` : size;
-  const fontSize = typeof size === "number" ? `${Math.max(10, size * 0.36)}px` : "12px";
+  const fontSize =
+    typeof size === "number" ? `${Math.max(10, size * 0.36)}px` : "12px";
   const toneClass = image ? "bg-slate-100 text-slate-500" : getAvatarTone(name);
 
   return (
@@ -40,7 +38,11 @@ function ProfileAvatar({ size = 32, name = "", image = "", className = "" }) {
       title={name || "User"}
     >
       {image ? (
-        <img src={image} alt={name || "Profile"} className="h-full w-full object-cover" />
+        <img
+          src={image}
+          alt={name || "Profile"}
+          className="h-full w-full object-cover"
+        />
       ) : initials ? (
         <span style={{ fontSize }} className="font-semibold leading-none">
           {initials}

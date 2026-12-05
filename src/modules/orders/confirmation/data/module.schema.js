@@ -2,14 +2,22 @@
 import { z } from "zod";
 
 const FIXED_TABLE_COLUMNS = [
-  { key: "select", className: "check-col", checkbox: true, width: 42, minWidth: 42, resizable: false },
+  {
+    key: "select",
+    className: "check-col",
+    checkbox: true,
+    width: 42,
+    minWidth: 42,
+    resizable: false,
+  },
   // { key: "favorite", className: "icon-col", width: 42, minWidth: 42, resizable: false },
 ];
 export const ordersModuleSchema = {
   title: "Production Note Confirmation",
-  description: "Review waiting production notes before sending them to planning.",
+  description:
+    "Review waiting production notes before sending them to planning.",
   menu_id: 20,
-  primaryKey: 'production_note_id',
+  primaryKey: "production_note_id",
   api: {
     list: "/production-notes",
     delete: "/production-notes/delete",
@@ -45,14 +53,27 @@ export const ordersModuleSchema = {
       options: [],
     },
   ],
-  defaultColumns: ["production_note_no", "production_note_status", "customer_id", "brand", "production_note_date", "priority", "total_production_note_value", "total_production_note_qty"],
+  defaultColumns: [
+    "production_note_no",
+    "production_note_status",
+    "customer_id",
+    "brand",
+    "production_note_date",
+    "priority",
+    "total_production_note_value",
+    "total_production_note_qty",
+  ],
   skipFields: [],
   tableCellConfig: [
     { column_name: "name", type: "person" },
     { column_name: "customer_id", type: "person" },
     { column_name: "total_production_note_value", type: "currency" },
     { column_name: "total_value_in_inr", type: "currency" },
-    { column_name: "production_note_status", type: "badge", color_field: "production_note_status_color" },
+    {
+      column_name: "production_note_status",
+      type: "badge",
+      color_field: "production_note_status_color",
+    },
     { column_name: "priority", type: "badge", color_field: "priority_color" },
     { column_name: "status", type: "badge", color_field: "status_color" },
   ],
@@ -116,44 +137,71 @@ export const ordersModuleSchema = {
               multi: false,
               getValue: (item) => item.customer_id,
               getLabel: (item) => {
-                const serialNumbers =
-                  item.customer_products?.length
-                    ? item.customer_products
-                      .map(product => product.serial_number)
+                const serialNumbers = item.customer_products?.length
+                  ? item.customer_products
+                      .map((product) => product.serial_number)
                       .filter(Boolean)
                       .join(", ")
-                    : "";
+                  : "";
 
                 return serialNumbers
                   ? `${item.name} (${serialNumbers})`
-                  : (item.name || "Unnamed Customer");
-              }
+                  : item.name || "Unnamed Customer";
+              },
             },
           },
-        ]
-      },
-      {
-        columns: 3,
-        fields: [
-          { name: "production_note_date", label: "Production Note Date", type: "date", required: true, placeholder: "Production Note date", gridSpan: 12 },
-        ]
-      },
-      {
-        columns: 3,
-        fields: [
-          { name: "expected_delivery_date", label: "Expected delivery Date", type: "date", required: true, placeholder: "Expected delivery date", gridSpan: 12 },
-        ]
-      },
-      {
-        columns: 3,
-        fields: [
-          { name: "brand", label: "Brand", type: "text", required: true, placeholder: "Brand", gridSpan: 12 },
         ],
       },
       {
         columns: 3,
         fields: [
-          { name: "production_code", label: "Order Code", type: "text", required: true, placeholder: "Order Code", gridSpan: 12 },
+          {
+            name: "production_note_date",
+            label: "Production Note Date",
+            type: "date",
+            required: true,
+            placeholder: "Production Note date",
+            gridSpan: 12,
+          },
+        ],
+      },
+      {
+        columns: 3,
+        fields: [
+          {
+            name: "expected_delivery_date",
+            label: "Expected delivery Date",
+            type: "date",
+            required: true,
+            placeholder: "Expected delivery date",
+            gridSpan: 12,
+          },
+        ],
+      },
+      {
+        columns: 3,
+        fields: [
+          {
+            name: "brand",
+            label: "Brand",
+            type: "text",
+            required: true,
+            placeholder: "Brand",
+            gridSpan: 12,
+          },
+        ],
+      },
+      {
+        columns: 3,
+        fields: [
+          {
+            name: "production_code",
+            label: "Order Code",
+            type: "text",
+            required: true,
+            placeholder: "Order Code",
+            gridSpan: 12,
+          },
         ],
       },
       {
@@ -171,9 +219,9 @@ export const ordersModuleSchema = {
               selectFields: "category_id,categoryName,slug",
               searchField: "categoryName",
               labelKey: "currency",
-              slug: 'currencies',
+              slug: "currencies",
               isCompanyWise: true,
-              status: 'active',
+              status: "active",
               valueKey: "slug",
               placeholder: "Select Currencies",
               multi: false,
@@ -196,9 +244,9 @@ export const ordersModuleSchema = {
               selectFields: "category_id,categoryName,slug",
               searchField: "categoryName",
               labelKey: "categoryName",
-              slug: 'order-priority',
+              slug: "order-priority",
               isCompanyWise: true,
-              status: 'active',
+              status: "active",
               valueKey: "slug",
               placeholder: "Select Order Priority",
               multi: false,
@@ -234,21 +282,36 @@ export const ordersModuleSchema = {
       {
         columns: 1,
         fields: [
-          { gridSpan: 12, name: "remarks", label: "Remark", type: "textarea", placeholder: "Provide remark about the order...", rows: 1 },
-        ]
+          {
+            gridSpan: 12,
+            name: "remarks",
+            label: "Remark",
+            type: "textarea",
+            placeholder: "Provide remark about the order...",
+            rows: 1,
+          },
+        ],
       },
     ],
   },
   validationSchema: z.object({
-    customer_id: z.coerce.number({ required_error: "Customer is required", invalid_type_error: "Customer is required", }).int("Invalid customer").positive("Customer is required"),
-    production_note_date: z.coerce.date().nullable()
+    customer_id: z.coerce
+      .number({
+        required_error: "Customer is required",
+        invalid_type_error: "Customer is required",
+      })
+      .int("Invalid customer")
+      .positive("Customer is required"),
+    production_note_date: z.coerce
+      .date()
+      .nullable()
       .refine((val) => val !== null, {
         message: "Production note date is required",
       })
       .refine((val) => val && val <= new Date(), {
         message: "Production note date cannot be in the future",
       }),
-  })
+  }),
 };
 
 export const ordersFallbackColumns = [

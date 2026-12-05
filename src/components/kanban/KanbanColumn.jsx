@@ -1,19 +1,23 @@
-import { useCallback, useEffect, useRef } from "react";
-import { useDroppable } from "@dnd-kit/core";
-import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import { GripVertical } from "lucide-react";
+import { useCallback, useEffect, useRef } from 'react';
+import { useDroppable } from '@dnd-kit/core';
+import {
+  SortableContext,
+  verticalListSortingStrategy
+} from '@dnd-kit/sortable';
+import { GripVertical } from 'lucide-react';
 
-import KanbanCard from "./KanbanCard";
-import { useKanbanContext } from "./KanbanContext";
+import KanbanCard from './KanbanCard';
+import { useKanbanContext } from './KanbanContext';
 
-function KanbanColumn({
+function KanbanColumn ({
   column,
   items,
   totalCount,
   loadingMore = false,
   hasMore = false,
   activeCardId = null,
-  onLoadMore,
+  renderCard = null,
+  onLoadMore
 }) {
   const { config } = useKanbanContext();
   const bodyRef = useRef(null);
@@ -23,15 +27,18 @@ function KanbanColumn({
   const { setNodeRef, isOver } = useDroppable({
     id: column.id,
     data: {
-      type: "column",
-      columnId: column.id,
-    },
+      type: 'column',
+      columnId: column.id
+    }
   });
 
-  const setBodyNode = useCallback((node) => {
-    bodyRef.current = node;
-    setNodeRef(node);
-  }, [setNodeRef]);
+  const setBodyNode = useCallback(
+    node => {
+      bodyRef.current = node;
+      setNodeRef(node);
+    },
+    [setNodeRef]
+  );
 
   useEffect(() => {
     if (!loadingMore) {
@@ -48,7 +55,7 @@ function KanbanColumn({
     onLoadMore();
   }, [hasMore, loadingMore, onLoadMore]);
 
-  const handleScroll = (event) => {
+  const handleScroll = event => {
     const el = event.currentTarget;
     const nearBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 120;
 
@@ -73,8 +80,8 @@ function KanbanColumn({
       },
       {
         root,
-        rootMargin: "140px 0px",
-        threshold: 0.01,
+        rootMargin: '140px 0px',
+        threshold: 0.01
       }
     );
 
@@ -83,55 +90,78 @@ function KanbanColumn({
     return () => observer.disconnect();
   }, [hasMore, onLoadMore, requestNextPage]);
 
-  const resolvedTotal = Number.isFinite(Number(totalCount)) ? Number(totalCount) : items.length;
+  const resolvedTotal = Number.isFinite(Number(totalCount))
+    ? Number(totalCount)
+    : items.length;
 
   return (
-    <div className="block">
-      <div className="kanban-column-top" style={{ backgroundColor: column.color || "var(--primary-100)" }}>&nbsp;</div>
-      <section className="kanban-column">
+    <div className='block'>
+      <div
+        className='kanban-column-top'
+        style={{ backgroundColor: column.color || 'var(--primary-100)' }}
+      >
+        &nbsp;
+      </div>
+      <section className='kanban-column'>
         <header
-          className="kanban-column-head"
-          style={{
-            // backgroundColor: column.color || "var(--primary-100)",
-          }}
+          className='kanban-column-head'
+          style={
+            {
+              // backgroundColor: column.color || "var(--primary-100)",
+            }
+          }
         >
-          <div className="kanban-column-title-wrap">
-            <span className="kanban-column-grip" aria-hidden="true">
+          <div className='kanban-column-title-wrap'>
+            <span className='kanban-column-grip' aria-hidden='true'>
               <GripVertical size={14} />
             </span>
-            <div className="kanban-column-copy">
-              <h3 className="kanban-column-title">{column.title}</h3>
-              <span className="kanban-column-meta">
+            <div className='kanban-column-copy'>
+              <h3 className='kanban-column-title'>{column.title}</h3>
+              <span className='kanban-column-meta'>
                 {items.length} of {resolvedTotal}
               </span>
             </div>
           </div>
-          <span className="kanban-column-count">{items.length}</span>
+          <span className='kanban-column-count'>{items.length}</span>
         </header>
 
         <div
           ref={setBodyNode}
-          className={`kanban-column-body ${isOver ? "is-over" : ""}`}
+          className={`kanban-column-body ${isOver ? 'is-over' : ''}`}
           onScroll={handleScroll}
         >
-          <SortableContext items={items.map((item) => item._kanbanId)} strategy={verticalListSortingStrategy}>
+          <SortableContext
+            items={items.map(item => item._kanbanId)}
+            strategy={verticalListSortingStrategy}
+          >
             {items.length ? (
-              items.map((item) => (
+              items.map(item => (
                 <KanbanCard
                   key={item._kanbanId}
                   row={item}
+                  renderCard={renderCard}
                   columnId={column.id}
                   isActiveDrag={String(activeCardId) === String(item._kanbanId)}
                 />
               ))
             ) : (
-              <div className="kanban-column-empty">Drop items here</div>
+              <div className='kanban-column-empty'>Drop items here</div>
             )}
           </SortableContext>
-          {loadingMore ? <div className="kanban-column-loader">Loading more...</div> : null}
-          <div ref={sentinelRef} className="kanban-scroll-sentinel" aria-hidden="true" />
+          {loadingMore ? (
+            <div className='kanban-column-loader'>Loading more...</div>
+          ) : null}
+          <div
+            ref={sentinelRef}
+            className='kanban-scroll-sentinel'
+            aria-hidden='true'
+          />
           {hasMore && !loadingMore ? (
-            <button type="button" className="kanban-load-more" onClick={onLoadMore}>
+            <button
+              type='button'
+              className='kanban-load-more'
+              onClick={onLoadMore}
+            >
               Load more
             </button>
           ) : null}

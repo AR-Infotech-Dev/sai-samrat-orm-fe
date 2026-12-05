@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const LinearProgress = ({ isLoading = false }) => {
   if (!isLoading) return null;

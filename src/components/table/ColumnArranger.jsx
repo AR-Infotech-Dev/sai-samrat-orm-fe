@@ -1,8 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import FlyoutPanel from "@components/ui/FlyoutPanel";
-import { DndContext, PointerSensor, closestCenter, useSensor, useSensors } from "@dnd-kit/core";
-import { SortableContext, arrayMove, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import {
+  DndContext,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, X } from "lucide-react";
 
@@ -75,21 +86,28 @@ function ColumnArranger({
   onApplyColumnKeys,
 }) {
   const [draftSelectedKeys, setDraftSelectedKeys] = useState([]);
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+  );
 
   const manageableColumns = useMemo(
     () => columns.filter((column) => column && !isLockedColumn(column)),
-    [columns]
+    [columns],
   );
 
   const manageableKeySet = useMemo(
     () => new Set(manageableColumns.map((column) => column.key)),
-    [manageableColumns]
+    [manageableColumns],
   );
 
   const alwaysVisibleKeySet = useMemo(
-    () => new Set(manageableColumns.filter((column) => column.isAlwaysVisible).map((column) => column.key)),
-    [manageableColumns]
+    () =>
+      new Set(
+        manageableColumns
+          .filter((column) => column.isAlwaysVisible)
+          .map((column) => column.key),
+      ),
+    [manageableColumns],
   );
 
   useEffect(() => {
@@ -97,24 +115,35 @@ function ColumnArranger({
       return;
     }
 
-    const selectedKeys = visibleColumnKeys.filter((key) => manageableKeySet.has(key));
-    const missingAlwaysVisibleKeys = [...alwaysVisibleKeySet].filter((key) => !selectedKeys.includes(key));
+    const selectedKeys = visibleColumnKeys.filter((key) =>
+      manageableKeySet.has(key),
+    );
+    const missingAlwaysVisibleKeys = [...alwaysVisibleKeySet].filter(
+      (key) => !selectedKeys.includes(key),
+    );
     setDraftSelectedKeys([...selectedKeys, ...missingAlwaysVisibleKeys]);
-  }, [alwaysVisibleKeySet, isColumnMenuOpen, manageableKeySet, visibleColumnKeys]);
+  }, [
+    alwaysVisibleKeySet,
+    isColumnMenuOpen,
+    manageableKeySet,
+    visibleColumnKeys,
+  ]);
 
   const selectedColumns = useMemo(
     () =>
       draftSelectedKeys
         .map((key) => manageableColumns.find((column) => column.key === key))
         .filter(Boolean),
-    [draftSelectedKeys, manageableColumns]
+    [draftSelectedKeys, manageableColumns],
   );
 
   const hiddenColumns = useMemo(
-    () => manageableColumns.filter((column) => !draftSelectedKeys.includes(column.key)),
-    [draftSelectedKeys, manageableColumns]
+    () =>
+      manageableColumns.filter(
+        (column) => !draftSelectedKeys.includes(column.key),
+      ),
+    [draftSelectedKeys, manageableColumns],
   );
-
 
   const handleToggleColumn = (columnKey, checked) => {
     if (alwaysVisibleKeySet.has(columnKey)) {
@@ -155,7 +184,9 @@ function ColumnArranger({
   };
 
   const handleApply = () => {
-    const lockedKeys = columns.filter(isLockedColumn).map((column) => column.key);
+    const lockedKeys = columns
+      .filter(isLockedColumn)
+      .map((column) => column.key);
     onApplyColumnKeys?.([...lockedKeys, ...draftSelectedKeys]);
     setIsColumnMenuOpen(false);
   };
@@ -167,53 +198,116 @@ function ColumnArranger({
       title="Manage Columns"
       subtitle={`${selectedColumns.length} selected`}
       panelClassName="!w-[360px] max-w-full"
-      closeButton={<button type="button" className="flyout-close" onClick={handleCancel} aria-label="Close column arranger"><X size={18} /></button>}
-      footer={<div className="flex justify-end gap-2 px-3 py-2">
-        <button type="button" className="column-arranger-button secondary" onClick={handleCancel}>Cancel</button>
-        <button type="button" className="column-arranger-button primary" onClick={handleApply}>Apply</button>
-      </div>}
+      closeButton={
+        <button
+          type="button"
+          className="flyout-close"
+          onClick={handleCancel}
+          aria-label="Close column arranger"
+        >
+          <X size={18} />
+        </button>
+      }
+      footer={
+        <div className="flex justify-end gap-2 px-3 py-2">
+          <button
+            type="button"
+            className="column-arranger-button secondary"
+            onClick={handleCancel}
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="column-arranger-button primary"
+            onClick={handleApply}
+          >
+            Apply
+          </button>
+        </div>
+      }
     >
       <div className="column-arranger-partitions h-full space-y-4 overflow-y-auto bg-white p-3 [scrollbar-width:thin]">
         <section aria-labelledby="selected-columns-heading">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <h3 id="selected-columns-heading" className="text-xs font-semibold text-slate-800">Selected Columns</h3>
-            <span className="rounded-sm bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-600">{selectedColumns.length}</span>
+            <h3
+              id="selected-columns-heading"
+              className="text-xs font-semibold text-slate-800"
+            >
+              Selected Columns
+            </h3>
+            <span className="rounded-sm bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-600">
+              {selectedColumns.length}
+            </span>
           </div>
-          <p className="mb-2 text-[10px] text-slate-400">Drag the handle to change the display order.</p>
+          <p className="mb-2 text-[10px] text-slate-400">
+            Drag the handle to change the display order.
+          </p>
           <div className="space-y-1.5">
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext items={draftSelectedKeys} strategy={verticalListSortingStrategy}>
-            {selectedColumns.map((column) => (
-              <SortableColumnRow
+            <DndContext
+              sensors={sensors}
+              collisionDetection={closestCenter}
+              onDragEnd={handleDragEnd}
+            >
+              <SortableContext
+                items={draftSelectedKeys}
+                strategy={verticalListSortingStrategy}
+              >
+                {selectedColumns.map((column) => (
+                  <SortableColumnRow
+                    key={column.key}
+                    column={column}
+                    checked
+                    disabled={alwaysVisibleKeySet.has(column.key)}
+                    onToggle={handleToggleColumn}
+                  />
+                ))}
+              </SortableContext>
+            </DndContext>
+            {selectedColumns.length === 0 && (
+              <p className="rounded-sm bg-slate-50 p-3 text-xs text-slate-400">
+                No columns selected.
+              </p>
+            )}
+          </div>
+        </section>
+
+        <section
+          className="border-t border-slate-100 pt-3"
+          aria-labelledby="unselected-columns-heading"
+        >
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <h3
+              id="unselected-columns-heading"
+              className="text-xs font-semibold text-slate-600"
+            >
+              Unselected Columns
+            </h3>
+            <span className="rounded-sm bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500">
+              {hiddenColumns.length}
+            </span>
+          </div>
+          <p className="mb-2 text-[10px] text-slate-400">
+            Select a column to add it to the table.
+          </p>
+          <div className="space-y-1.5">
+            {hiddenColumns.map((column) => (
+              <StaticColumnRow
                 key={column.key}
                 column={column}
-                checked
-                disabled={alwaysVisibleKeySet.has(column.key)}
                 onToggle={handleToggleColumn}
               />
             ))}
-          </SortableContext>
-        </DndContext>
-          {selectedColumns.length === 0 && <p className="rounded-sm bg-slate-50 p-3 text-xs text-slate-400">No columns selected.</p>}
-          </div>
-        </section>
-
-        <section className="border-t border-slate-100 pt-3" aria-labelledby="unselected-columns-heading">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <h3 id="unselected-columns-heading" className="text-xs font-semibold text-slate-600">Unselected Columns</h3>
-            <span className="rounded-sm bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500">{hiddenColumns.length}</span>
-          </div>
-          <p className="mb-2 text-[10px] text-slate-400">Select a column to add it to the table.</p>
-          <div className="space-y-1.5">
-        {hiddenColumns.map((column) => (
-          <StaticColumnRow key={column.key} column={column} onToggle={handleToggleColumn} />
-        ))}
-          {hiddenColumns.length === 0 && <p className="rounded-sm bg-slate-50 p-3 text-xs text-slate-400">All columns are selected.</p>}
+            {hiddenColumns.length === 0 && (
+              <p className="rounded-sm bg-slate-50 p-3 text-xs text-slate-400">
+                All columns are selected.
+              </p>
+            )}
           </div>
         </section>
       </div>
-
-    </FlyoutPanel>, document.body
+    </FlyoutPanel>,
+    document.body,
   );
 }
 

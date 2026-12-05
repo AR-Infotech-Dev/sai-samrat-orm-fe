@@ -1,97 +1,120 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
-import { useModuleColumns } from "@context/ModuleColumnsContext";
-import TableHeader from "./TableHeader";
-import TableSkeleton from "./TableSkeleton";
-import NoTableData from "./NoTableData";
-import ColumnArranger from "./ColumnArranger";
-import { useFloatingRowActions } from "./useFloatingRowActions";
-import { useAuth } from "@auth/components/AuthProvider";
-import { hasFieldVisiblePermission } from "@auth/utils/permissions";
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { useModuleColumns } from '@context/ModuleColumnsContext';
+import TableHeader from './TableHeader';
+import TableSkeleton from './TableSkeleton';
+import NoTableData from './NoTableData';
+import ColumnArranger from './ColumnArranger';
+import { useFloatingRowActions } from './useFloatingRowActions';
 import {
   ACTIONS_COLUMN,
   DEFAULT_COLUMN_WIDTH,
   DefaultRow,
   createRowRenderContext,
   getColumnWidth,
-  getRowIdentifier,
-} from "./tableRowHelpers";
+  getRowIdentifier
+} from './tableRowHelpers';
 
-window.TIMEFORMAT = "Do MMMM YYYY"
+window.TIMEFORMAT = 'Do MMMM YYYY';
 
-const VISIBLE_COLUMNS_STORAGE_SUFFIX = "-visible-columns";
+const VISIBLE_COLUMNS_STORAGE_SUFFIX = '-visible-columns';
 
-function getStoredWidths(storageKey) {
-  if (typeof window === "undefined") {
+function getStoredWidths (storageKey) {
+  if (typeof window === 'undefined') {
     return {};
   }
 
   try {
-    return JSON.parse(window.localStorage.getItem(storageKey) || "{}");
+    return JSON.parse(window.localStorage.getItem(storageKey) || '{}');
   } catch {
     return {};
   }
 }
 
-function getStoredVisibleColumnKeys(storageKey) {
-  if (!storageKey || typeof window === "undefined") {
+function getStoredVisibleColumnKeys (storageKey) {
+  if (!storageKey || typeof window === 'undefined') {
     return null;
   }
 
   try {
-    const parsedValue = JSON.parse(window.localStorage.getItem(`${storageKey}${VISIBLE_COLUMNS_STORAGE_SUFFIX}`) || "null");
+    const parsedValue = JSON.parse(
+      window.localStorage.getItem(
+        `${storageKey}${VISIBLE_COLUMNS_STORAGE_SUFFIX}`
+      ) || 'null'
+    );
     return Array.isArray(parsedValue) ? parsedValue : null;
   } catch {
     return null;
   }
 }
 
-function setStoredVisibleColumnKeys(storageKey, columnKeys = []) {
-  if (!storageKey || typeof window === "undefined") {
+function setStoredVisibleColumnKeys (storageKey, columnKeys = []) {
+  if (!storageKey || typeof window === 'undefined') {
     return;
   }
 
-  window.localStorage.setItem(`${storageKey}${VISIBLE_COLUMNS_STORAGE_SUFFIX}`, JSON.stringify(columnKeys));
+  window.localStorage.setItem(
+    `${storageKey}${VISIBLE_COLUMNS_STORAGE_SUFFIX}`,
+    JSON.stringify(columnKeys)
+  );
 }
 
-function getFixedColumnKeys(columns) {
+function getFixedColumnKeys (columns) {
   return columns
-    .filter((column) => column.checkbox || column.className === "icon-col" || column.isAlwaysVisible)
-    .map((column) => column.key);
+    .filter(
+      column =>
+        column.checkbox ||
+        column.className === 'icon-col' ||
+        column.isAlwaysVisible
+    )
+    .map(column => column.key);
 }
 
-function getDefaultVisibleColumnKeys(columns, defaultVisibleColumnKeys = []) {
+function getDefaultVisibleColumnKeys (columns, defaultVisibleColumnKeys = []) {
   const fixedColumnKeys = getFixedColumnKeys(columns);
 
   if (defaultVisibleColumnKeys.length) {
     return [...new Set([...fixedColumnKeys, ...defaultVisibleColumnKeys])];
   }
-  return columns.map((column) => column.key);
+  return columns.map(column => column.key);
 }
 
-function normalizeVisibleColumnKeys(columns, columnKeys = [], defaultVisibleColumnKeys = [], useDefaults = false) {
-  const availableKeySet = new Set(columns.map((column) => column.key));
+function normalizeVisibleColumnKeys (
+  columns,
+  columnKeys = [],
+  defaultVisibleColumnKeys = [],
+  useDefaults = false
+) {
+  const availableKeySet = new Set(columns.map(column => column.key));
   const fixedColumnKeys = getFixedColumnKeys(columns);
   const sourceKeys = useDefaults
     ? getDefaultVisibleColumnKeys(columns, defaultVisibleColumnKeys)
     : columnKeys;
-  const normalizedKeys = sourceKeys.filter((key) => availableKeySet.has(key));
-  const missingFixedKeys = fixedColumnKeys.filter((key) => !normalizedKeys.includes(key));
+  const normalizedKeys = sourceKeys.filter(key => availableKeySet.has(key));
+  const missingFixedKeys = fixedColumnKeys.filter(
+    key => !normalizedKeys.includes(key)
+  );
 
   return [...new Set([...missingFixedKeys, ...normalizedKeys])];
 }
 
-function hasMatchingStoredColumnKeys(columns, storedKeys = []) {
+function hasMatchingStoredColumnKeys (columns, storedKeys = []) {
   if (!Array.isArray(storedKeys) || storedKeys.length === 0) {
     return false;
   }
 
   const fixedColumnKeys = new Set(getFixedColumnKeys(columns));
-  const availableKeySet = new Set(columns.map((column) => column.key));
+  const availableKeySet = new Set(columns.map(column => column.key));
 
-  return storedKeys.some((key) => availableKeySet.has(key) && !fixedColumnKeys.has(key));
+  return storedKeys.some(
+    key => availableKeySet.has(key) && !fixedColumnKeys.has(key)
+  );
 }
 
-function getInitialVisibleColumnKeys(columns, storageKey, defaultVisibleColumnKeys = []) {
+function getInitialVisibleColumnKeys (
+  columns,
+  storageKey,
+  defaultVisibleColumnKeys = []
+) {
   const storedKeys = getStoredVisibleColumnKeys(storageKey);
   const useStoredKeys = hasMatchingStoredColumnKeys(columns, storedKeys);
 
@@ -103,7 +126,7 @@ function getInitialVisibleColumnKeys(columns, storageKey, defaultVisibleColumnKe
   );
 }
 
-function ResizableTable({
+function ResizableTable ({
   columns,
   rows = [],
   storageKey,
@@ -123,24 +146,32 @@ function ResizableTable({
   defaultVisibleColumnKeys = [],
   allowSelection = true,
   menuId,
-  onVisibleColumnsChange,
+  onVisibleColumnsChange
 }) {
-  const { authSession } = useAuth();
   const floatingActions = useFloatingRowActions();
-  const user = authSession?.user;
-  const [columnWidths, setColumnWidths] = useState(() => getStoredWidths(storageKey));
+  const [columnWidths, setColumnWidths] = useState(() =>
+    getStoredWidths(storageKey)
+  );
   const [visibleColumnKeys, setVisibleColumnKeys] = useState(() => {
-    return getInitialVisibleColumnKeys(columns, storageKey, defaultVisibleColumnKeys);
+    return getInitialVisibleColumnKeys(
+      columns,
+      storageKey,
+      defaultVisibleColumnKeys
+    );
   });
-  
 
   const [isColumnMenuOpen, setIsColumnMenuOpen] = useState(false);
   const moduleColumns = useModuleColumns();
   const registerColumns = moduleColumns?.registerColumns;
   const openColumns = useCallback(() => setIsColumnMenuOpen(true), []);
-  useEffect(() => registerColumns?.(openColumns), [registerColumns, openColumns]);
+  useEffect(
+    () => registerColumns?.(openColumns),
+    [registerColumns, openColumns]
+  );
   const handleEditRow = onEditRow || editRow;
-  const shouldShowActions = showActions ?? Boolean(handleEditRow || onDeleteRow || rowActions.length || renderActions);
+  const shouldShowActions =
+    showActions ??
+    Boolean(handleEditRow || onDeleteRow || rowActions.length || renderActions);
 
   useEffect(() => {
     if (!storageKey) {
@@ -154,9 +185,14 @@ function ResizableTable({
     const storedKeys = getStoredVisibleColumnKeys(storageKey);
     const useStoredKeys = hasMatchingStoredColumnKeys(columns, storedKeys);
 
-    setVisibleColumnKeys((current) => {
+    setVisibleColumnKeys(current => {
       if (useStoredKeys) {
-        return normalizeVisibleColumnKeys(columns, storedKeys, defaultVisibleColumnKeys, false);
+        return normalizeVisibleColumnKeys(
+          columns,
+          storedKeys,
+          defaultVisibleColumnKeys,
+          false
+        );
       }
 
       return normalizeVisibleColumnKeys(
@@ -168,66 +204,85 @@ function ResizableTable({
     });
   }, [columns, defaultVisibleColumnKeys, storageKey]);
 
-  const handleApplyColumnKeys = (nextColumnKeys) => {
-    const normalizedKeys = normalizeVisibleColumnKeys(columns, nextColumnKeys, defaultVisibleColumnKeys, false);
+  const handleApplyColumnKeys = nextColumnKeys => {
+    const normalizedKeys = normalizeVisibleColumnKeys(
+      columns,
+      nextColumnKeys,
+      defaultVisibleColumnKeys,
+      false
+    );
     setVisibleColumnKeys(normalizedKeys);
     setStoredVisibleColumnKeys(storageKey, normalizedKeys);
   };
 
-  const resolvedColumns = useMemo(
-    () => {
-      const visibleColumns = visibleColumnKeys
-        .map((key) => columns.find((column) => column.key === key))
-        .filter(Boolean)
-        .filter((column) => allowSelection || !column.checkbox)
-        .filter((column) => column.checkbox || column.className === "icon-col" || column.isAlwaysVisible || hasFieldVisiblePermission({ menuId, field: column, user }))
-        .map((column) => ({
-          ...column,
-          currentWidth: Math.max(
-            getColumnWidth(column.minWidth, 40),
-            getColumnWidth(columnWidths[column.key], column.width, DEFAULT_COLUMN_WIDTH)
-          ),
-        }));
+  const resolvedColumns = useMemo(() => {
+    const visibleColumns = visibleColumnKeys
+      .map(key => columns.find(column => column.key === key))
+      .filter(Boolean)
+      .filter(column => allowSelection || !column.checkbox)
 
-      if (!shouldShowActions) {
-        return visibleColumns;
+      .map(column => ({
+        ...column,
+        currentWidth: Math.max(
+          getColumnWidth(column.minWidth, 40),
+          getColumnWidth(
+            columnWidths[column.key],
+            column.width,
+            DEFAULT_COLUMN_WIDTH
+          )
+        )
+      }));
+
+    if (!shouldShowActions) {
+      return visibleColumns;
+    }
+
+    return [
+      ...visibleColumns,
+      {
+        ...ACTIONS_COLUMN,
+        currentWidth: Math.max(
+          getColumnWidth(ACTIONS_COLUMN.minWidth, 90),
+          getColumnWidth(
+            columnWidths[ACTIONS_COLUMN.key],
+            ACTIONS_COLUMN.width,
+            ACTIONS_COLUMN.minWidth
+          )
+        )
       }
-
-      return [
-        ...visibleColumns,
-        {
-          ...ACTIONS_COLUMN,
-          currentWidth: Math.max(
-            getColumnWidth(ACTIONS_COLUMN.minWidth, 90),
-            getColumnWidth(columnWidths[ACTIONS_COLUMN.key], ACTIONS_COLUMN.width, ACTIONS_COLUMN.minWidth)
-          ),
-        },
-      ];
-    },
-    [allowSelection, columnWidths, columns, menuId, shouldShowActions, user, visibleColumnKeys]
-  );
+    ];
+  }, [
+    allowSelection,
+    columnWidths,
+    columns,
+    menuId,
+    shouldShowActions,
+    visibleColumnKeys
+  ]);
 
   useEffect(() => {
-    if (typeof onVisibleColumnsChange !== "function") return;
+    if (typeof onVisibleColumnsChange !== 'function') return;
     onVisibleColumnsChange(
       resolvedColumns
-        .filter((column) => !column.checkbox && column.key !== ACTIONS_COLUMN.key)
-        .map((column) => column.key)
+        .filter(column => !column.checkbox && column.key !== ACTIONS_COLUMN.key)
+        .map(column => column.key)
     );
   }, [onVisibleColumnsChange, resolvedColumns]);
 
   const selectableRows = useMemo(
-    () => rows.map((row) => getRowIdentifier(row)).filter(Boolean),
+    () => rows.map(row => getRowIdentifier(row)).filter(Boolean),
     [rows]
   );
 
-  const allRowsSelected = selectableRows.length > 0 && selectableRows.every((rowId) => selectedRowIds.includes(rowId));
+  const allRowsSelected =
+    selectableRows.length > 0 &&
+    selectableRows.every(rowId => selectedRowIds.includes(rowId));
 
   const selectionProps = useMemo(
     () => ({
       selectedRowIds,
       onToggleRow,
-      allowSelection,
+      allowSelection
     }),
     [allowSelection, onToggleRow, selectedRowIds]
   );
@@ -239,19 +294,19 @@ function ResizableTable({
         selectionProps,
         onDeleteRow,
         rowActions,
-        renderActions,
+        renderActions
       }),
     [handleEditRow, onDeleteRow, renderActions, rowActions, selectionProps]
   );
 
   const handleResize = (key, nextWidth) => {
-    setColumnWidths((current) => ({
+    setColumnWidths(current => ({
       ...current,
-      [key]: nextWidth,
+      [key]: nextWidth
     }));
   };
   return (
-    <div className="table-card" {...floatingActions}>
+    <div className='table-card' {...floatingActions}>
       <ColumnArranger
         setIsColumnMenuOpen={setIsColumnMenuOpen}
         isColumnMenuOpen={isColumnMenuOpen}
@@ -260,10 +315,12 @@ function ResizableTable({
         onApplyColumnKeys={handleApplyColumnKeys}
       />
 
-      <div className="table-scroll-x">
-        <table style={{ width: "100%", minWidth: "100%" }}>
+      <div className='table-scroll-x'>
+        <table style={{ width: '100%', minWidth: '100%' }}>
           <TableHeader
-            setIsColumnMenuOpen={moduleColumns ? undefined : setIsColumnMenuOpen}
+            setIsColumnMenuOpen={
+              moduleColumns ? undefined : setIsColumnMenuOpen
+            }
             columns={resolvedColumns}
             onResize={handleResize}
             sortConfig={sortConfig}
@@ -273,13 +330,15 @@ function ResizableTable({
           />
 
           <tbody>
-            {loading && <TableSkeleton resolvedColumns={resolvedColumns} rows={10} />}
+            {loading && (
+              <TableSkeleton resolvedColumns={resolvedColumns} rows={10} />
+            )}
 
             {!loading &&
               rows.map((row, index) => {
                 const rowKey = getRowIdentifier(row) ?? row?.name ?? index;
 
-                return typeof renderRow === "function" ? (
+                return typeof renderRow === 'function' ? (
                   <Fragment key={rowKey}>
                     {renderRow(row, index, resolvedColumns, rowRenderContext)}
                   </Fragment>

@@ -74,16 +74,78 @@ function VerificationForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-2.5">
-      <AuthInput id="verify-email" label="Email" icon={<FiMail size={12} />} type="email" name="email" value={form.email} onChange={handleChange} placeholder="Email address" autoComplete="email" disabled={loading} />
-      <AuthInput id="verify-code" label="Code" icon={<FiShield size={12} />} type="text" name="code" value={form.code} onChange={handleChange} placeholder="Verification code" autoComplete="one-time-code" disabled={loading} />
-      <PasswordInput id="verify-password" label="New Password" name="password" value={form.password} onChange={handleChange} placeholder="New password" disabled={loading} visible={visiblePasswords.password} onToggle={() => togglePasswordVisibility("password")} />
-      <PasswordInput id="verify-confirm-password" label="Confirm Password" name="confirmPassword" value={form.confirmPassword} onChange={handleChange} placeholder="Confirm password" disabled={loading} visible={visiblePasswords.confirmPassword} onToggle={() => togglePasswordVisibility("confirmPassword")} />
+      <AuthInput
+        id="verify-email"
+        label="Email"
+        icon={<FiMail size={12} />}
+        type="email"
+        name="email"
+        value={form.email}
+        onChange={handleChange}
+        placeholder="Email address"
+        autoComplete="email"
+        disabled={loading}
+      />
+      <AuthInput
+        id="verify-code"
+        label="Code"
+        icon={<FiShield size={12} />}
+        type="text"
+        name="code"
+        value={form.code}
+        onChange={handleChange}
+        placeholder="Verification code"
+        autoComplete="one-time-code"
+        disabled={loading}
+      />
+      <PasswordInput
+        id="verify-password"
+        label="New Password"
+        name="password"
+        value={form.password}
+        onChange={handleChange}
+        placeholder="New password"
+        disabled={loading}
+        visible={visiblePasswords.password}
+        onToggle={() => togglePasswordVisibility("password")}
+      />
+      <PasswordInput
+        id="verify-confirm-password"
+        label="Confirm Password"
+        name="confirmPassword"
+        value={form.confirmPassword}
+        onChange={handleChange}
+        placeholder="Confirm password"
+        disabled={loading}
+        visible={visiblePasswords.confirmPassword}
+        onToggle={() => togglePasswordVisibility("confirmPassword")}
+      />
 
-      <button type="submit" className="flex h-8 w-full items-center justify-center gap-1.5 rounded bg-[#FF8D4B] text-xs font-semibold text-white shadow-sm transition hover:bg-[#EC6A06] disabled:cursor-not-allowed disabled:opacity-70" disabled={loading}>
-        {loading ? (<> <Spinner /> Resetting... </>) : (<> Verify and Reset <FiArrowRight size={13} /> </>)}
+      <button
+        type="submit"
+        className="flex h-8 w-full items-center justify-center gap-1.5 rounded bg-[#FF8D4B] text-xs font-semibold text-white shadow-sm transition hover:bg-[#EC6A06] disabled:cursor-not-allowed disabled:opacity-70"
+        disabled={loading}
+      >
+        {loading ? (
+          <>
+            {" "}
+            <Spinner /> Resetting...{" "}
+          </>
+        ) : (
+          <>
+            {" "}
+            Verify and Reset <FiArrowRight size={13} />{" "}
+          </>
+        )}
       </button>
 
-      <button type="button"shadow-xs className="flex h-8 w-full items-center justify-center gap-1.5 rounded border border-slate-200 bg-white text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70" onClick={() => navigate("/forgot-password")} disabled={loading}>
+      <button
+        type="button"
+        shadow-xs
+        className="flex h-8 w-full items-center justify-center gap-1.5 rounded border border-slate-200 bg-white text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70"
+        onClick={() => navigate("/forgot-password")}
+        disabled={loading}
+      >
         <FiArrowLeft size={12} />
         Back
       </button>
@@ -94,7 +156,10 @@ function VerificationForm() {
 function AuthInput({ id, label, icon, ...inputProps }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-[9px] font-semibold uppercase text-slate-600">
+      <label
+        htmlFor={id}
+        className="mb-1 block text-[9px] font-semibold uppercase text-slate-600"
+      >
         {label}
       </label>
       <div className="relative">
@@ -111,10 +176,20 @@ function AuthInput({ id, label, icon, ...inputProps }) {
   );
 }
 
-function PasswordInput({ id, label, visible, onToggle, disabled, ...inputProps }) {
+function PasswordInput({
+  id,
+  label,
+  visible,
+  onToggle,
+  disabled,
+  ...inputProps
+}) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-[9px] font-semibold uppercase text-slate-600">
+      <label
+        htmlFor={id}
+        className="mb-1 block text-[9px] font-semibold uppercase text-slate-600"
+      >
         {label}
       </label>
       <div className="relative">

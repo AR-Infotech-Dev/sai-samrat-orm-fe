@@ -12,7 +12,9 @@ export function normalizeCustomerData(customer = {}) {
     email: customer?.email || null,
     mobile_no: customer?.mobile_no || null,
     wa_no: customer?.wa_no || null,
-    birth_date: customer?.birth_date ? new Date(customer.birth_date).toISOString().split("T")[0] : null,
+    birth_date: customer?.birth_date
+      ? new Date(customer.birth_date).toISOString().split("T")[0]
+      : null,
     address: customer?.address || null,
     country: customer?.country || null,
     postal_code: customer?.postal_code || null,
@@ -25,27 +27,39 @@ export function normalizeCustomerData(customer = {}) {
     mailing_address: customer?.mailing_address || null,
     is_amc: String(customer?.is_amc || "no").toLowerCase(),
     amc_term_period: customer?.amc_term_period || null,
-    amc_start_date: customer?.amc_start_date ? new Date(customer.amc_start_date).toISOString().split("T")[0] : null,
-    amc_end_date: customer?.amc_end_date ? new Date(customer.amc_end_date).toISOString().split("T")[0] : null,
+    amc_start_date: customer?.amc_start_date
+      ? new Date(customer.amc_start_date).toISOString().split("T")[0]
+      : null,
+    amc_end_date: customer?.amc_end_date
+      ? new Date(customer.amc_end_date).toISOString().split("T")[0]
+      : null,
   };
 }
 
 export const normalizeAddOns = (value = [], { keepEmpty = false } = {}) => {
-  const finalize = (items) => keepEmpty ? items : items.filter(Boolean);
+  const finalize = (items) => (keepEmpty ? items : items.filter(Boolean));
 
   if (Array.isArray(value)) {
-    return finalize(value.map((item) => {
-      if (typeof item === "object" && item !== null) {
-        return String(item.name || item.add_on_name || item.label || "").trim();
-      }
+    return finalize(
+      value.map((item) => {
+        if (typeof item === "object" && item !== null) {
+          return String(
+            item.name || item.add_on_name || item.label || "",
+          ).trim();
+        }
 
-      return String(item || "").trim();
-    }));
+        return String(item || "").trim();
+      }),
+    );
   }
 
   if (value === undefined || value === null) return [];
 
-  return finalize(String(value).split(",").map((item) => item.trim()));
+  return finalize(
+    String(value)
+      .split(",")
+      .map((item) => item.trim()),
+  );
 };
 
 const formatDateInputParts = (year, month, day) => {
@@ -70,7 +84,11 @@ export const toSafeDateInputValue = (value) => {
   if (value === undefined || value === null || value === "") return "";
 
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
-    return formatDateInputParts(value.getFullYear(), value.getMonth() + 1, value.getDate());
+    return formatDateInputParts(
+      value.getFullYear(),
+      value.getMonth() + 1,
+      value.getDate(),
+    );
   }
 
   const text = String(value).trim();
@@ -81,21 +99,38 @@ export const toSafeDateInputValue = (value) => {
     return formatDateInputParts(isoMatch[1], isoMatch[2], isoMatch[3]);
   }
 
-  const dayFirstMatch = text.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})$/);
+  const dayFirstMatch = text.match(
+    /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})$/,
+  );
   if (dayFirstMatch) {
     const rawYear = Number(dayFirstMatch[3]);
-    const year = rawYear < 100 ? (rawYear >= 70 ? 1900 + rawYear : 2000 + rawYear) : rawYear;
-    const dayFirstValue = formatDateInputParts(year, dayFirstMatch[2], dayFirstMatch[1]);
+    const year =
+      rawYear < 100
+        ? rawYear >= 70
+          ? 1900 + rawYear
+          : 2000 + rawYear
+        : rawYear;
+    const dayFirstValue = formatDateInputParts(
+      year,
+      dayFirstMatch[2],
+      dayFirstMatch[1],
+    );
     if (dayFirstValue) return dayFirstValue;
   }
 
   const excelSerial = Number(text);
-  if (Number.isInteger(excelSerial) && excelSerial > 0 && excelSerial < 100000) {
-    const serialDate = new Date(Date.UTC(1899, 11, 30) + excelSerial * 86400000);
+  if (
+    Number.isInteger(excelSerial) &&
+    excelSerial > 0 &&
+    excelSerial < 100000
+  ) {
+    const serialDate = new Date(
+      Date.UTC(1899, 11, 30) + excelSerial * 86400000,
+    );
     return formatDateInputParts(
       serialDate.getUTCFullYear(),
       serialDate.getUTCMonth() + 1,
-      serialDate.getUTCDate()
+      serialDate.getUTCDate(),
     );
   }
 
@@ -105,7 +140,7 @@ export const toSafeDateInputValue = (value) => {
   return formatDateInputParts(
     parsedDate.getFullYear(),
     parsedDate.getMonth() + 1,
-    parsedDate.getDate()
+    parsedDate.getDate(),
   );
 };
 
@@ -123,11 +158,17 @@ export const calculateAmcEndDate = (startDate, termPeriod) => {
   const targetMonthIndex = month - 1 + months;
   const targetYear = year + Math.floor(targetMonthIndex / 12);
   const targetMonth = targetMonthIndex % 12;
-  const lastDayOfTargetMonth = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
+  const lastDayOfTargetMonth = new Date(
+    Date.UTC(targetYear, targetMonth + 1, 0),
+  ).getUTCDate();
 
   // Keep month-end subscriptions on the final valid day of the target month.
   if (day > lastDayOfTargetMonth) {
-    return formatDateInputParts(targetYear, targetMonth + 1, lastDayOfTargetMonth);
+    return formatDateInputParts(
+      targetYear,
+      targetMonth + 1,
+      lastDayOfTargetMonth,
+    );
   }
 
   const endDate = new Date(Date.UTC(targetYear, targetMonth, day));
@@ -136,7 +177,7 @@ export const calculateAmcEndDate = (startDate, termPeriod) => {
   return formatDateInputParts(
     endDate.getUTCFullYear(),
     endDate.getUTCMonth() + 1,
-    endDate.getUTCDate()
+    endDate.getUTCDate(),
   );
 };
 
@@ -152,7 +193,14 @@ export const normalizeCustomerProducts = (customer = {}) => {
       expiry_date: toSafeDateInputValue(row?.expiry_date),
       add_ons: normalizeAddOns(row?.add_ons || row?.addons || row?.addOns),
     }))
-    .filter((row) => row.product_id || row.product_name || row.serial_number || row.expiry_date || row.add_ons.length);
+    .filter(
+      (row) =>
+        row.product_id ||
+        row.product_name ||
+        row.serial_number ||
+        row.expiry_date ||
+        row.add_ons.length,
+    );
 };
 
 export const normalizeCustomerContacts = (customer = {}) => {
@@ -174,13 +222,15 @@ export const normalizeCustomerContacts = (customer = {}) => {
       designation: row?.designation || "",
       mobile_no: row?.mobile_no || row?.contact_no || "",
       email: row?.email || "",
-      is_primary: row?.is_primary === "y" || row?.is_primary === true ? "y" : "n",
+      is_primary:
+        row?.is_primary === "y" || row?.is_primary === true ? "y" : "n",
     }))
-    .filter((row) =>
-      row.name ||
-      row.designation ||
-      row.mobile_no ||
-      row.email ||
-      row.department
+    .filter(
+      (row) =>
+        row.name ||
+        row.designation ||
+        row.mobile_no ||
+        row.email ||
+        row.department,
     );
 };
