@@ -124,7 +124,7 @@ function TaskForm({ isOpen, onClose, selectedTask, onAfterSave, menu_id }) {
                   />
                 </div>
               </div>
-              <div className="col-span-12 flex min-h-60 min-w-0 flex-col overflow-hidden bg-slate-50 lg:col-span-6 xl:col-span-5">
+              <div className="col-span-12 flex min-h-60 min-w-0 flex-col overflow-hidden lg:col-span-6 xl:col-span-5">
                 <div className="border-b border-slate-200 bg-white px-4 py-2">
                   <div className="flex items-center gap-4 overflow-visible">
                     {visibleTabs.map(([key, label, Icon]) => (

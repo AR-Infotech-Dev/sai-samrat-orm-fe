@@ -4,7 +4,7 @@ export const FORM_INPUT_BASE_CLASS =
 export const getFormInputClass = (error, extraClass = "") =>
   [
     FORM_INPUT_BASE_CLASS,
-    error ? "border-red-400 text-red-600" : "border-slate-200",
+    error ? "border-red-400 text-red-600" : "border-gray-300 text-gray-700 bg-white",
     extraClass,
   ]
     .filter(Boolean)

@@ -1,18 +1,8 @@
-import React from "react";
-import DefaultLabel from "./DefaultLabel";
-import ValidationError from "./ValidationError";
-import { getFormInputClass } from "./formInput.styles";
+import React from 'react';
+import DefaultLabel from './DefaultLabel';
+import ValidationError from './ValidationError';
 
-const Input = ({
-  field,
-  value,
-  onChange,
-  placeholder,
-  className = "",
-  disabled,
-  error,
-  ...rest
-}) => {
+const Input = ({ field, value, onChange, placeholder, className = '', disabled, error, ...rest }) => {
   const isDisabled = Boolean(disabled || field.disabled);
   const isReadOnly = Boolean(field.readOnly);
 
@@ -21,17 +11,24 @@ const Input = ({
       <DefaultLabel label={field.label} required={field.required} />
       <input
         type={field.type}
-        name={field.name || ""}
+        name={field.name || ''}
         value={value ?? ""}
         onChange={onChange}
         placeholder={field.placeholder}
         required={field.required}
-        className={getFormInputClass(error, className)}
+        min={field.type == "number" ? field.min : null}
+        max={field.type == "number" ? field.max : null}
+        step={field.type == "number" ? field.step : undefined}
+        inputMode={field.inputMode}
+        maxLength={field.maxLength}
+        className={`border ${!error ? "border-gray-300 text-gray-700 bg-white" : 'border-red-400 text-red-500'} px-3 py-1.5 rounded text-sm focus:outline-none focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:opacity-70 read-only:cursor-not-allowed ${field.inputClassName || ""} ${className}`}
         disabled={isDisabled}
         readOnly={isReadOnly}
         {...rest}
       />
-      {error && <ValidationError error={error} />}
+      {error && (
+        <ValidationError error={error} />
+      )}
     </div>
   );
 };

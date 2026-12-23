@@ -1342,6 +1342,12 @@ select option:checked {
   line-height: 1.45;
 }
 
+/* input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: #d1d5db !important;
+} */
+
 .profile-form-field.is-editable input:focus,
 .profile-address-field.is-editable textarea:focus {
   border-color: var(--primary);

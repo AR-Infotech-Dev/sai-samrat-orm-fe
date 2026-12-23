@@ -1,6 +1,6 @@
 import DefaultLabel from "./DefaultLabel";
-import DynamicIcon, { normalizeIconName } from "../ui/DynamicIcon";
-import ValidationError from "./ValidationError";
+import DynamicIcon, { normalizeIconName } from '../ui/DynamicIcon';
+import ValidationError from './ValidationError';
 
 const DEFAULT_ICON_OPTIONS = [
   // Dashboard
@@ -147,33 +147,35 @@ function IconPicker({ field, value, onChange, error }) {
   };
 
   return (
-    <div className="flex min-w-0 flex-col gap-1 mb-1.5 p-1">
-      <DefaultLabel label={field.label} required={field.required} />
+    <div className="flex min-w-0 flex-col gap-1 p-1">
+      <DefaultLabel
+        label={field.label}
+        required={field.required}
+      />
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(40px,1fr))] gap-2 rounded-sm border border-slate-200 p-2">
-        {options.map((iconName) => {
-          const isActive = normalizeIconName(value) === iconName;
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(40px,1fr))] gap-2 rounded-sm border border-slate-200 p-2">
+          {options.map((iconName) => {
+            const isActive = normalizeIconName(value) === iconName;
 
-          return (
-            <button
-              key={iconName}
-              type="button"
-              title={iconName}
-              aria-label={`Select ${iconName}`}
-              aria-pressed={isActive}
-              disabled={isDisabled}
-              onClick={() => handleSelect(iconName)}
-              className={`m-auto flex h-10 w-10 items-center justify-center rounded-md border text-slate-600 transition-all ${
-                isActive
+            return (
+              <button
+                key={iconName}
+                type="button"
+                title={iconName}
+                aria-label={`Select ${iconName}`}
+                aria-pressed={isActive}
+                disabled={isDisabled}
+                onClick={() => handleSelect(iconName)}
+                className={`m-auto flex h-10 w-10 items-center justify-center rounded-md border text-slate-600 transition-all ${isActive
                   ? "border-indigo-500 bg-indigo-50 text-indigo-700 shadow-sm"
                   : "border-slate-200 bg-white hover:border-indigo-200 hover:bg-slate-50"
-              } disabled:cursor-not-allowed disabled:opacity-60`}
-            >
-              <DynamicIcon name={iconName} size={18} strokeWidth={1.8} />
-            </button>
-          );
-        })}
-      </div>
+                  } disabled:cursor-not-allowed disabled:opacity-60`}
+              >
+                <DynamicIcon name={iconName} size={18} strokeWidth={1.8} />
+              </button>
+            );
+          })}
+        </div>
 
       {error ? <ValidationError error={error} /> : null}
     </div>

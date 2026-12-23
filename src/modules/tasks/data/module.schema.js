@@ -41,7 +41,7 @@ export const tasksModuleSchema = {
     categoryColorKey: "cat_color",
     statusField: "task_status",
     idField: "task_id",
-    titleField: "task_no",
+    titleField: "title",
     updateApi: "/tasks/update-status",
     appendIdToUpdateApi: true,
     updateMethod: "POST",
@@ -51,15 +51,14 @@ export const tasksModuleSchema = {
     cardFields: [
       { key: "assignee", label: "Assignee", type: "person" },
       { key: "due_date", label: "Due", type: "date" },
-      { key: "title", label: "Title", type: "badge", colorField: "title_color" },
+      { key: "task_no", label: "Task No", type: "badge" },
       { key: "task_priority", label: "Priority", type: "tag", colorField: "priority_color" },
     ],
   },
   defaultColumns: ["title", "task_status", "assignee", "task_priority", "start_date", "due_date"],
   skipFields: [],
   columnMappings: [
-
-    { "company_id": "Company Name" }
+    { company_id: "Company Name" }
   ],
   filterFieldOptions: {
     task_status: {

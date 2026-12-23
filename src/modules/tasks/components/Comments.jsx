@@ -269,7 +269,7 @@ function Comments({ COMMENTS = [], module = "tasks", task_id, module_id, endpoin
             <article key={item.key} className="bg-transparent">
               {/* {console.log(item)} */}
               <div className="flex items-start gap-3">
-                <div className={`group min-w-0 flex-1 border border-slate-300 rounded-sm bg-white px-1 py-1 ${user_id == item.user_id ? "border-l-4 border-l-blue-400" : "rounded-l-md border-l-4 border-l-orange-400"}`}>
+                <div className={`group min-w-0 flex-1 border-l-orange-300 bg-[#fffbf871] rounded-sm px-1 py-1 ${user_id == item.user_id ? "border-l-4 border-l-blue-400" : "rounded-l-md border-l-4 border-l-orange-400"}`}>
                   <div className="flex min-w-0 items-center gap-2">
                     <div className="flex gap-2 items-center justify-center px-1 py-0">
                       <ProfileAvatar size={21} name={item.author} image={item.image} className="ring-0" />
@@ -287,7 +287,6 @@ function Comments({ COMMENTS = [], module = "tasks", task_id, module_id, endpoin
                     ) : null}
                     {!isEditing ? (
                       <div className="ml-auto hidden items-center gap-2 group-hover:flex">
-                        {/* {console.log(user_id, item.user_id)} */}
                         {user_id == item.user_id &&
                           <><button
                             type="button"
@@ -320,17 +319,6 @@ function Comments({ COMMENTS = [], module = "tasks", task_id, module_id, endpoin
                         className="min-h-[84px] w-full resize-none rounded-md shadow-inner bg-white px-3 py-2 text-xs text-slate-700 outline-none placeholder:text-slate-400 focus:border-blue-300"
                       />
                       <div className="mt-0 flex items-center justify-end">
-                        {/* <div className="flex items-center gap-4 text-slate-500">
-                          <button type="button" className="hover:text-blue-600" aria-label="Mention">
-                            <AtSign size={15} />
-                          </button>
-                          <button type="button" className="hover:text-blue-600" aria-label="Attach file">
-                            <Paperclip size={15} />
-                          </button>
-                          <button type="button" className="hover:text-blue-600" aria-label="Emoji">
-                            <Smile size={15} />
-                          </button>
-                        </div> */}
                         <div className="flex items-center ">
                           <button type="button" onClick={handleSave} disabled={saving || !stripHtml(commentValue)} className="rounded-md bg-blue-700 px-2 py-0.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:bg-blue-300" >{saving ? "Saving..." : "Save"}</button>
                           <button type="button" onClick={resetEditor} disabled={saving} className="px-2 py-0 text-xs font-extralight text-slate-600 disabled:cursor-not-allowed disabled:opacity-60" >Cancel</button>
@@ -338,7 +326,7 @@ function Comments({ COMMENTS = [], module = "tasks", task_id, module_id, endpoin
                       </div>
                     </div>
                   ) : (
-                    <div className={`mt-1 ml-7 rounded-md inset-1 px-1 py-3 shadow-inner `}>
+                    <div className={`mt-1 ml-7 rounded-md bg-white inset-1 px-2 py-3 shadow-inner `}>
                       <div className="comment-content text-xs leading-6 text-slate-600">
                         {isExpanded ? (
                           <span dangerouslySetInnerHTML={{ __html: commentHtml }} />
@@ -376,7 +364,7 @@ function Comments({ COMMENTS = [], module = "tasks", task_id, module_id, endpoin
             className="min-h-[84px] w-full resize-none rounded-t-md border-0 px-3 py-2 text-xs text-slate-700 outline-none placeholder:text-slate-400"
           />
           <div className="flex items-center justify-between rounded-b-md bg-slate-50 px-3 py-2">
-            {/* <div className="flex items-center gap-4 text-slate-500"></div> */}
+            
             <button
               type="button"
               onClick={handleSave}

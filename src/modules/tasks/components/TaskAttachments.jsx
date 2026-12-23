@@ -31,16 +31,14 @@ const AttachmentIcon = ({ attachment, handleRemoveFile = () => { } }) => {
     return (
         <div
             key={attachment.attachment_id}
-            className="group rounded-md border border-slate-200 bg-white p-1 h-16 w-16 relative transition-all hover:border-orange-400 hover:ring-2 hover:ring-orange-400/30 hover:bg-orange-300">
-            <img
-                src={getAttachmentLogos(attachment)}
+            className="group rounded-md border border-slate-200 bg-white p-1 h-16 w-16 relative transition-all hover:border-orange-400 hover:ring-2 hover:ring-orange-400/30 hover:bg-orange-100">
+            <img src={getAttachmentLogos(attachment)}
                 alt={attachment.original_name}
                 className="h-full w-full object-contain transition-opacity duration-200 group-hover:opacity-30"
             />
-        
+
             <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                <a
-                    href={`${API_SERVER_URL}${attachment.file_path}`}
+                <a href={`${API_SERVER_URL}${attachment.file_path}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Preview"
@@ -49,8 +47,7 @@ const AttachmentIcon = ({ attachment, handleRemoveFile = () => { } }) => {
                     <Eye size={18} />
                 </a>
 
-                <button
-                    type="button"
+                <button type="button"
                     onClick={() => handleRemoveFile(attachment)}
                     className="border-0 text-black-900 hover:text-red-500 focus:outline-none"
                     title="Remove attachment"
@@ -93,19 +90,17 @@ const TaskAttachments = ({ selectedFiles = [], setSelectedFiles, attachments = [
     return (
         <div className="mt-0 mb-1">
             <label className="mb-0.5 block text-xs  text-gray-700"> Attachments </label>
-            <input
-                ref={fileInputRef}
+            <input ref={fileInputRef}
                 type="file"
                 multiple
                 accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xlsx,.xls"
                 className="hidden"
                 onChange={handleFileChange}
             />
-            <div className="w-full rounded-md border border-slate-300 bg-gray-100 p-1">
-                <button
-                    type="button"
+            <div className="w-full rounded-sm border border-gray-300 bg-white p-1 transition-all focus-within:outline-none focus-within:ring-2 focus-within:ring-purple-100 focus-within:ring-offset-0.9 disabled:cursor-not-allowed disabled:opacity-70 border-gray-50 text-gray-600">
+                <button type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex w-full flex-col items-center justify-center gap-1 rounded-sm p-1 text-sm text-slate-600 outline-none hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex w-full flex-col items-center justify-center gap-1 rounded-sm p-1 text-sm text-slate-600 outline-none focus-visible:outline-none hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <Upload size={22} className="py-0.5 text-slate-700" />
                     <span className="font-medium text-gray-600"> Click to upload files </span>
@@ -129,7 +124,7 @@ const TaskAttachments = ({ selectedFiles = [], setSelectedFiles, attachments = [
                             className="flex items-center justify-between rounded-md border border-slate-200 bg-white p-1"
                         >
                             <div className="flex min-w-0 items-center gap-2">
-                                <Paperclip size={12} className="shrink-0 text-slate-500" />
+                                <Paperclip size={12} className="shrink-0 text-blue-500" />
                                 <span className="truncate text-xs text-slate-600"> {file.name} </span>
                             </div>
                             <ActionButton

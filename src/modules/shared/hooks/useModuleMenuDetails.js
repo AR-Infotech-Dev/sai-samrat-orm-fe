@@ -26,7 +26,7 @@ export default function useModuleMenuDetails ({ menuId, title, description }) {
     if (resolvedMenuId) dispatch(fetchMenuDetails(resolvedMenuId));
   }, [dispatch, resolvedMenuId, pathname]);
   
-  console.log('menu', menu);
+  // console.log('menu', menu);
   return {
     title: menu?.menuName ?? menu?.menu_name ?? title,
     description: menu?.module_description ?? menu?.module_desc ?? description,

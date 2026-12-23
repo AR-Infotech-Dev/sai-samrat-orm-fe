@@ -201,7 +201,7 @@ function DynamicModuleForm({
             )}
             <div
               key={`section-${sectionIndex}`}
-              className={`mb-3 ${
+              className={`mb-2 ${
                 SECTION_COLUMN_CLASS[section.columns] || SECTION_COLUMN_CLASS[2]
               }`}
             >

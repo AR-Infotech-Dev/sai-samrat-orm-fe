@@ -1,155 +1,137 @@
-import React, { useEffect, useState } from "react";
-import { makeRequest } from "@api/httpClient";
-import DefaultLabel from "./DefaultLabel";
-import ValidationError from "./ValidationError";
-import { getFormInputClass } from "./formInput.styles";
-import { useCategoryQuickCreate } from "@context/CategoryQuickCreateContext";
+import React, { useEffect, useState } from 'react'
+import { makeRequest } from '@api/httpClient'
+import DefaultLabel from './DefaultLabel'
+import ValidationError from './ValidationError'
 
-function SmartSelect({
+function SmartSelect ({
   field,
   value,
   onSelect,
   onObjectSelect,
   config = {},
-  error,
+  error
 }) {
-  const quickCreate = useCategoryQuickCreate();
-  const isLocked = Boolean(field.disabled || field.readOnly);
+  const isLocked = Boolean(field.disabled || field.readOnly)
+
   const {
-    apiUrl = "/system/searchList",
-    tableName = "",
-    status = "false",
-    selectFields = "*",
-    searchField = "name",
+    apiUrl = '/system/searchList',
+    tableName = '',
+    status = 'false',
+    selectFields = '*',
+    searchField = 'name',
     isCompanyWise = false,
     slug = null,
-    labelKey = "label",
-    valueKey = "id",
-    countKey = "",
-    countLabel = "",
-    placeholder = "Select",
-    allowAddNew = true,
-  } = config;
-
-  const [options, setOptions] = useState([]);
-  const [loading, setLoading] = useState(false);
+    labelKey = 'label',
+    valueKey = 'id',
+    countKey = '',
+    countLabel = '',
+    placeholder = 'Select'
+  } = config
+  const [options, setOptions] = useState(field.options || [])
+  const [loading, setLoading] = useState(false)
 
   const fetchOptions = async () => {
+    if (Array.isArray(field.options) && field.options.length > 0) {
+      setOptions(field.options)
+      return
+    }
+
     try {
-      setLoading(true);
+      setLoading(true)
       const res = await makeRequest(apiUrl, {
-        method: "POST",
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json'
         },
         body: {
-          text: "",
+          text: '',
           tableName,
           wherec: searchField,
           list: selectFields,
           slug: slug,
           status: status,
-          isCompanyWise,
-        },
-      });
+          isCompanyWise
+        }
+      })
 
-      // const rows = (!slug) ? res?.data || [] : res?.data ? [0].sublist || [] ;
-      const rows = !slug ? res?.data || [] : res?.data?.[0]?.sublist || [];
+      const rows = !slug ? res?.data || [] : res?.data?.[0]?.sublist || []
 
-      const formatted = rows.map((item) => {
-        const count = countKey ? Number(item[countKey] || 0) : null;
+      const formatted = rows.map(item => {
+        const count = countKey ? Number(item[countKey] || 0) : null
+
         const label = countKey
-          ? `${item[labelKey]} (${count}${countLabel ? ` ${countLabel}` : ""})`
-          : item[labelKey];
+          ? `${item[labelKey]} (${count}${countLabel ? ` ${countLabel}` : ''})`
+          : item[labelKey]
 
         return {
           value: item[valueKey],
           label,
-          original: item,
-        };
-      });
+          original: item
+        }
+      })
 
-      setOptions(formatted);
+      setOptions(formatted)
     } catch (error) {
-      console.error("Select Load Error:", error);
-      setOptions([]);
+      console.error('Select Load Error:', error)
+      setOptions([])
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   useEffect(() => {
-    fetchOptions();
-  }, []);
+    fetchOptions()
+  }, [field.options])
 
   useEffect(() => {
-    if (!value || !options.length) return;
-    const matched = options.find(
-      (item) => String(item.value) === String(value),
-    );
+    if (!value || !options.length) return
+
+    const matched = options.find(item => String(item.value) === String(value))
+
     if (matched) {
-      onObjectSelect?.(matched.original || matched);
+      onObjectSelect?.(matched.original || matched)
     }
-  }, [value, options]);
+  }, [value, options])
 
-  const handleChange = (event) => {
-    onSelect?.(event);
+  const handleChange = event => {
+    onSelect?.(event)
+
     const matched = options.find(
-      (item) => String(item.value) === String(event.target.value),
-    );
-    onObjectSelect?.(matched?.original || {});
-  };
+      item => String(item.value) === String(event.target.value)
+    )
+
+    onObjectSelect?.(matched?.original || {})
+  }
 
   return (
-    <div className="flex flex-col gap-1 relative">
-      {/* Label */}
+    <div className='flex flex-col gap-1'>
       {field?.label && (
         <DefaultLabel label={field.label} required={field.required} />
       )}
-      {/* Select */}
+
       <select
         name={field.name}
-        value={value || ""}
+        value={value || ''}
         onChange={handleChange}
         disabled={isLocked}
-        className={getFormInputClass(error)}
+        className={`border ${
+          error
+            ? 'border-red-400 text-red-600'
+            : 'border-gray-300 text-gray-700 '
+        } bg-white px-3 py-1.5 rounded text-sm focus:outline-none focus:ring-2 focus:ring-orange-100 disabled:cursor-not-allowed disabled:opacity-70`}
       >
-        <option value="">{loading ? "Loading..." : placeholder}</option>
-        {options.map((item) => (
+        <option value=''>{loading ? 'Loading...' : placeholder}</option>
+
+        {options.map(item => (
           <option key={item.value} value={item.value}>
             {item.label}
           </option>
         ))}
       </select>
 
-      {allowAddNew &&
-        slug &&
-        tableName === "categories" &&
-        !isLocked &&
-        quickCreate?.canCreate && (
-          <button
-            type="button"
-            className="self-end text-[11px] font-medium text-orange-600 hover:text-orange-700"
-            onClick={() =>
-              quickCreate.open({
-                slug,
-                onCreated: async (item) => {
-                  await fetchOptions();
-                  onSelect?.({
-                    target: { name: field.name, value: item[valueKey] },
-                  });
-                  onObjectSelect?.(item);
-                },
-              })
-            }
-          >
-            + Add New
-          </button>
-        )}
-
       {error && <ValidationError error={error} />}
     </div>
-  );
+  )
 }
 
-export default SmartSelect;
+export default SmartSelect

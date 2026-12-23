@@ -318,6 +318,7 @@
   padding-bottom: 8px;
 }
 
+/* 
 .ql-container {
   min-height: 150px;
   border-radius: 0 0 0px 0px;
@@ -342,7 +343,71 @@
 .flowups-rich-text-editor .ql-editor p {
   direction: ltr;
   text-align: left;
+} */
+
+
+/* .ql-container {
+  min-height: 150px;
+  border-radius: 0 0 0px 0px;
 }
+
+.ql-toolbar.ql-snow {
+  background-color: #ffffff;
+}
+
+.ql-container.ql-snow {
+  background-color: #ffffff;
+  border: none !important;
+}
+
+.flowups-rich-text-editor .ql-editor {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+
+.flowups-rich-text-editor .ql-editor p {
+  direction: ltr;
+  text-align: left;
+} */
+
+.rich-text-editor-field .flowups-rich-text-editor {
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ql-container {
+  min-height: 150px;
+}
+
+.ql-toolbar.ql-snow {
+  background-color: #ffffff;
+  border: none !important;
+  /* border-bottom: 1px solid #d1d5db !important; */
+  border-radius: 0 !important;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.10);
+  position: relative;
+  z-index: 1;
+}
+
+.ql-container.ql-snow {
+  background-color: #ffffff;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.flowups-rich-text-editor .ql-editor {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+
+.flowups-rich-text-editor .ql-editor p {
+  direction: ltr;
+  text-align: left;
+}
+
 
 @media (max-width: 900px) {
   .flyout-form-shell {
@@ -402,7 +467,7 @@
     padding: 6px 8px;
   }
 
-  .flyout-footer > * {
+  .flyout-footer>* {
     flex: 1 1 120px;
   }
 
@@ -490,6 +555,7 @@ input .py-2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .flyout-panel.open,
   .flyout-panel.close,
   .flyout-overlay.close,
@@ -499,7 +565,7 @@ input .py-2 {
 }
 
 /* Shared flyout loading state fills the space between header and footer. */
-.flyout-panel > .flyout-body-loading {
+.flyout-panel>.flyout-body-loading {
   display: flex;
   align-items: center;
   justify-content: center;

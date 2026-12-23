@@ -5,7 +5,7 @@ export const parametersForType = (standards, type) =>
 
 export function initialReading (type, standards, now = new Date()) {
   const pad = value => String(value).padStart(2, '0');
-  console.log('type : ',type);
+  // console.log('type : ',type);
   return {
     check_type: type,
     date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(
